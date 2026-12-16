@@ -852,7 +852,8 @@ const GUIDE = INDICE ? [] : await (async () => {
 const guideUrl = (g) => `${SITE}/${CITY}/guide/${g.slug}/`;
 const guideIndexUrl = () => `${SITE}/${CITY}/guide/`;
 const mapsQuery = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
-const AUTORE = { "@type": "Person", name: "Filippo Terzi", url: "https://www.instagram.com/anyplans_bergamo/" };
+// anyplans è faceless (04/11/2026): le guide le firma anyplans, non una persona
+const AUTORE = { "@type": "Organization", name: "anyplans", url: "https://www.instagram.com/anyplans_bergamo/" };
 function postoHtml(p, guida) {
   if (!p) return "";
   const dove = [p.indirizzo || "", !p.indirizzo && p.paese ? p.paese : ""].filter(Boolean).join("");
@@ -902,8 +903,89 @@ function eventiGuida(g) {
   if (!up.length) return "";
   return `<h2>${esc(e.titolo || "In programma")}</h2>${listHtml(up)}${ixs.length ? `<p class="m">${ixs.map(x => `<a class="lnk" href="${esc(indexUrl(x))}">${esc(ixs.length === 1 ? (e.tutti || "Vedi tutti") : tLabel(x.t))} (${x.list.filter(p => !p.isPast).length})</a>`).join(" · ")}</p>` : ""}`;
 }
-// "cta" nel json della guida ({testo, link, url}): un riquadro con il bottone, ripetuto dopo ogni sezione che ha "cta": true (16/12/2026)
-const ctaGuida = (c) => `<div class="box"><p><b>${esc(c.titolo || "")}</b> ${esc(c.testo)}</p><div class="cta"><a class="btn" href="${esc(c.url)}" rel="noopener">${esc(c.link)}</a></div></div>`;
+// "cta" nel json della guida ({titolo, testo, link, url}): la fascia blu con il bottone, ripetuta dopo ogni sezione che ha "cta": true (16/12/2026)
+const ctaGuida = (c) => `<div class="gd-cta"><h3>${esc(c.titolo || "")}</h3><p>${esc(c.testo)}</p><a class="gd-btn" href="${esc(c.url)}" rel="noopener">${esc(c.link)}</a></div>`;
+// Design da rivista delle guide (16/12/2026, Filippo: «questo deve essere la nostra base per far tutto»; prova in
+// design/sito-landing/guida-redesign). Vale per tutte le guide; i campi nuovi del json sono facoltativi:
+//   breve: [{k, v}]            il riquadro «In breve» sotto l'attacco
+//   sezioni[].kicker           la riga piccola sopra il titolo della sezione («Gratis», «A tavola»)
+//   sezioni[].foto, foto_alt, didascalia
+//   sezioni[].posti: [{nome, dove, prezzo, gratis, cosa}]   una riga per posto, prezzo in pillola
+//   sezioni[].fasce: [{titolo, voci: [{nome, dove, prezzo}]}] i riquadri per fascia di prezzo
+// Senza quei campi la guida esce con lo stesso stile, solo con i paragrafi.
+const GUIDE_CSS = `<style>
+.gd{display:flex;flex-direction:column;gap:0;font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:18px;line-height:1.65}
+.gd .sans,.gd-breve,.gd-posto .dove,.gd-indice,.gd-cta p,.gd-meta,.gd-fascia li,.gd details p,.gd .m{font-family:var(--round)}
+.gd-hero{position:relative;width:100vw;margin:-16px calc(50% - 50vw) 0;height:72vh;min-height:460px;max-height:720px;overflow:hidden;color:#fff}
+.gd-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gd-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(5,10,30,.85))}
+.gd-hero .in{position:absolute;left:0;right:0;bottom:0;z-index:2;max-width:720px;margin:0 auto;padding:0 22px 36px}
+.gd-hero h1{color:#fff;font-size:clamp(38px,8vw,72px);margin:0}
+.gd-top h1{font-size:clamp(36px,7vw,60px);margin:18px 0 0}
+.gd-kicker{display:inline-block;font:700 12px/1 var(--round);letter-spacing:.12em;text-transform:uppercase;background:#F2B705;color:#111;padding:7px 10px;border-radius:4px;margin-bottom:14px}
+.gd-meta{margin-top:14px;font-size:14.5px;line-height:1.4;opacity:.9}
+.gd-top .gd-meta{color:var(--mut,#6b6f78)}
+.gd-col{max-width:680px;width:100%;margin:0 auto}
+.gd .lead{font-family:Georgia,serif;font-size:21px;line-height:1.5;margin:34px 0 26px;color:var(--ink)}
+.gd-breve{background:#fff;border:1px solid #e7e2d8;border-radius:16px;padding:20px 20px 6px;margin-bottom:24px}
+.gd-breve h3{font:700 12.5px/1 var(--round);letter-spacing:.1em;text-transform:uppercase;color:var(--blue,#1B4FD8);margin:0 0 12px}
+.gd-breve li{list-style:none;display:flex;gap:12px;padding:10px 0;border-top:1px solid #e7e2d8;font-size:16px;line-height:1.45}
+.gd-breve li:first-child{border-top:0}.gd-breve ul{margin:0;padding:0}
+.gd-breve b{min-width:96px;font-family:var(--display);font-weight:800}
+.gd-indice{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.gd-indice a{flex:none;font:600 14px/1 var(--round);text-decoration:none;color:var(--ink);background:#fff;border:1px solid #e7e2d8;border-radius:999px;padding:10px 14px}
+.gd section{margin:44px 0 0;scroll-margin-top:80px}
+.gd-num{font:700 12.5px/1 var(--round);letter-spacing:.12em;color:var(--blue,#1B4FD8);text-transform:uppercase}
+.gd section h2,.gd-col>h2{font-size:clamp(28px,5vw,38px);margin:8px 0 14px}
+.gd-foto{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:14px;margin:4px 0 6px;display:block}
+.gd-did{font:13px/1.4 var(--round);color:#6b6f78;margin-bottom:16px}
+.gd p{margin:0 0 16px}
+.gd-posto{display:grid;grid-template-columns:1fr auto;gap:3px 14px;padding:15px 0;border-top:1px solid #e7e2d8}
+.gd-posto:last-of-type{border-bottom:1px solid #e7e2d8}
+.gd-posto .nome{font:800 19px/1.25 var(--display);letter-spacing:-.01em}
+.gd-posto .dove{grid-column:1;font-size:14px;line-height:1.4;color:#6b6f78}
+.gd-posto .cosa{grid-column:1/3;font-size:16.5px;line-height:1.5;margin-top:4px}
+.gd-prezzo{grid-row:1/3;grid-column:2;align-self:start;font:800 14.5px/1 var(--round);background:#EEF2FD;color:var(--blue,#1B4FD8);padding:8px 10px;border-radius:8px;white-space:nowrap}
+.gd-prezzo.free{background:#E6F6EC;color:#11823b}
+.gd-fasce{display:grid;gap:12px;margin-top:6px}
+.gd-fascia{background:#fff;border:1px solid #e7e2d8;border-radius:16px;padding:16px 18px}
+.gd-fascia h4{font:800 21px/1.1 var(--display);margin:0 0 8px}.gd-fascia h4 span{font:600 13px/1 var(--round);color:#6b6f78;margin-left:6px}
+.gd-fascia ul{margin:0;padding:0}
+.gd-fascia li{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px dashed #e7e2d8;font-size:15.5px;line-height:1.4}
+.gd-fascia li:first-child{border-top:0}.gd-fascia li em{font-style:normal;color:#6b6f78;font-size:13.5px;display:block}.gd-fascia li b{white-space:nowrap}
+.gd-cta{background:var(--blue,#1B4FD8);color:#fff;border-radius:20px;padding:28px 24px;margin:40px 0 0}
+.gd-cta h3{font:800 26px/1.1 var(--display);margin:0 0 10px;color:#fff}.gd-cta p{font-size:17px;line-height:1.5;opacity:.92;margin:0 0 14px}
+.gd-btn{display:inline-block;background:#fff;color:var(--blue,#1B4FD8)!important;text-decoration:none;border-radius:999px;padding:12px 20px;font:700 15px/1 var(--round)}
+.gd .box{margin-top:40px}
+.gd details{border-top:1px solid #e7e2d8;padding:14px 0}
+.gd summary{cursor:pointer;font:800 18px/1.3 var(--display);list-style:none;display:flex;justify-content:space-between;gap:16px}
+.gd summary::-webkit-details-marker{display:none}.gd summary:after{content:"+";color:var(--blue,#1B4FD8)}.gd details[open] summary:after{content:"–"}
+.gd details p{font-size:16px;line-height:1.55;margin:10px 0 0}
+.gd .tags{margin-bottom:8px}
+.gd-corr{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.gd-card{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid #e7e2d8;border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);padding-bottom:14px}
+.gd-card img,.gd-card .gd-ph{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block}
+.gd-card .gd-ph{display:grid;place-items:center;background:#EEF2FD;font-size:40px}
+.gd-card b{font:800 17px/1.25 var(--display);padding:0 14px;letter-spacing:-.01em}
+.gd-card span:last-child{font:700 14px/1 var(--round);color:var(--blue,#1B4FD8);padding:0 14px}
+.gd-link{grid-column:1/3;display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font:600 14px/1.3 var(--round)}
+.gd-link a{color:var(--blue,#1B4FD8);text-decoration:none}
+.gd-fascia .gd-link{margin-top:4px;font-size:13px}
+</style>`;
+const idSez = (h) => slugify(h).slice(0, 40);
+// i link di ogni posto (16/12/2026, Filippo: «i link su come prenotare e i link anyplans»):
+//   link: la pagina ufficiale per prenotare o comprare il biglietto (link_testo per cambiare la scritta)
+//   anyplans: l'id (o l'inizio dell'id) dell'evento nel database → la sua pagina su anyplans; senza, se il
+//   posto ha una pagina locale su anyplans (venueDi), si mette quella
+const linkPosto = (p) => {
+  const ev = p.anyplans ? pages.find(x => String(x.id || "").startsWith(p.anyplans) && !x.isPast) : null;
+  const v = !ev ? venueDi.get(slugify(p.nome)) : null;
+  const a = [p.link ? `<a href="${esc(p.link)}" rel="noopener" target="_blank">${esc(p.link_testo || (p.gratis ? "Prenota il posto" : "Come prenotare"))} ↗</a>` : "",
+             ev ? `<a href="${esc(eventUrl(ev))}">Chi ci va su anyplans</a>` : v ? `<a href="${esc(venueUrl(v))}">Su anyplans</a>` : ""].filter(Boolean);
+  return a.length ? `<div class="gd-link">${a.join("")}</div>` : "";
+};
+const postiHtml = (ps) => (ps || []).map(p => `<div class="gd-posto"><div class="nome">${esc(p.nome)}</div>${p.prezzo || p.gratis ? `<div class="gd-prezzo${p.gratis ? " free" : ""}">${esc(p.prezzo || "Gratis")}</div>` : ""}${p.dove ? `<div class="dove">${esc(p.dove)}</div>` : ""}${p.cosa ? `<div class="cosa">${esc(p.cosa)}</div>` : ""}${linkPosto(p)}</div>`).join("");
+const fasceHtml = (fs) => !fs || !fs.length ? "" : `<div class="gd-fasce">${fs.map(f => `<div class="gd-fascia"><h4>${esc(f.titolo)}<span>${(f.voci || []).length} posti</span></h4><ul>${(f.voci || []).map(v => `<li><span>${esc(v.nome)}${v.dove ? `<em>${esc(v.dove)}</em>` : ""}${linkPosto(v)}</span><b>${esc(v.prezzo || "")}</b></li>`).join("")}</ul></div>`).join("")}</div>`;
 function guidePage(g) {
   const url = guideUrl(g);
   const image = g.copertina ? `${SITE}${g.copertina}` : OG_DEFAULT;
@@ -911,23 +993,38 @@ function guidePage(g) {
   const posti = [g.posto, ...sezioni.map(x => x.posto)].filter(Boolean);
   const faq = g.faq || [];
   const correlate = (g.correlate || []).map(sl => GUIDE.find(x => x.slug === sl)).filter(Boolean);
+  // «Articoli correlati» a schede con la foto, come i blog fatti bene (16/12/2026): prima quelle scelte nel json,
+  // poi le guide più recenti, sempre tre
+  const corr = [...correlate, ...GUIDE.filter(x => x.slug !== g.slug && !correlate.includes(x))].slice(0, 3);
   const data = new Date(g.data || NOW), agg = new Date(g.aggiornato || g.data || NOW);
+  const parole = JSON.stringify(sezioni).split(/\s+/).length + String(g.lead || "").split(/\s+/).length;
+  const meta = `${+agg !== +data ? `Aggiornata il ${esc(fmtShort(agg, DEFAULT_TZ))}` : esc(fmtLong(data, DEFAULT_TZ))} · ${Math.max(2, Math.round(parole / 200))} minuti di lettura${g.instagram ? ` · <a class="lnk" href="${esc(g.instagram)}" rel="noopener" style="color:inherit">il post su Instagram</a>` : ""}`;
+  const kicker = `<span class="gd-kicker">Guida · ${esc(CITY_NAME)}</span>`;
+  const testa = g.copertina
+    ? `<header class="gd-hero"><img src="${esc(g.copertina)}" alt="${esc(g.copertina_alt || g.titolo)}" width="1400" height="875" loading="eager" decoding="async"><div class="in">${kicker}<h1>${esc(g.h1 || g.titolo)}</h1><div class="gd-meta">${meta}</div></div></header>`
+    : `<header class="gd-col gd-top">${kicker}<h1>${esc(g.h1 || g.titolo)}</h1><div class="gd-meta">${meta}</div></header>`;
+  const conId = sezioni.filter(x => x.h2);
   const body = `
+<div class="gd">
+${testa}
+<div class="gd-col">
 ${crumbs([["anyplans", "/"], [CITY_NAME, rel(hubUrl())], ["Guide", rel(guideIndexUrl())], [g.titolo, null]])}
-<h1>${esc(g.h1 || g.titolo)}</h1>
 <p class="lead">${esc(g.lead || g.descrizione)}</p>
+${(g.breve || []).length ? `<div class="gd-breve"><h3>In breve</h3><ul>${g.breve.map(b => `<li><b>${esc(b.k)}</b><span>${esc(b.v)}</span></li>`).join("")}</ul></div>` : ""}
+${conId.length >= 3 ? `<nav class="gd-indice">${conId.map(x => `<a href="#${idSez(x.h2)}">${esc(x.corto || x.h2)}</a>`).join("")}${faq.length ? `<a href="#domande">Domande</a>` : ""}</nav>` : ""}
 ${g.eventi ? ricorrenzaBox(ricorrenze().find(o => o.raccolta === g.eventi.tipo), url) : ""}
-<div class="m">${esc(fmtLong(data, DEFAULT_TZ))}${+agg !== +data ? ` · aggiornato ${esc(fmtShort(agg, DEFAULT_TZ))}` : ""} · di Filippo Terzi${g.instagram ? ` · <a class="lnk" href="${esc(g.instagram)}" rel="noopener">il post su Instagram</a>` : ""}</div>
-${g.copertina ? `<div class="cover"><img src="${esc(g.copertina)}" alt="${esc(g.copertina_alt || g.titolo)}" width="800" height="450" loading="eager" decoding="async" style="object-fit:cover"></div>${g.copertina_credito ? `<div class="m" style="font-size:12.5px">${esc(g.copertina_credito)}</div>` : ""}` : ""}
+${g.copertina_credito ? `<div class="gd-did">${esc(g.copertina_credito)}</div>` : ""}
 ${g.posto ? postoHtml(g.posto, g) : ""}
 ${igEmbed(g.embed)}
-${sezioni.map(x => `<section class="box"><h2>${esc(x.h2)}</h2>${postoHtml(x.posto, g)}${(x.testo || []).map(t => `<p>${esc(t)}</p>`).join("")}${igEmbed(x.embed)}</section>${x.cta && g.cta ? ctaGuida(g.cta) : ""}`).join("\n")}
+${sezioni.map((x, i) => `<section id="${idSez(x.h2 || "s" + i)}"><div class="gd-num">${String(i + 1).padStart(2, "0")}${x.kicker ? ` · ${esc(x.kicker)}` : ""}</div><h2>${esc(x.h2)}</h2>${x.foto ? `<img class="gd-foto" src="${esc(x.foto)}" alt="${esc(x.foto_alt || x.h2)}" width="1400" height="875" loading="lazy" decoding="async">${x.didascalia ? `<div class="gd-did">${esc(x.didascalia)}</div>` : ""}` : ""}${postoHtml(x.posto, g)}${(x.testo || []).map(t => `<p>${esc(t)}</p>`).join("")}${postiHtml(x.posti)}${fasceHtml(x.fasce)}${igEmbed(x.embed)}</section>${x.cta && g.cta ? ctaGuida(g.cta) : ""}`).join("\n")}
 ${g.runclub ? runClubGuida() : ""}
 ${eventiGuida(g)}
-${faq.length ? faqHtml(faq) : ""}
-${correlate.length ? `<h2>Leggi anche</h2><div class="tags">${correlate.map(c => `<a href="${esc(guideUrl(c))}">${esc(c.titolo)}</a>`).join("")}</div>` : ""}
-<div class="box"><h2>Cosa c'è oggi a ${esc(CITY_NAME)}</h2><p>${esc(`Le guide raccontano i posti; su anyplans ci sono gli eventi: ${upcomingPages.length} in programma a ${CITY_NAME} e provincia, con ora, luogo e chi ci va.`)}</p><div class="cta"><a class="btn" href="${rel(hubUrl())}">Cosa fare a ${esc(CITY_NAME)}</a><a class="btn ghost" href="${MAP_URL}">Vedi la mappa</a></div></div>
-${(g.fonti || []).length ? `<div class="m"><b>Fonti</b>: ${g.fonti.map(f => `<a class="lnk" href="${esc(f.url)}" rel="noopener">${esc(f.nome)}</a>`).join(" · ")}</div>` : ""}
+${faq.length ? `<section id="domande"><div class="gd-num">Domande</div><h2>Le cose che ci chiedono</h2>${faq.map((f, i) => `<details${i === 0 ? " open" : ""}><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")}</section>` : ""}
+${corr.length ? `<section><div class="gd-num">Da leggere</div><h2>Articoli correlati</h2><div class="gd-corr">${corr.map(c => `<a class="gd-card" href="${esc(guideUrl(c))}">${c.copertina ? `<img src="${esc(c.copertina)}" alt="" width="600" height="375" loading="lazy" decoding="async">` : `<span class="gd-ph">${c.tipo === "lista" ? "🏅" : "📖"}</span>`}<b>${esc(c.h1 || c.titolo.split(":")[0])}</b><span>Leggi →</span></a>`).join("")}</div></section>` : ""}
+<div class="box"><h2>Cosa c'è oggi a ${esc(CITY_NAME)}</h2><p>${esc(`Su anyplans ci sono ${upcomingPages.length} eventi in programma a ${CITY_NAME} e provincia, con ora, luogo e chi ci va.`)}</p><div class="cta"><a class="btn" href="${rel(hubUrl())}">Cosa fare a ${esc(CITY_NAME)}</a><a class="btn ghost" href="${MAP_URL}">Vedi la mappa</a></div></div>
+${g.nota ? `<p class="m" style="margin-top:28px">${esc(g.nota)}</p>` : ""}
+</div>
+</div>
 `;
   const article = { "@context": "https://schema.org", "@type": "Article", headline: g.titolo, description: g.descrizione, image: [image],
     datePublished: data.toISOString().slice(0, 10), dateModified: agg.toISOString().slice(0, 10), author: AUTORE,
@@ -937,6 +1034,7 @@ ${(g.fonti || []).length ? `<div class="m"><b>Fonti</b>: ${g.fonti.map(f => `<a 
     itemListElement: posti.map((p, i) => ({ "@type": "ListItem", position: i + 1, item: placeLd(p) })) }) : "";
   const conEmbed = g.embed || sezioni.some(x => x.embed);
   return { html: layout({ title: cut(g.titolo, 60) + " | anyplans", description: cut(g.descrizione, 160), url, image, ogType: "article", modified: agg,
+    head: GUIDE_CSS,
     jsonLd: [jsonld(article), lista, faq.length ? faqLd(faq) : ""].filter(Boolean).join("\n"),
     body: body + (conEmbed ? `<script async src="https://www.instagram.com/embed.js"></script>` : ""), alt: null, google: !!g.google }), lastmod: agg };
 }
@@ -2807,6 +2905,33 @@ const WHEN_JS = String.raw`<script>
 })();
 </script>`;
 
+// «Oggi» e «weekend» nel design da rivista delle guide (16/12/2026, Filippo: «aggiornerei anche le altre pagine,
+// tipo cosa fare a Bergamo oggi»): foto grande col titolo e il riquadro «In breve» calcolato dagli eventi del
+// giorno; sotto restano la mappa e la lista di sempre. La foto c'è solo dove l'abbiamo (per ora Bergamo, in
+// italiano): nelle altre città la testata è senza foto, mai una foto di Bergamo su un'altra città.
+const RIVISTA_WHEN = new Set(["oggi", "weekend"]);
+const FOTO_WHEN = { bergamo: { oggi: "/guide/bergamo/oggi-copertina.jpg", weekend: "/guide/bergamo/weekend-copertina.jpg" } };
+function testaWhen(kind, h1, list) {
+  if (!RIVISTA_WHEN.has(kind)) return `<h1>${esc(h1)}</h1>`;
+  const E = en(), foto = !E && FOTO_WHEN[CITY] && FOTO_WHEN[CITY][kind];
+  const kicker = `<span class="gd-kicker">${E ? (kind === "oggi" ? "Today" : "This weekend") : (kind === "oggi" ? "Oggi" : "Nel weekend")} · ${esc(CITY_NAME)}</span>`;
+  const meta = `<div class="gd-meta">${E ? "Updated every night" : "Si aggiorna da sola ogni notte"} · ${list.length} ${E ? "events" : "eventi"}</div>`;
+  const testa = foto
+    ? `<header class="gd-hero"><img src="${esc(foto)}" alt="${esc(h1)}" width="1400" height="1050" loading="eager" decoding="async"><div class="in">${kicker}<h1>${esc(h1)}</h1>${meta}</div></header>`
+    : `<header class="gd-top">${kicker}<h1>${esc(h1)}</h1>${meta}</header>`;
+  const free = list.filter(p => !(p.price_cents > 0)).length, solo = list.filter(isSolo).length;
+  // «Stasera»: serate vere (concerti, spettacoli, cene, karaoke, discoteca) che cominciano dalle 19; mai piste o mercati aperti tutto il giorno
+  const SERATA = new Set(["concert", "show", "karaoke", "nightlife", "dancing", "dinner", "aperitivo", "cinema", "singles", "games", "wine"]);
+  const sera = list.filter(p => SERATA.has(p.sport) && (p.dates || []).some(d => d.start >= NOW && +fmtTime(d.start, d.tz).slice(0, 2) >= 19)).slice(0, 2);
+  const towns = townLine(list).slice(0, 3).map(x => x.replace(/ \(\d+\)$/, ""));
+  const righe = E ? [] : [
+    { k: `${list.length} eventi`, v: `A ${CITY_NAME} e in provincia${towns.length ? `: ${joinIt(towns)} e altri paesi` : ""}` },
+    free ? { k: "Gratis", v: `${free} eventi gratis o senza un prezzo indicato` } : null,
+    solo ? { k: "Anche da soli", v: `${solo} eventi dove si arriva da soli: corse, camminate, laboratori` } : null,
+    sera.length ? { k: kind === "oggi" ? "Stasera" : "La sera", v: joinIt(sera.map(p => `${p.title}${evTown(p) ? " a " + evTown(p).replace(/, $/, "") : ""}`)) } : null,
+  ].filter(Boolean);
+  return testa + (righe.length ? `<div class="gd-breve" style="margin-top:22px"><h3>In breve</h3><ul>${righe.map(b => `<li><b>${esc(b.k)}</b><span>${esc(cut(b.v, 140))}</span></li>`).join("")}</ul></div>` : "");
+}
 function whenPage(kind) {
   const w = WHEN[kind], url = whenUrl(kind), list = w.list.slice().sort(byDate);
   const days = w.keys.map(k => { const [y, m, d] = k.split("-"); return new Date(Date.UTC(+y, +m - 1, +d, 12)); });
@@ -2870,8 +2995,8 @@ function whenPage(kind) {
   const others = whenOther(kind).map(k => `<a href="${rel(whenUrl(k))}">${en() ? "What to do " : "Cosa fare "}${whenName(k)}</a>`)
     .concat(months.map(m => `<a href="${rel(monthUrl(m))}">${en() ? "Events in " : "Eventi a "}${monthLabel(m)}</a>`)).join("");
   const body = `
+${testaWhen(kind, h1, list)}
 ${crumbs([["anyplans", L.home], [CITY_NAME, rel(hubUrl())], [en() ? (W_EN_CAP[kind]) : cap(whenName(kind)), null]])}
-<h1>${esc(h1)}</h1>
 ${whenAppHtml(kind, w, list)}
 <p class="lead">${esc(lead)}</p>
 ${ricorrenzaBox(en() ? null : ricorrenzaDi(w.keys, false), url)}
@@ -2881,7 +3006,7 @@ ${faqHtml(faq)}
 ${WHEN_JS}
 `;
   const lastmod = list.length ? new Date(Math.max(...list.map(p => p.updated))) : NOW;
-  return { html: layout({ title, description: descr, url, image: OG_DEFAULT, jsonLd: ld + "\n" + faqLd(faq), body, modified: lastmod, head: `<style>${WHEN_CSS}</style>`, alt: inLocale(en() ? "it" : "en", () => whenUrl(kind)) }), lastmod };
+  return { html: layout({ title, description: descr, url, image: OG_DEFAULT, jsonLd: ld + "\n" + faqLd(faq), body, modified: lastmod, head: `<style>${WHEN_CSS}</style>` + (RIVISTA_WHEN.has(kind) ? GUIDE_CSS : ""), alt: inLocale(en() ? "it" : "en", () => whenUrl(kind)) }), lastmod };
 }
 
 function monthPage(m) {
