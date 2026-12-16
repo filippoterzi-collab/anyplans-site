@@ -1,6 +1,6 @@
 # anyplans
 
-> La mappa degli eventi veri d'Italia: 12350 eventi in programma in 52 città. Feste di paese e sagre,
+> La mappa degli eventi veri d'Italia: 12224 eventi in programma in 52 città. Feste di paese e sagre,
 > teatro e spettacoli, concerti, mercati, incontri e conferenze, visite guidate, camminate e gruppi di
 > cammino, mostre, corsi, cene e aperitivi, partite di padel aperte. Di ognuno: data, luogo, prezzo,
 > chi organizza e come iscriversi. Si entra con l'email, solo maggiorenni. Aggiornato ogni notte.
@@ -12,46 +12,46 @@ riassunto e domande frequenti di ogni pagina.
 
 ## Le città
 
-- [Milano](https://anyplans.in/milano/cosa-fare/): 1707 eventi in programma, 6635 pagine — testo completo: https://anyplans.in/llms-milano.txt
-- [Roma](https://anyplans.in/roma/cosa-fare/): 1478 eventi in programma, 5272 pagine — testo completo: https://anyplans.in/llms-roma.txt
-- [Bergamo](https://anyplans.in/bergamo/cosa-fare/): 1288 eventi in programma, 4381 pagine — testo completo: https://anyplans.in/llms-full.txt
-- [Torino](https://anyplans.in/torino/cosa-fare/): 772 eventi in programma, 2890 pagine — testo completo: https://anyplans.in/llms-torino.txt
-- [Napoli](https://anyplans.in/napoli/cosa-fare/): 531 eventi in programma, 2239 pagine — testo completo: https://anyplans.in/llms-napoli.txt
-- [Bologna](https://anyplans.in/bologna/cosa-fare/): 462 eventi in programma, 1709 pagine — testo completo: https://anyplans.in/llms-bologna.txt
-- [Bari](https://anyplans.in/bari/cosa-fare/): 377 eventi in programma, 1495 pagine — testo completo: https://anyplans.in/llms-bari.txt
+- [Milano](https://anyplans.in/milano/cosa-fare/): 1705 eventi in programma, 6631 pagine — testo completo: https://anyplans.in/llms-milano.txt
+- [Roma](https://anyplans.in/roma/cosa-fare/): 1476 eventi in programma, 5268 pagine — testo completo: https://anyplans.in/llms-roma.txt
+- [Bergamo](https://anyplans.in/bergamo/cosa-fare/): 1218 eventi in programma, 4298 pagine — testo completo: https://anyplans.in/llms-full.txt
+- [Torino](https://anyplans.in/torino/cosa-fare/): 767 eventi in programma, 2880 pagine — testo completo: https://anyplans.in/llms-torino.txt
+- [Napoli](https://anyplans.in/napoli/cosa-fare/): 526 eventi in programma, 2235 pagine — testo completo: https://anyplans.in/llms-napoli.txt
+- [Bologna](https://anyplans.in/bologna/cosa-fare/): 460 eventi in programma, 1701 pagine — testo completo: https://anyplans.in/llms-bologna.txt
+- [Bari](https://anyplans.in/bari/cosa-fare/): 375 eventi in programma, 1487 pagine — testo completo: https://anyplans.in/llms-bari.txt
 - [Brescia](https://anyplans.in/brescia/cosa-fare/): 369 eventi in programma, 961 pagine — testo completo: https://anyplans.in/llms-brescia.txt
-- [Firenze](https://anyplans.in/firenze/cosa-fare/): 359 eventi in programma, 1379 pagine — testo completo: https://anyplans.in/llms-firenze.txt
-- [Padova](https://anyplans.in/padova/cosa-fare/): 358 eventi in programma, 1323 pagine — testo completo: https://anyplans.in/llms-padova.txt
-- [Verona](https://anyplans.in/verona/cosa-fare/): 340 eventi in programma, 1309 pagine — testo completo: https://anyplans.in/llms-verona.txt
-- [Monza](https://anyplans.in/monza/cosa-fare/): 298 eventi in programma, 820 pagine — testo completo: https://anyplans.in/llms-monza.txt
+- [Firenze](https://anyplans.in/firenze/cosa-fare/): 356 eventi in programma, 1371 pagine — testo completo: https://anyplans.in/llms-firenze.txt
+- [Padova](https://anyplans.in/padova/cosa-fare/): 355 eventi in programma, 1319 pagine — testo completo: https://anyplans.in/llms-padova.txt
+- [Verona](https://anyplans.in/verona/cosa-fare/): 338 eventi in programma, 1309 pagine — testo completo: https://anyplans.in/llms-verona.txt
+- [Monza](https://anyplans.in/monza/cosa-fare/): 298 eventi in programma, 819 pagine — testo completo: https://anyplans.in/llms-monza.txt
 - [Varese](https://anyplans.in/varese/cosa-fare/): 242 eventi in programma, 601 pagine — testo completo: https://anyplans.in/llms-varese.txt
-- [Genova](https://anyplans.in/genova/cosa-fare/): 216 eventi in programma, 847 pagine — testo completo: https://anyplans.in/llms-genova.txt
-- [Palermo](https://anyplans.in/palermo/cosa-fare/): 190 eventi in programma, 783 pagine — testo completo: https://anyplans.in/llms-palermo.txt
-- [Catania](https://anyplans.in/catania/cosa-fare/): 174 eventi in programma, 686 pagine — testo completo: https://anyplans.in/llms-catania.txt
+- [Genova](https://anyplans.in/genova/cosa-fare/): 214 eventi in programma, 841 pagine — testo completo: https://anyplans.in/llms-genova.txt
+- [Palermo](https://anyplans.in/palermo/cosa-fare/): 188 eventi in programma, 779 pagine — testo completo: https://anyplans.in/llms-palermo.txt
+- [Catania](https://anyplans.in/catania/cosa-fare/): 172 eventi in programma, 682 pagine — testo completo: https://anyplans.in/llms-catania.txt
 - [Taranto](https://anyplans.in/taranto/cosa-fare/): 172 eventi in programma, 424 pagine — testo completo: https://anyplans.in/llms-taranto.txt
 - [Treviso](https://anyplans.in/treviso/cosa-fare/): 152 eventi in programma, 520 pagine — testo completo: https://anyplans.in/llms-treviso.txt
 - [Lecce](https://anyplans.in/lecce/cosa-fare/): 149 eventi in programma, 372 pagine — testo completo: https://anyplans.in/llms-lecce.txt
 - [Vicenza](https://anyplans.in/vicenza/cosa-fare/): 143 eventi in programma, 354 pagine — testo completo: https://anyplans.in/llms-vicenza.txt
-- [Venezia](https://anyplans.in/venezia/cosa-fare/): 134 eventi in programma, 533 pagine — testo completo: https://anyplans.in/llms-venezia.txt
 - [Salerno](https://anyplans.in/salerno/cosa-fare/): 132 eventi in programma, 442 pagine — testo completo: https://anyplans.in/llms-salerno.txt
+- [Venezia](https://anyplans.in/venezia/cosa-fare/): 131 eventi in programma, 523 pagine — testo completo: https://anyplans.in/llms-venezia.txt
 - [Pescara](https://anyplans.in/pescara/cosa-fare/): 126 eventi in programma, 300 pagine — testo completo: https://anyplans.in/llms-pescara.txt
-- [Parma](https://anyplans.in/parma/cosa-fare/): 125 eventi in programma, 406 pagine — testo completo: https://anyplans.in/llms-parma.txt
-- [Modena](https://anyplans.in/modena/cosa-fare/): 124 eventi in programma, 372 pagine — testo completo: https://anyplans.in/llms-modena.txt
+- [Parma](https://anyplans.in/parma/cosa-fare/): 123 eventi in programma, 398 pagine — testo completo: https://anyplans.in/llms-parma.txt
+- [Modena](https://anyplans.in/modena/cosa-fare/): 122 eventi in programma, 370 pagine — testo completo: https://anyplans.in/llms-modena.txt
 - [Udine](https://anyplans.in/udine/cosa-fare/): 121 eventi in programma, 327 pagine — testo completo: https://anyplans.in/llms-udine.txt
-- [Trieste](https://anyplans.in/trieste/cosa-fare/): 119 eventi in programma, 482 pagine — testo completo: https://anyplans.in/llms-trieste.txt
-- [Como](https://anyplans.in/como/cosa-fare/): 119 eventi in programma, 518 pagine — testo completo: https://anyplans.in/llms-como.txt
-- [Cagliari](https://anyplans.in/cagliari/cosa-fare/): 117 eventi in programma, 362 pagine — testo completo: https://anyplans.in/llms-cagliari.txt
-- [Perugia](https://anyplans.in/perugia/cosa-fare/): 111 eventi in programma, 311 pagine — testo completo: https://anyplans.in/llms-perugia.txt
-- [Trento](https://anyplans.in/trento/cosa-fare/): 107 eventi in programma, 303 pagine — testo completo: https://anyplans.in/llms-trento.txt
+- [Como](https://anyplans.in/como/cosa-fare/): 118 eventi in programma, 516 pagine — testo completo: https://anyplans.in/llms-como.txt
+- [Trieste](https://anyplans.in/trieste/cosa-fare/): 117 eventi in programma, 474 pagine — testo completo: https://anyplans.in/llms-trieste.txt
+- [Cagliari](https://anyplans.in/cagliari/cosa-fare/): 115 eventi in programma, 358 pagine — testo completo: https://anyplans.in/llms-cagliari.txt
+- [Perugia](https://anyplans.in/perugia/cosa-fare/): 109 eventi in programma, 309 pagine — testo completo: https://anyplans.in/llms-perugia.txt
 - [Ferrara](https://anyplans.in/ferrara/cosa-fare/): 107 eventi in programma, 265 pagine — testo completo: https://anyplans.in/llms-ferrara.txt
-- [Pisa](https://anyplans.in/pisa/cosa-fare/): 104 eventi in programma, 492 pagine — testo completo: https://anyplans.in/llms-pisa.txt
-- [Bolzano](https://anyplans.in/bolzano/cosa-fare/): 103 eventi in programma, 253 pagine — testo completo: https://anyplans.in/llms-bolzano.txt
-- [Rimini](https://anyplans.in/rimini/cosa-fare/): 93 eventi in programma, 446 pagine — testo completo: https://anyplans.in/llms-rimini.txt
+- [Trento](https://anyplans.in/trento/cosa-fare/): 105 eventi in programma, 301 pagine — testo completo: https://anyplans.in/llms-trento.txt
+- [Pisa](https://anyplans.in/pisa/cosa-fare/): 102 eventi in programma, 488 pagine — testo completo: https://anyplans.in/llms-pisa.txt
+- [Bolzano](https://anyplans.in/bolzano/cosa-fare/): 101 eventi in programma, 249 pagine — testo completo: https://anyplans.in/llms-bolzano.txt
+- [Rimini](https://anyplans.in/rimini/cosa-fare/): 91 eventi in programma, 440 pagine — testo completo: https://anyplans.in/llms-rimini.txt
 - [Novara](https://anyplans.in/novara/cosa-fare/): 81 eventi in programma, 262 pagine — testo completo: https://anyplans.in/llms-novara.txt
-- [Ravenna](https://anyplans.in/ravenna/cosa-fare/): 74 eventi in programma, 253 pagine — testo completo: https://anyplans.in/llms-ravenna.txt
+- [Ravenna](https://anyplans.in/ravenna/cosa-fare/): 72 eventi in programma, 249 pagine — testo completo: https://anyplans.in/llms-ravenna.txt
 - [Ancona](https://anyplans.in/ancona/cosa-fare/): 70 eventi in programma, 256 pagine — testo completo: https://anyplans.in/llms-ancona.txt
 - [Latina](https://anyplans.in/latina/cosa-fare/): 61 eventi in programma, 197 pagine — testo completo: https://anyplans.in/llms-latina.txt
-- [Prato](https://anyplans.in/prato/cosa-fare/): 60 eventi in programma, 227 pagine — testo completo: https://anyplans.in/llms-prato.txt
+- [Prato](https://anyplans.in/prato/cosa-fare/): 60 eventi in programma, 226 pagine — testo completo: https://anyplans.in/llms-prato.txt
 - [Reggio Emilia](https://anyplans.in/reggio-emilia/cosa-fare/): 60 eventi in programma, 201 pagine — testo completo: https://anyplans.in/llms-reggio-emilia.txt
 - [Pistoia](https://anyplans.in/pistoia/cosa-fare/): 60 eventi in programma, 183 pagine — testo completo: https://anyplans.in/llms-pistoia.txt
 - [Alessandria](https://anyplans.in/alessandria/cosa-fare/): 49 eventi in programma, 135 pagine — testo completo: https://anyplans.in/llms-alessandria.txt
@@ -73,6 +73,7 @@ Articoli con fonti in fondo: i posti, i premi, le regole e gli eventi in program
 - [Halloween 2026 a Milano: feste, serate e cose per bambini](https://anyplans.in/milano/guide/halloween-a-milano/): Halloween 2026 a Milano e provincia: le feste nei club, le serate a tema, le cene in maschera e le feste per bambini, con data, ora e posto. Elenco aggiornato ogni notte fino al 31 ottobre.
 - [Mercatini di Natale 2026 a Milano e l'Oh Bej! Oh Bej!](https://anyplans.in/milano/guide/mercatini-di-natale-milano/): I mercatini di Natale 2026 a Milano e provincia: l'Oh Bej! Oh Bej! di Sant'Ambrogio al Castello Sforzesco e gli altri mercatini, con data, ora e posto. Elenco aggiornato ogni notte man mano che escono.
 - [Run club a Milano: tutti, giorno per giorno](https://anyplans.in/milano/guide/run-club-milano/): I run club di Milano con giorno, ora e punto di ritrovo, aggiornati dal database: Global Runners, Running Rebels, NoLo Runners, Naviglio Run Club e gli altri. Quasi tutti gratis e aperti a chiunque.
+- [Capodanno a Bergamo 2027: piazza, feste, cenoni e serate](https://anyplans.in/bergamo/guide/capodanno-a-bergamo/): Cosa fare a Bergamo la notte del 31 dicembre 2026: la festa gratis in piazzale Alpini, le serate senza cenone, i karaoke, i cenoni dai 40 ai 150 euro.
 - [Casa Romano, il ristorante che Bergamo cerca su Google](https://anyplans.in/bergamo/guide/casa-romano-alzano/): Casa Romano, via Belvedere 55, Alzano Lombardo: la trattoria del nonno Romano dal 1961, in Guida Michelin. La specialità è il cordon bleu XL «Viaggio a Parigi»; lo chef Luca Adobati viene da Noma e Mirazur.
 - [Castagne a Bergamo: dove raccoglierle e le castagnate](https://anyplans.in/bergamo/guide/castagne-bergamo/): Dove raccogliere castagne in provincia di Bergamo (Albenza, Maresana, Pratolina a Pradalunga, Castagneta), perché nei boschi privati è reato e le castagnate dei prossimi giorni, aggiornate ogni notte.
 - [Caffè Cavour 1880, Bergamo Alta: la brioche da tre stelle](https://anyplans.in/bergamo/guide/cavour-1880/): Caffè Cavour 1880 in via Gombito 7, Città Alta: Tre Torte del Gambero Rosso (92 punti), le brioche del maître pâtissier del Da Vittorio, sei camere coi nomi dei pasticcini. Prezzi della colazione.
@@ -85,7 +86,7 @@ Articoli con fonti in fondo: i posti, i premi, le regole e gli eventi in program
 - [Gelato Contadino, Bergamo: un'ora e 45 di fila per un cono](https://anyplans.in/bergamo/guide/gelato-contadino/): Gelato Contadino a Bergamo (piazzale Risorgimento 7, Loreto): Tre Coni del Gambero Rosso, il miglior pistacchio d'Italia, latte da un alpeggio a 2000 metri. Orari, prezzi e come si fa la fila.
 - [Gruppi di cammino a Bergamo: 118 gruppi in 96 comuni, gratis](https://anyplans.in/bergamo/guide/gruppi-di-cammino-bergamo/): I gruppi di cammino di ATS Bergamo: 118 gruppi in 96 comuni, camminate di un'ora con un referente, iscrizione gratuita sul posto. Giorni, orari e punti di ritrovo dei prossimi giorni, aggiornati.
 - [Halloween 2026 a Bergamo: feste, serate e cose per bambini](https://anyplans.in/bergamo/guide/halloween-a-bergamo/): Halloween 2026 a Bergamo e provincia: le feste in discoteca, le serate a tema, le zucche e le feste per bambini, con data, ora e posto. Elenco aggiornato ogni notte fino al 31 ottobre.
-- [Mercatini di Natale 2026 a Bergamo e provincia: date e paesi](https://anyplans.in/bergamo/guide/mercatini-di-natale-bergamo/): I mercatini di Natale 2026 a Bergamo e in provincia, con date, orari e paesi, aggiornati ogni notte man mano che vengono annunciati: villaggi di Natale, presepi, concerti e Santa Lucia.
+- [Mercatini di Natale 2026 a Bergamo e provincia: date e paesi](https://anyplans.in/bergamo/guide/mercatini-di-natale-bergamo/): I mercatini di Natale 2026 a Bergamo e in provincia con le date: il villaggio in piazzale Alpini, Sarnico, Clusone, Selvino, Zogno e i mercatini di un giorno solo nei paesi.
 - [Dove fare colazione a Bergamo: le brioche migliori, prezzi](https://anyplans.in/bergamo/guide/migliore-colazione-bergamo/): Dove fare colazione a Bergamo e dintorni: il Caffè Cavour 1880 di Città Alta (Tre Torte del Gambero Rosso, brioche del Da Vittorio, 2,50 €) e La Serra Pastry Lab di Almè (Pasticcere Emergente d'Italia). Prezzi e indirizzi.
 - [Miglior gelateria a Bergamo: Gelato Contadino e le premiate](https://anyplans.in/bergamo/guide/migliore-gelateria-bergamo/): La miglior gelateria di Bergamo per noi è il Gelato Contadino (piazzale Risorgimento 7): Tre Coni del Gambero Rosso, il miglior pistacchio d'Italia. Sotto, le altre gelaterie della provincia premiate dalla guida 2026.
 - [Parcheggio aeroporto Bergamo: gratis 30 minuti, P1, P2, P3](https://anyplans.in/bergamo/guide/parcheggio-aeroporto-bergamo/): Aeroporto di Bergamo (BGY), parcheggi ufficiali: al P1 Est i primi 30 minuti sono gratis, al P1 i primi 10. P2 a piedi dal terminal, P3 a 1 km con navetta gratuita 24 ore su 24. Tariffe, regole e come risparmiare prenotando online.
