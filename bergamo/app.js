@@ -721,6 +721,8 @@ function slugify(t){
 function eventUrl(ev, city){
   const s = slugify(ev.title);
   if (ev.visibility === "private") return location.origin + "/bergamo/evento.html?id=" + ev.id;
-  return s ? location.origin + "/" + (city || "bergamo") + "/" + s
+  // ?id= (16/12/2026): lo slug è solo il titolo, e un evento settimanale ha più date con lo stesso titolo;
+  // senza l'id il link condiviso apriva un'altra data. 404.html e la pagina statica seguono l'id se c'è.
+  return s ? location.origin + "/" + (city || "bergamo") + "/" + s + "/?id=" + ev.id
            : location.origin + "/bergamo/evento.html?id=" + ev.id;
 }

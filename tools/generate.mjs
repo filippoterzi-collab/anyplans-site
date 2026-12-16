@@ -1748,7 +1748,9 @@ ${sim.length ? `<h2>${S.similar}</h2>${listHtml(sim)}` : ""}
 `;
   // Logged-in visitors (session in storage, same key as app.js) jump to the app page, which has join state, faces and
   // live counts; crawlers and visitors without an account have empty storage and stay on this static page.
-  const appScript = p.isPast ? "" : `<script>(function(){try{var s=JSON.parse(localStorage.getItem("anyplans_session")||sessionStorage.getItem("anyplans_session")||"null");if(s&&s.access_token)location.replace("${APP}/evento.html?id=${esc(p.id)}");}catch(_){}})();</script>`;
+  // A shared link carries ?id= of the exact date (app.js eventUrl, 16/12/2026): if it is another date with the same
+  // title, everyone (logged or not) goes to that event's app page, never to this page's nearest date.
+  const appScript = `<script>(function(){try{var q=(location.search.match(/[?&]id=([0-9a-f-]{36})(?:&|$)/)||[])[1];if(q&&q!=="${esc(p.id)}"){location.replace("${APP}/evento.html?id="+q);return;}${p.isPast ? "" : `var s=JSON.parse(localStorage.getItem("anyplans_session")||sessionStorage.getItem("anyplans_session")||"null");if(s&&s.access_token)location.replace("${APP}/evento.html?id=${esc(p.id)}");`}}catch(_){}})();</script>`;
   const mapHead = appScript + (hasMap ? `<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">` : "");
   const mapScript = hasMap ? `<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
 <script>
