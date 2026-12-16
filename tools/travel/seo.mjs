@@ -63,6 +63,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:13.5px;color:va
 function layout({ title, description, url, body, ld, crumbs }) {
   return `<!doctype html>
 <html lang="it"><head><meta charset="utf-8">
+<meta name="googlebot" content="noindex, follow"><!-- azzeramento Google 16/12/2026 -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
