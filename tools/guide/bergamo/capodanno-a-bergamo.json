@@ -6,27 +6,50 @@
  "titolo": "Capodanno a Bergamo 2027: piazza, feste, cenoni e serate",
  "h1": "Capodanno a Bergamo 2027",
  "descrizione": "Cosa fare a Bergamo la notte del 31 dicembre 2026: la festa gratis in piazzale Alpini, le serate senza cenone, i karaoke, i cenoni dai 40 ai 150 euro.",
- "lead": "Qui c'è quello che si fa a Bergamo e in provincia la notte del 31 dicembre 2026: la festa in piazza, le serate senza cenone, i karaoke, i cenoni. Lo aggiorniamo fino al 31. I prezzi sono quelli annunciati dai locali: prima di prenotare conferma con loro.",
+ "lead": "La festa gratis in piazza, le serate per ballare senza cenone, i karaoke, i teatri e 30 cenoni divisi per prezzo. Tutto quello che si fa la notte del 31 dicembre 2026 a Bergamo e in provincia.",
  "cta": {
-  "titolo": "Il gruppo per il 31 non è ancora fatto?",
-  "testo": "Scrivici su Instagram a @anyplans_bergamo: con chi ci scrive proviamo a organizzare una serata insieme. Più siamo, meglio è.",
+  "titolo": "Il gruppo per il 31 non c'è ancora?",
+  "testo": "Capita. Scrivici su Instagram: con chi ci scrive proviamo a mettere insieme una serata. Più siamo, meglio è.",
   "link": "Scrivici su Instagram",
   "url": "https://www.instagram.com/anyplans_bergamo/"
  },
  "sezioni": [
   {
-   "h2": "Con i gruppi di anyplans",
-   "testo": [
-    "Capodanno con il Seriana Run Club, al Collere. È sold out: per sapere se si libera un posto, scrivi in DM a @seriana_run_club."
-   ],
-   "cta": true
-  },
-  {
    "h2": "In piazza, gratis",
+   "corto": "In piazza",
+   "kicker": "Gratis",
+   "foto": "/guide/bergamo/capodanno-piazza.jpg",
+   "foto_alt": "La festa di Capodanno in piazza a Bergamo",
+   "didascalia": "Piazzale degli Alpini, la sera del 31",
    "testo": [
-    "Piazzale degli Alpini. La festa della città è «Voglio tornare negli anni '90», con frontman, dj, corpo di ballo e la musica dance di quegli anni. La organizza il Comune con Shining Production e PinkBear. Ingresso gratuito con prenotazione obbligatoria: si entra solo con il biglietto digitale, da viale Papa Giovanni XXIII. L'anno scorso i posti sono finiti, conviene prenotare presto.",
-    "La pista di pattinaggio in piazzale Alpini è aperta anche il 31, dal pomeriggio.",
-    "Il 1° gennaio: il Christmas Village in piazza Matteotti dalle 10, e i mercatini di Natale sul lungolago di Sarnico e a Clusone."
+    "La festa della città è «Voglio tornare negli anni '90», con frontman, dj, corpo di ballo e la musica dance di quegli anni. La organizza il Comune con Shining Production e PinkBear. Si entra solo con il biglietto digitale, da viale Papa Giovanni XXIII. L'anno scorso i posti sono finiti: conviene prenotare presto."
+   ],
+   "posti": [
+    {
+     "nome": "Voglio tornare negli anni '90",
+     "dove": "Piazzale degli Alpini, Bergamo · la sera del 31",
+     "gratis": true,
+     "link": "https://www.ticketone.it/event/voglio-tornare-negli-anni-90-nxt-station-22535553/",
+     "link_testo": "Prenota"
+    },
+    {
+     "nome": "Pista di pattinaggio",
+     "dove": "Piazzale degli Alpini · aperta anche il 31, dal pomeriggio",
+     "anyplans": "50529285",
+     "link": "https://nxtbergamo.it/bergamo-on-ice-star-garden/",
+     "link_testo": "Il sito"
+    },
+    {
+     "nome": "Christmas Village",
+     "dove": "Piazza Matteotti · 1° gennaio dalle 10",
+     "gratis": true
+    },
+    {
+     "nome": "Mercatini di Natale",
+     "dove": "Lungolago di Sarnico e Clusone · 1° gennaio",
+     "gratis": true,
+     "anyplans": "f874ea86"
+    }
    ],
    "embed": {
     "url": "https://www.instagram.com/p/Dg-UCiQileu/",
@@ -35,64 +58,414 @@
   },
   {
    "h2": "Una serata senza cenone",
+   "corto": "Senza cenone",
+   "kicker": "Per ballare",
+   "cta": true,
    "testo": [
-    "Per chi vuole ballare o stare in compagnia senza sedersi tre ore a tavola.",
-    "Daste, Bergamo: «3SOME di Capodanno» con Edoné e Utopia, musica elettronica dalle 23 fino a tardi, biglietto 16,50 €.",
-    "Keller Factory, Curno: concerto dei Radio 80 dalle 22.",
-    "Nakama Café, Bergamo: giochi da tavolo, karaoke tutti insieme e brindisi a mezzanotte, 25 €.",
-    "Retrobottega, Curno: niente menù fisso, si ordina dalla carta.",
-    "Rifugio Mut de Nes, Nese: «Capodanno ludico» con tre sessioni di giochi, cenone, e si continua il giorno dopo fino alle 15.",
-    "Dopo mezzanotte, con ingresso separato: il party di Into the Woods a Torre Boldone (ingresso libero fino a esaurimento), Le Chalet alla Roncola (15 € con un drink), Cafeteria a Treviolo (da 15 € con drink), Casa Costez a Bergamo (30 € dalle 23:30), il dopocena del GNAM a ChorusLife (30 € dalle 23:30)."
+    "Per chi vuole ballare o stare in compagnia senza sedersi tre ore a tavola."
    ],
-   "cta": true
+   "posti": [
+    {
+     "nome": "3SOME di Capodanno",
+     "dove": "Daste, Bergamo · dalle 23",
+     "prezzo": "21 €",
+     "cosa": "Edoné e Utopia, musica elettronica fino a tardi.",
+     "link": "https://dice.fm/event/nyl993-3some-di-capodanno-vol-3-31st-dec-daste-bergamo-tickets",
+     "link_testo": "Biglietti"
+    },
+    {
+     "nome": "Radio 80 in concerto",
+     "dove": "Keller Factory, Curno · dalle 22",
+     "link": "https://www.newkeller.it/prenota-ora",
+     "link_testo": "Prenota"
+    },
+    {
+     "nome": "Giochi e karaoke",
+     "dove": "Nakama Café, Bergamo",
+     "prezzo": "25 €",
+     "cosa": "Giochi da tavolo, karaoke tutti insieme e brindisi a mezzanotte.",
+     "link": "https://www.instagram.com/nakama.it/",
+     "link_testo": "Su Instagram"
+    },
+    {
+     "nome": "Niente menù fisso",
+     "dove": "Retrobottega, Curno",
+     "cosa": "Si ordina dalla carta.",
+     "link": "https://www.instagram.com/p/DgNRXkLIKa3/",
+     "link_testo": "Su Instagram"
+    },
+    {
+     "nome": "Capodanno ludico",
+     "dove": "Rifugio Mut de Nes, Nese",
+     "cosa": "Tre sessioni di giochi, il cenone, e si continua il giorno dopo fino alle 15.",
+     "link": "https://www.comune.alzano.bg.it/vivere-il-comune/eventi/capodanno-ludico-al-rifugio-mut-de-nes",
+     "link_testo": "Il sito"
+    }
+   ]
+  },
+  {
+   "h2": "Dopo mezzanotte",
+   "corto": "Dopo mezzanotte",
+   "kicker": "Dalle 23:30",
+   "testo": [
+    "Se ceni a casa e poi vuoi uscire: questi aprono la festa a chi arriva dopo cena, con un ingresso a parte."
+   ],
+   "posti": [
+    {
+     "nome": "Into the Woods",
+     "dove": "Torre Boldone",
+     "prezzo": "Libero",
+     "cosa": "Ingresso libero fino a esaurimento.",
+     "link": "https://www.instagram.com/p/DfVfQ-tihXR/",
+     "link_testo": "Su Instagram"
+    },
+    {
+     "nome": "Le Chalet",
+     "dove": "Roncola",
+     "prezzo": "15 €",
+     "cosa": "Con un drink.",
+     "link": "https://www.ristorantebelvedereroncola.com/le-chalet",
+     "link_testo": "Il sito"
+    },
+    {
+     "nome": "Cafeteria",
+     "dove": "Treviolo",
+     "prezzo": "da 15 €",
+     "cosa": "Con un drink.",
+     "link": "https://www.instagram.com/p/DgF2oM0inwo/",
+     "link_testo": "Su Instagram"
+    },
+    {
+     "nome": "Casa Costez",
+     "dove": "Bergamo · dalle 23:30",
+     "prezzo": "30 €",
+     "link": "https://www.instagram.com/p/DgqAK-hF_FA/",
+     "link_testo": "Su Instagram"
+    },
+    {
+     "nome": "Il dopocena del GNAM",
+     "dove": "ChorusLife, Bergamo · dalle 23:30",
+     "prezzo": "30 €",
+     "anyplans": "7c0808d2",
+     "link": "https://www.eventbrite.it/e/il-grande-gnam-capodanno-2027-una-notte-da-gatsby-tickets-2005507143854",
+     "link_testo": "Biglietti"
+    }
+   ]
   },
   {
    "h2": "Teatro e spettacoli",
-   "testo": [
-    "Katia Follesa, «Speciale Capodanno», ChorusLife Arena, alle 21:45, biglietti da 57 €.",
-    "«Magical Mystery Story», Teatro Donizetti, alle 22, da 40 a 80 €.",
-    "Concerto di Capodanno dell'Orchestra Filarmonica Italiana al Teatro Sociale, in Città Alta, il 1° gennaio alle 11, da 25 a 30 €."
-   ],
-   "cta": true
+   "corto": "Teatro",
+   "kicker": "Seduti",
+   "foto": "/guide/bergamo/capodanno-teatro.jpg",
+   "foto_alt": "Un teatro di Bergamo la sera di Capodanno",
+   "posti": [
+    {
+     "nome": "Katia Follesa, Speciale Capodanno",
+     "dove": "ChorusLife Arena · 21:45",
+     "prezzo": "da 57 €",
+     "link": "https://www.ticketone.it/event/katia-follesa-no-vabbe-mi-adoro-choruslife-arena-21652391/",
+     "link_testo": "Biglietti"
+    },
+    {
+     "nome": "Magical Mystery Story",
+     "dove": "Teatro Donizetti · 22:00",
+     "prezzo": "40–80 €",
+     "link": "https://teatrodonizetti.vivaticket.it/it/event/magical-mistery-story/306326",
+     "link_testo": "Biglietti"
+    },
+    {
+     "nome": "Concerto di Capodanno",
+     "dove": "Teatro Sociale, Città Alta · 1° gennaio, 11:00",
+     "prezzo": "25–30 €",
+     "cosa": "Orchestra Filarmonica Italiana.",
+     "link": "https://teatrodonizetti.vivaticket.it/it/event/concerto-di-capodanno/306329",
+     "link_testo": "Biglietti"
+    }
+   ]
   },
   {
    "h2": "Karaoke e feste di paese",
+   "corto": "Karaoke",
+   "kicker": "In provincia",
+   "cta": true,
+   "posti": [
+    {
+     "nome": "Badaboom",
+     "dove": "Verdellino · karaoke dalle 21:30",
+     "link": "https://www.instagram.com/p/DfaHcFNO-bT/",
+     "link_testo": "Su Instagram"
+    },
+    {
+     "nome": "Le Colline",
+     "dove": "Villa d'Almè · karaoke dalle 21:30"
+    },
+    {
+     "nome": "All'Angolo (Dieci10)",
+     "dove": "Grassobbio · karaoke dalle 21:30",
+     "link": "https://livemusicdieci10.it/",
+     "link_testo": "Il sito"
+    },
+    {
+     "nome": "Dó Siciliano",
+     "dove": "Pontirolo Nuovo · karaoke dalle 21:30",
+     "link": "https://dosiciliano.it/",
+     "link_testo": "Il sito"
+    },
+    {
+     "nome": "Festa al PalaSpirà",
+     "dove": "Spirano · dalle 21",
+     "link": "https://www.comune.spirano.bg.it/it/vivere/palaspira",
+     "link_testo": "Il sito"
+    },
+    {
+     "nome": "Capodanno nerazzurro",
+     "dove": "Oratorio San Giuseppe, Dalmine · concerto alle 22",
+     "anyplans": "8f6eeb1d",
+     "link": "https://sangiuseppedalmine.it/",
+     "link_testo": "Il sito"
+    },
+    {
+     "nome": "Cenone, musica e lotteria",
+     "dove": "Area fiera, Treviglio",
+     "anyplans": "104c92b3",
+     "cosa": "Iscrizioni chiuse il 13 dicembre."
+    },
+    {
+     "nome": "Festa dell'oratorio",
+     "dove": "Cazzano Sant'Andrea"
+    }
+   ]
+  },
+  {
+   "h2": "I cenoni, per prezzo",
+   "corto": "Cenoni",
+   "kicker": "A tavola",
+   "foto": "/guide/bergamo/capodanno-castello.jpg",
+   "foto_alt": "Un cenone di Capodanno in un castello della Bergamasca",
    "testo": [
-    "Karaoke di Capodanno dalle 21:30: Badaboom a Verdellino, Le Colline a Villa d'Almè, All'Angolo (Dieci10) a Grassobbio, Dó Siciliano a Pontirolo Nuovo.",
-    "Feste di Capodanno degli oratori e dei paesi: PalaSpirà a Spirano (dalle 21), oratorio San Giuseppe a Dalmine («Capodanno nerazzurro», con concerto alle 22), oratorio di Cazzano Sant'Andrea, area fiera di Treviglio (cenone, musica dal vivo e lotteria)."
+    "Trenta cenoni da Bergamo alle valli, divisi in tre fasce. Il prezzo è a persona."
    ],
-   "cta": true
-  },
-  {
-   "h2": "Il cenone, sotto i 75 €",
-   "testo": [
-    "Muretto, Bergamo: buffet senza limiti con 2 drink (o una bottiglia di prosecco ogni due persone), poi festa, 40 €.",
-    "Kaiseki, Ambivere: sushi a volontà, primo turno 29,90 €, secondo 60 €.",
-    "Niniva Lounge, Almè: 45–50 €. Meat Club, Curno: 69,90 €. Cafeteria, Treviolo: cenone da 69 €.",
-    "Bar Barrier, Bergamo: 70 €, c'è anche il menù vegetariano e senza lattosio. Agriturismo Capetone, Brignano Gera d'Adda: 70 €."
-   ]
-  },
-  {
-   "h2": "Il cenone, da 75 a 110 €",
-   "testo": [
-    "Into the Woods, Torre Boldone: cena cantata, 80 €. Coe, Curno: 88 €. Le Chalet, Roncola: 90 € con discoteca. Taverna di Rugantino, Curno: 99 €.",
-    "Casa Clelia, Sotto il Monte: 100 €. Arco Trattoria con Vista, Altino: 100 €. Ca' Fenile, Alzano Lombardo: 110 €, con tombolata. K Beach Club, Endine Gaiano: 110 €, fuochi sul lago. Tenuta Canova: 110 €."
-   ]
-  },
-  {
-   "h2": "Il cenone, sopra i 110 €",
-   "testo": [
-    "Castello Visconteo, Trezzo sull'Adda: 120 €, in barca sull'Adda. Villa Moroni, Stezzano: 129 €, ballo in maschera. Palazzo Colleoni, Romano di Lombardia: 130 €, danze dell'Ottocento.",
-    "Rifugio Terrerosse, Carona: 130 €. Hotel Panoramico, Fonteno: 130 €. GNAM, ChorusLife: 135 €, a tema Il Grande Gatsby.",
-    "Agriturismo Scuderia della Valle, Sant'Omobono Terme: 140 €. Castello degli Angeli, Carobbio degli Angeli: 140 €. Ex chiesa di San Pietro, Boccaleone: 150 €. Casa Costez, Bergamo: 150 €. Miramontino, Rota d'Imagna: cena e spa privata, 150 €."
+   "fasce": [
+    {
+     "titolo": "Sotto i 75 €",
+     "voci": [
+      {
+       "nome": "Kaiseki",
+       "dove": "Ambivere · sushi a volontà, primo turno (secondo 60 €)",
+       "prezzo": "29,90 €",
+       "link": "https://kaisekiambivere.plateform.app/reserve",
+       "link_testo": "Prenota"
+      },
+      {
+       "nome": "Muretto",
+       "dove": "Bergamo · buffet senza limiti e 2 drink, poi festa",
+       "prezzo": "40 €"
+      },
+      {
+       "nome": "Niniva Lounge",
+       "dove": "Almè",
+       "prezzo": "45–50 €",
+       "link": "https://www.niniva.it/prenota",
+       "link_testo": "Prenota"
+      },
+      {
+       "nome": "Cafeteria",
+       "dove": "Treviolo",
+       "prezzo": "69 €",
+       "link": "https://www.instagram.com/p/DgF2oM0inwo/",
+       "link_testo": "Su Instagram"
+      },
+      {
+       "nome": "Meat Club",
+       "dove": "Curno",
+       "prezzo": "69,90 €",
+       "link": "https://www.meatclubcurno.it/",
+       "link_testo": "Il sito"
+      },
+      {
+       "nome": "Bar Barrier",
+       "dove": "Bergamo · anche vegetariano e senza lattosio",
+       "prezzo": "70 €",
+       "link": "https://www.barbarrier.com/",
+       "link_testo": "Il sito"
+      },
+      {
+       "nome": "Agriturismo Capetone",
+       "dove": "Brignano Gera d'Adda",
+       "prezzo": "70 €",
+       "link": "https://capetone.it/menu-san-silvestro/",
+       "link_testo": "Il sito"
+      }
+     ]
+    },
+    {
+     "titolo": "Da 75 a 110 €",
+     "voci": [
+      {
+       "nome": "Into the Woods",
+       "dove": "Torre Boldone · cena cantata",
+       "prezzo": "80 €",
+       "link": "https://www.instagram.com/p/DfVfQ-tihXR/",
+       "link_testo": "Su Instagram"
+      },
+      {
+       "nome": "Coe",
+       "dove": "Curno",
+       "prezzo": "88 €"
+      },
+      {
+       "nome": "Le Chalet",
+       "dove": "Roncola · con discoteca",
+       "prezzo": "90 €",
+       "link": "https://www.ristorantebelvedereroncola.com/le-chalet",
+       "link_testo": "Il sito"
+      },
+      {
+       "nome": "Taverna di Rugantino",
+       "dove": "Curno",
+       "prezzo": "99 €",
+       "link": "https://latavernadirugantino.com/prenotazione-web/",
+       "link_testo": "Prenota"
+      },
+      {
+       "nome": "Casa Clelia",
+       "dove": "Sotto il Monte",
+       "prezzo": "100 €",
+       "link": "https://www.casaclelia.com/",
+       "link_testo": "Il sito"
+      },
+      {
+       "nome": "Arco Trattoria con Vista",
+       "dove": "Altino",
+       "prezzo": "100 €"
+      },
+      {
+       "nome": "Ca' Fenile",
+       "dove": "Alzano Lombardo · con tombolata",
+       "prezzo": "110 €",
+       "link": "https://www.agriturismocafenile.com/",
+       "link_testo": "Il sito"
+      },
+      {
+       "nome": "K Beach Club",
+       "dove": "Endine Gaiano · fuochi sul lago",
+       "prezzo": "110 €",
+       "link": "https://www.ristorantekbeach.it/",
+       "link_testo": "Il sito"
+      },
+      {
+       "nome": "Tenuta Canova",
+       "dove": "",
+       "prezzo": "110 €",
+       "link": "https://www.tenutacanova.com/",
+       "link_testo": "Il sito"
+      }
+     ]
+    },
+    {
+     "titolo": "Sopra i 110 €",
+     "voci": [
+      {
+       "nome": "Castello Visconteo",
+       "dove": "Trezzo sull'Adda · in barca sull'Adda",
+       "prezzo": "120 €",
+       "link": "https://www.addainsieme.it/product/capodanno-naviga-gusta-e-brinda-31-dicembre-ore-19-00/",
+       "link_testo": "Prenota"
+      },
+      {
+       "nome": "Villa Moroni",
+       "dove": "Stezzano · ballo in maschera",
+       "prezzo": "129 €",
+       "link": "https://eventinvilla.it/evento/cenone-di-capodanno-2027-in-villa-moroni/",
+       "link_testo": "Prenota"
+      },
+      {
+       "nome": "Palazzo Colleoni",
+       "dove": "Romano di Lombardia · danze dell'Ottocento",
+       "prezzo": "130 €",
+       "link": "https://palazzocolleoni.it/",
+       "link_testo": "Il sito"
+      },
+      {
+       "nome": "Rifugio Terrerosse",
+       "dove": "Carona",
+       "prezzo": "130 €",
+       "link": "https://www.rifugioterrerosse.it/",
+       "link_testo": "Il sito"
+      },
+      {
+       "nome": "Hotel Panoramico",
+       "dove": "Fonteno",
+       "prezzo": "130 €",
+       "link": "https://panoramicohotel.com/eventi/",
+       "link_testo": "Il sito"
+      },
+      {
+       "nome": "GNAM",
+       "dove": "ChorusLife · a tema Il Grande Gatsby",
+       "prezzo": "135 €",
+       "link": "https://www.eventbrite.it/e/il-grande-gnam-capodanno-2027-una-notte-da-gatsby-tickets-2005507143854",
+       "link_testo": "Biglietti"
+      },
+      {
+       "nome": "Scuderia della Valle",
+       "dove": "Sant'Omobono Terme · agriturismo",
+       "prezzo": "140 €",
+       "link": "https://www.scuderiadellavalle.it/",
+       "link_testo": "Il sito"
+      },
+      {
+       "nome": "Castello degli Angeli",
+       "dove": "Carobbio degli Angeli",
+       "prezzo": "140 €",
+       "link": "https://www.castellodegliangeli.com/",
+       "link_testo": "Il sito"
+      },
+      {
+       "nome": "Ex chiesa di San Pietro",
+       "dove": "Boccaleone",
+       "prezzo": "150 €"
+      },
+      {
+       "nome": "Casa Costez",
+       "dove": "Bergamo",
+       "prezzo": "150 €",
+       "link": "https://www.instagram.com/p/DgqAK-hF_FA/",
+       "link_testo": "Su Instagram"
+      },
+      {
+       "nome": "Miramontino",
+       "dove": "Rota d'Imagna · cena e spa privata",
+       "prezzo": "150 €",
+       "link": "https://miramontino.com/",
+       "link_testo": "Il sito"
+      }
+     ]
+    }
    ]
   },
   {
    "h2": "Se il gruppo per il 31 non c'è ancora",
+   "corto": "In compagnia",
+   "kicker": "In compagnia",
    "testo": [
     "Capita. Gli amici a Natale tornano al paese, oppure a Bergamo ci vivi da un anno.",
-    "Su anyplans ci sono già delle tavolate aperte per la sera del 31, per esempio al Queen Club di Cassinone (cena e festa, ognuno paga il suo): ti siedi con un gruppo che si sta formando.",
-    "E se non trovi quello che fa per te, scrivici su Instagram a @anyplans_bergamo: con chi ci scrive proviamo a mettere insieme una serata, così il 2027 lo iniziamo in compagnia."
+    "Su anyplans ci sono già delle tavolate aperte per la sera del 31: ti siedi con un gruppo che si sta formando.",
+    "E se non trovi quello che fa per te, scrivici su Instagram: con chi ci scrive proviamo a mettere insieme una serata, così il 2027 lo iniziamo in compagnia."
+   ],
+   "posti": [
+    {
+     "nome": "Tavolata al Queen Club",
+     "dove": "Cassinone, Seriate",
+     "cosa": "Cena e festa, ognuno paga il suo.",
+     "link": "https://www.instagram.com/discoteca_queen/",
+     "link_testo": "Su Instagram"
+    },
+    {
+     "nome": "Capodanno con il Seriana Run Club",
+     "dove": "Al Collere",
+     "cosa": "Sold out: per sapere se si libera un posto, scrivi in DM a @seriana_run_club."
+    }
    ],
    "cta": true
   }
@@ -110,7 +483,7 @@
   },
   {
    "q": "Cosa fare a Capodanno a Bergamo senza spendere tanto?",
-   "a": "La piazza (gratis), la serata a Daste (16,50 €), il Nakama (25 €), il buffet del Muretto (40 €) o le feste degli oratori in provincia."
+   "a": "La piazza (gratis), la serata a Daste (21 €), il Nakama (25 €), il buffet del Muretto (40 €) o le feste degli oratori in provincia."
   },
   {
    "q": "Dove festeggiare il Capodanno a Bergamo senza cenone?",
@@ -121,10 +494,30 @@
    "a": "Il Concerto di Capodanno al Teatro Sociale alle 11, il Christmas Village in piazza Matteotti e i mercatini di Sarnico e Clusone."
   }
  ],
- "fonti": [],
  "correlate": [
   "mercatini-di-natale-bergamo",
   "santa-lucia-bergamo"
  ],
- "slug": "capodanno-a-bergamo"
+ "slug": "capodanno-a-bergamo",
+ "copertina": "/guide/bergamo/capodanno-copertina.jpg",
+ "copertina_alt": "Un gruppo di amici brinda con i fuochi d'artificio sopra Bergamo",
+ "breve": [
+  {
+   "k": "Gratis",
+   "v": "Festa anni '90 in piazzale degli Alpini, con prenotazione"
+  },
+  {
+   "k": "Da 21 €",
+   "v": "Serate senza cenone: Daste, Keller, Nakama"
+  },
+  {
+   "k": "29,90–150 €",
+   "v": "I cenoni, dal sushi a volontà al castello sull'Adda"
+  },
+  {
+   "k": "1° gennaio",
+   "v": "Concerto di Capodanno al Teatro Sociale alle 11"
+  }
+ ],
+ "nota": "I prezzi sono quelli annunciati dai locali e la guida la aggiorniamo fino al 31: prima di prenotare conferma con loro, qualcosa può cambiare o essere già sold out."
 }
