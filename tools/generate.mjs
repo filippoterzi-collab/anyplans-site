@@ -569,7 +569,13 @@ for (const r of (TESTI.raccolte || [])) {
   const solo = r.solo ? new Set(r.solo) : null, nDate = (p) => (p.dates || []).length;
   const list = pages.filter(p => (tipi.has(p.sport) || ((r.gratis ? (p.price_cents == null || Number(p.price_cents) <= 0) : true) && (rx ? rx.test(testo(p)) : true)))
     && (!solo || solo.has(p.sport)) && (!r.ricorrenti || nDate(p) >= 3) && (!r.singole || nDate(p) <= 1));
+  // 16/12/2026: la categoria "aperitivo" (app, build 20) ha lo stesso indirizzo della raccolta "aperitivi" e la
+  // corsa di Bergamo si fermava su "tipo duplicato". Se una categoria ha già l'indirizzo della raccolta, la
+  // raccolta la assorbe: una pagina sola, con gli eventi di tutte e due.
+  const gemello = types.findIndex(x => !x.raccolta && x.slug === r.key);
+  if (gemello >= 0) { for (const p of types[gemello].list) if (!list.includes(p)) list.push(p); }
   if (list.filter(p => !p.isPast).length < MIN_INDEX) continue;
+  if (gemello >= 0) types.splice(gemello, 1);
   const sport = "raccolta:" + r.key;
   types.push({ kind: "tipo", sport, raccolta: true, slug: r.key, list,
                t: { sport, key: r.key, key_en: r.key_en, e: r.e, label: r.label, label_en: r.label_en,
@@ -896,6 +902,8 @@ function eventiGuida(g) {
   if (!up.length) return "";
   return `<h2>${esc(e.titolo || "In programma")}</h2>${listHtml(up)}${ixs.length ? `<p class="m">${ixs.map(x => `<a class="lnk" href="${esc(indexUrl(x))}">${esc(ixs.length === 1 ? (e.tutti || "Vedi tutti") : tLabel(x.t))} (${x.list.filter(p => !p.isPast).length})</a>`).join(" · ")}</p>` : ""}`;
 }
+// "cta" nel json della guida ({testo, link, url}): un riquadro con il bottone, ripetuto dopo ogni sezione che ha "cta": true (16/12/2026)
+const ctaGuida = (c) => `<div class="box"><p><b>${esc(c.titolo || "")}</b> ${esc(c.testo)}</p><div class="cta"><a class="btn" href="${esc(c.url)}" rel="noopener">${esc(c.link)}</a></div></div>`;
 function guidePage(g) {
   const url = guideUrl(g);
   const image = g.copertina ? `${SITE}${g.copertina}` : OG_DEFAULT;
@@ -913,7 +921,7 @@ ${g.eventi ? ricorrenzaBox(ricorrenze().find(o => o.raccolta === g.eventi.tipo),
 ${g.copertina ? `<div class="cover"><img src="${esc(g.copertina)}" alt="${esc(g.copertina_alt || g.titolo)}" width="800" height="450" loading="eager" decoding="async" style="object-fit:cover"></div>${g.copertina_credito ? `<div class="m" style="font-size:12.5px">${esc(g.copertina_credito)}</div>` : ""}` : ""}
 ${g.posto ? postoHtml(g.posto, g) : ""}
 ${igEmbed(g.embed)}
-${sezioni.map(x => `<section class="box"><h2>${esc(x.h2)}</h2>${postoHtml(x.posto, g)}${(x.testo || []).map(t => `<p>${esc(t)}</p>`).join("")}${igEmbed(x.embed)}</section>`).join("\n")}
+${sezioni.map(x => `<section class="box"><h2>${esc(x.h2)}</h2>${postoHtml(x.posto, g)}${(x.testo || []).map(t => `<p>${esc(t)}</p>`).join("")}${igEmbed(x.embed)}</section>${x.cta && g.cta ? ctaGuida(g.cta) : ""}`).join("\n")}
 ${g.runclub ? runClubGuida() : ""}
 ${eventiGuida(g)}
 ${faq.length ? faqHtml(faq) : ""}
@@ -930,7 +938,7 @@ ${(g.fonti || []).length ? `<div class="m"><b>Fonti</b>: ${g.fonti.map(f => `<a 
   const conEmbed = g.embed || sezioni.some(x => x.embed);
   return { html: layout({ title: cut(g.titolo, 60) + " | anyplans", description: cut(g.descrizione, 160), url, image, ogType: "article", modified: agg,
     jsonLd: [jsonld(article), lista, faq.length ? faqLd(faq) : ""].filter(Boolean).join("\n"),
-    body: body + (conEmbed ? `<script async src="https://www.instagram.com/embed.js"></script>` : ""), alt: null }), lastmod: agg };
+    body: body + (conEmbed ? `<script async src="https://www.instagram.com/embed.js"></script>` : ""), alt: null, google: !!g.google }), lastmod: agg };
 }
 function guideIndex() {
   const url = guideIndexUrl();
@@ -1257,8 +1265,9 @@ const ITALIA = { "@type": "Country", name: "Italia" };
 // Azzeramento Google (16/12/2026, deciso da Filippo dopo 7 settimane senza ripresa dal crollo del 26/10):
 // tutte le pagine generate dicono noindex SOLO a Google (meta googlebot). Restano online e indicizzabili
 // per Bing/ChatGPT e per le persone; la home statica resta indicizzata. Per annullare: togliere GOOGLE_NOINDEX.
+// Una guida approvata da Filippo torna su Google con "google": true nel suo json (16/12/2026: si riapre una pagina alla volta).
 const GOOGLE_NOINDEX = '<meta name="googlebot" content="noindex, follow">';
-function layout({ title, description, url, image, jsonLd, body, ogType = "website", modified = NOW, head = "", alt = null, about = CITY_LD, vecchio = false }) {
+function layout({ title, description, url, image, jsonLd, body, ogType = "website", modified = NOW, head = "", alt = null, about = CITY_LD, vecchio = false, google = false }) {
   // alt: the same page in the other language (hreflang); Italian is the default for everyone else
   const itUrl = en() ? alt : url, enUrl = en() ? url : alt;
   const crumbLd = lastCrumbs ? jsonld({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: lastCrumbs.map(([l, h], i) =>
@@ -1287,7 +1296,7 @@ ${itUrl && enUrl ? `<link rel="alternate" hreflang="it" href="${esc(itUrl)}">
 <link rel="alternate" hreflang="x-default" href="${esc(itUrl)}">` : ""}
 ${vecchio ? '<meta name="robots" content="noindex, follow">'
   : '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">'}
-${GOOGLE_NOINDEX}
+${google && !vecchio ? "" : GOOGLE_NOINDEX}
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
