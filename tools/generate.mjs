@@ -1254,6 +1254,10 @@ const CITY_LD = { "@type": "City", name: CITY_NAME,
   address: { "@type": "PostalAddress", addressLocality: CITY_NAME, addressRegion: PROV, addressCountry: "IT" },
   geo: { "@type": "GeoCoordinates", latitude: C.lat, longitude: C.lng } };
 const ITALIA = { "@type": "Country", name: "Italia" };
+// Azzeramento Google (16/12/2026, deciso da Filippo dopo 7 settimane senza ripresa dal crollo del 26/10):
+// tutte le pagine generate dicono noindex SOLO a Google (meta googlebot). Restano online e indicizzabili
+// per Bing/ChatGPT e per le persone; la home statica resta indicizzata. Per annullare: togliere GOOGLE_NOINDEX.
+const GOOGLE_NOINDEX = '<meta name="googlebot" content="noindex, follow">';
 function layout({ title, description, url, image, jsonLd, body, ogType = "website", modified = NOW, head = "", alt = null, about = CITY_LD, vecchio = false }) {
   // alt: the same page in the other language (hreflang); Italian is the default for everyone else
   const itUrl = en() ? alt : url, enUrl = en() ? url : alt;
@@ -1283,6 +1287,7 @@ ${itUrl && enUrl ? `<link rel="alternate" hreflang="it" href="${esc(itUrl)}">
 <link rel="alternate" hreflang="x-default" href="${esc(itUrl)}">` : ""}
 ${vecchio ? '<meta name="robots" content="noindex, follow">'
   : '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">'}
+${GOOGLE_NOINDEX}
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
