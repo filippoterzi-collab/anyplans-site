@@ -5,16 +5,42 @@
  "titolo": "Mercatini di Natale 2026 a Bergamo e provincia: date e paesi",
  "h1": "Mercatini di Natale 2026 a Bergamo e provincia",
  "descrizione": "I mercatini di Natale 2026 a Bergamo e in provincia con le date: il villaggio in piazzale Alpini, Sarnico, Clusone, Selvino, Zogno e i mercatini di un giorno solo nei paesi.",
- "lead": "I mercatini di Natale a Bergamo e in provincia vanno avanti fino all'Epifania. Qui sotto ci sono quelli in programma da oggi, con le date, divisi tra quelli che durano tutte le feste e quelli di un giorno solo. La lista in fondo si aggiorna ogni notte.",
+ "lead": "Dove sono i mercatini di Natale 2026 a Bergamo e in provincia, con le date: il villaggio in città, quelli che durano fino all'Epifania, quelli di un weekend solo e i presepi. Sotto c'è anche la lista degli eventi di Natale, che si aggiorna ogni notte.",
  "sezioni": [
   {
    "h2": "In città",
-   "testo": [
-    "Piazzale degli Alpini: fino al 10 gennaio c'è Bergamo on Ice, la grande pista di ghiaccio con il bosco di luci intorno, musica e cucina. Il villaggio di Natale con le casette è dal 17 al 27 dicembre.",
-    "Christmas Village in piazza Matteotti: aperto anche il 1° gennaio, dalle 10.",
-    "Sabato 19 dicembre, visite guidate gratuite ai presepi e alle natività di Città Alta, con partenza da piazza della Cittadella."
-   ],
+   "corto": "In città",
+   "kicker": "Bergamo",
    "cta": true,
+   "testo": [
+    "A Bergamo il Natale sta in piazzale degli Alpini, davanti alla stazione: pista di ghiaccio, bosco di luci e, dal 17 dicembre, le casette."
+   ],
+   "posti": [
+    {
+     "nome": "Bergamo on Ice",
+     "dove": "Piazzale degli Alpini · fino al 10 gennaio",
+     "prezzo": "Pista",
+     "cosa": "La grande pista di ghiaccio con il bosco di luci intorno, musica e cucina.",
+     "anyplans": "50529285"
+    },
+    {
+     "nome": "Villaggio di Natale",
+     "dove": "Piazzale degli Alpini · dal 17 al 27 dicembre",
+     "gratis": true,
+     "cosa": "Le casette con artigianato, dolci e vin brulé."
+    },
+    {
+     "nome": "Christmas Village",
+     "dove": "Piazza Matteotti · aperto anche il 1° gennaio, dalle 10",
+     "gratis": true
+    },
+    {
+     "nome": "Presepi di Città Alta",
+     "dove": "Partenza da piazza della Cittadella · sabato 19 dicembre",
+     "gratis": true,
+     "cosa": "Visite guidate gratuite ai presepi e alle natività."
+    }
+   ],
    "embed": {
     "url": "https://www.instagram.com/reel/Dfz2gdVCpKl/",
     "account": "nxtbergamo"
@@ -22,40 +48,128 @@
   },
   {
    "h2": "Quelli che durano tutte le feste",
-   "testo": [
-    "Sarnico, sul lungolago: dal 17 dicembre al 6 gennaio.",
-    "Clusone, in piazza dell'Orologio: dal 19 dicembre al 6 gennaio. Dal 19 al 27 dicembre a Palazzo Gorra c'è anche la Casa Bergamasca di Babbo Natale.",
-    "Selvino, in centro: dal 19 dicembre al 6 gennaio.",
-    "Zogno, in piazza Genieri d'Italia: dal 19 al 27 dicembre.",
-    "Gorlago, la Casa di Babbo Natale in municipio: dal 24 dicembre al 6 gennaio."
+   "corto": "Fino all'Epifania",
+   "kicker": "Fino al 6 gennaio",
+   "foto": "/guide/bergamo/mercatini-lago.jpg",
+   "foto_alt": "Mercatino di Natale sul lungolago",
+   "didascalia": "Il mercatino sul lungolago, a Sarnico",
+   "posti": [
+    {
+     "nome": "Sarnico",
+     "dove": "Sul lungolago · dal 17 dicembre al 6 gennaio",
+     "gratis": true,
+     "anyplans": "f874ea86"
+    },
+    {
+     "nome": "Clusone",
+     "dove": "Piazza dell'Orologio · dal 19 dicembre al 6 gennaio",
+     "gratis": true,
+     "cosa": "Dal 19 al 27 dicembre a Palazzo Gorra c'è anche la Casa Bergamasca di Babbo Natale.",
+     "anyplans": "36aec3e9"
+    },
+    {
+     "nome": "Selvino",
+     "dove": "In centro · dal 19 dicembre al 6 gennaio",
+     "gratis": true
+    },
+    {
+     "nome": "Zogno",
+     "dove": "Piazza Genieri d'Italia · dal 19 al 27 dicembre",
+     "gratis": true
+    },
+    {
+     "nome": "Gorlago",
+     "dove": "Casa di Babbo Natale in municipio · dal 24 dicembre al 6 gennaio",
+     "gratis": true
+    }
    ]
   },
   {
    "h2": "Quelli di un giorno solo",
+   "corto": "Un giorno solo",
+   "kicker": "Segnati la data",
+   "cta": true,
    "testo": [
-    "Sabato 19 e domenica 20 dicembre: all'abbazia benedettina di San Paolo d'Argon.",
-    "Sabato 19 dicembre: Cirano di Gandino, piazza Papa Giovanni a Curno.",
-    "Domenica 20 dicembre: Verdellino (piazzale del mercato), Bondo di Colzate, Cambianica di Tavernola Bergamasca, Scanzorosciate.",
-    "Giovedì 24 dicembre: Treviglio, nel centro storico.",
-    "Martedì 5 gennaio: Gandino, in piazza del Comune."
+    "Nei paesi molti mercatini durano un weekend, a volte un giorno. Il 19 e il 20 dicembre sono i giorni con più scelta."
    ],
-   "cta": true
+   "posti": [
+    {
+     "nome": "San Paolo d'Argon",
+     "dove": "All'abbazia benedettina · sabato 19 e domenica 20 dicembre",
+     "gratis": true
+    },
+    {
+     "nome": "Cirano di Gandino",
+     "dove": "Sabato 19 dicembre",
+     "gratis": true
+    },
+    {
+     "nome": "Curno",
+     "dove": "Piazza Papa Giovanni · sabato 19 dicembre",
+     "gratis": true
+    },
+    {
+     "nome": "Verdellino",
+     "dove": "Piazzale del mercato · domenica 20 dicembre",
+     "gratis": true
+    },
+    {
+     "nome": "Bondo di Colzate",
+     "dove": "Domenica 20 dicembre",
+     "gratis": true
+    },
+    {
+     "nome": "Cambianica di Tavernola",
+     "dove": "Domenica 20 dicembre",
+     "gratis": true
+    },
+    {
+     "nome": "Scanzorosciate",
+     "dove": "Domenica 20 dicembre",
+     "gratis": true
+    },
+    {
+     "nome": "Treviglio",
+     "dove": "Centro storico · giovedì 24 dicembre",
+     "gratis": true
+    },
+    {
+     "nome": "Gandino",
+     "dove": "Piazza del Comune · martedì 5 gennaio",
+     "gratis": true
+    }
+   ]
   },
   {
-   "h2": "Presepi",
-   "testo": [
-    "A Gandino il Museo dei Presepi fa visite guidate dal 19 dicembre al 6 gennaio.",
-    "A Berbenno, alla Casa Museo Andrea Vitali, c'è la casa di Babbo Natale con visita guidata, dal 19 dicembre al 3 gennaio."
+   "h2": "Presepi e case di Babbo Natale",
+   "corto": "Presepi",
+   "kicker": "Con i bambini",
+   "foto": "/guide/bergamo/mercatini-presepe.jpg",
+   "foto_alt": "Un presepe fatto a mano in una chiesa",
+   "posti": [
+    {
+     "nome": "Museo dei Presepi",
+     "dove": "Gandino · visite guidate dal 19 dicembre al 6 gennaio"
+    },
+    {
+     "nome": "Casa di Babbo Natale",
+     "dove": "Casa Museo Andrea Vitali, Berbenno · dal 19 dicembre al 3 gennaio",
+     "cosa": "Con visita guidata."
+    }
    ]
   },
   {
    "h2": "Santa Lucia, prima di Babbo Natale",
+   "corto": "Santa Lucia",
+   "kicker": "Tradizione",
    "testo": [
     "A Bergamo i regali ai bambini, per tradizione, li porta Santa Lucia, nella notte tra il 12 e il 13 dicembre. Per questo dicembre qui comincia prima: le fiere e i mercatini di Santa Lucia arrivano prima di quelli di Natale."
    ]
   },
   {
    "h2": "Cosa c'è in un mercatino",
+   "corto": "Cosa trovi",
+   "kicker": "In breve",
    "testo": [
     "Casette di legno con artigianato e decorazioni, vin brulé, dolci, presepi e spesso un concerto o il coro. Nei paesi della provincia molti mercatini durano un solo weekend: per questo conviene guardare le date."
    ]
@@ -102,5 +216,26 @@
   "testo": "Scrivici su Instagram a @anyplans_bergamo: se siamo in tanti a voler andare allo stesso mercatino, ci troviamo lì.",
   "link": "Scrivici su Instagram",
   "url": "https://www.instagram.com/anyplans_bergamo/"
- }
+ },
+ "copertina": "/guide/bergamo/mercatini-copertina.jpg",
+ "copertina_alt": "Un mercatino di Natale al tramonto in una piazza di paese",
+ "breve": [
+  {
+   "k": "In città",
+   "v": "Bergamo on Ice in piazzale Alpini fino al 10 gennaio, casette dal 17 al 27"
+  },
+  {
+   "k": "Fino al 6/1",
+   "v": "Sarnico sul lago, Clusone e Selvino"
+  },
+  {
+   "k": "19 e 20/12",
+   "v": "Il weekend con più mercatini di un giorno solo"
+  },
+  {
+   "k": "Presepi",
+   "v": "Museo dei Presepi di Gandino, visite in Città Alta il 19"
+  }
+ ],
+ "nota": "Date e orari sono quelli annunciati dai comuni e dagli organizzatori: col maltempo qualche mercatino può spostarsi, meglio controllare prima di partire."
 }
