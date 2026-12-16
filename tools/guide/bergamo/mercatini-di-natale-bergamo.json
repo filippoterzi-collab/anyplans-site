@@ -1,12 +1,53 @@
 {
  "tipo": "articolo",
  "data": "2026-10-04",
- "aggiornato": "2026-10-04",
+ "aggiornato": "2026-12-16",
  "titolo": "Mercatini di Natale 2026 a Bergamo e provincia: date e paesi",
  "h1": "Mercatini di Natale 2026 a Bergamo e provincia",
- "descrizione": "I mercatini di Natale 2026 a Bergamo e in provincia, con date, orari e paesi, aggiornati ogni notte man mano che vengono annunciati: villaggi di Natale, presepi, concerti e Santa Lucia.",
- "lead": "I mercatini di Natale a Bergamo e in provincia cominciano di solito a fine novembre e vanno avanti fino all'Epifania. Questa pagina si riempie man mano che vengono annunciati: data, orari e paese di ognuno, aggiornati ogni notte.",
+ "descrizione": "I mercatini di Natale 2026 a Bergamo e in provincia con le date: il villaggio in piazzale Alpini, Sarnico, Clusone, Selvino, Zogno e i mercatini di un giorno solo nei paesi.",
+ "lead": "I mercatini di Natale a Bergamo e in provincia vanno avanti fino all'Epifania. Qui sotto ci sono quelli in programma da oggi, con le date, divisi tra quelli che durano tutte le feste e quelli di un giorno solo. La lista in fondo si aggiorna ogni notte.",
  "sezioni": [
+  {
+   "h2": "In città",
+   "testo": [
+    "Piazzale degli Alpini: fino al 10 gennaio c'è Bergamo on Ice, la grande pista di ghiaccio con il bosco di luci intorno, musica e cucina. Il villaggio di Natale con le casette è dal 17 al 27 dicembre.",
+    "Christmas Village in piazza Matteotti: aperto anche il 1° gennaio, dalle 10.",
+    "Sabato 19 dicembre, visite guidate gratuite ai presepi e alle natività di Città Alta, con partenza da piazza della Cittadella."
+   ],
+   "cta": true,
+   "embed": {
+    "url": "https://www.instagram.com/reel/Dfz2gdVCpKl/",
+    "account": "nxtbergamo"
+   }
+  },
+  {
+   "h2": "Quelli che durano tutte le feste",
+   "testo": [
+    "Sarnico, sul lungolago: dal 17 dicembre al 6 gennaio.",
+    "Clusone, in piazza dell'Orologio: dal 19 dicembre al 6 gennaio. Dal 19 al 27 dicembre a Palazzo Gorra c'è anche la Casa Bergamasca di Babbo Natale.",
+    "Selvino, in centro: dal 19 dicembre al 6 gennaio.",
+    "Zogno, in piazza Genieri d'Italia: dal 19 al 27 dicembre.",
+    "Gorlago, la Casa di Babbo Natale in municipio: dal 24 dicembre al 6 gennaio."
+   ]
+  },
+  {
+   "h2": "Quelli di un giorno solo",
+   "testo": [
+    "Sabato 19 e domenica 20 dicembre: all'abbazia benedettina di San Paolo d'Argon.",
+    "Sabato 19 dicembre: Cirano di Gandino, piazza Papa Giovanni a Curno.",
+    "Domenica 20 dicembre: Verdellino (piazzale del mercato), Bondo di Colzate, Cambianica di Tavernola Bergamasca, Scanzorosciate.",
+    "Giovedì 24 dicembre: Treviglio, nel centro storico.",
+    "Martedì 5 gennaio: Gandino, in piazza del Comune."
+   ],
+   "cta": true
+  },
+  {
+   "h2": "Presepi",
+   "testo": [
+    "A Gandino il Museo dei Presepi fa visite guidate dal 19 dicembre al 6 gennaio.",
+    "A Berbenno, alla Casa Museo Andrea Vitali, c'è la casa di Babbo Natale con visita guidata, dal 19 dicembre al 3 gennaio."
+   ]
+  },
   {
    "h2": "Santa Lucia, prima di Babbo Natale",
    "testo": [
@@ -28,6 +69,18 @@
  },
  "faq": [
   {
+   "q": "Quando ci sono i mercatini di Natale a Bergamo?",
+   "a": "In città il villaggio di Natale in piazzale degli Alpini va dal 17 al 27 dicembre, e il Christmas Village in piazza Matteotti è aperto anche il 1° gennaio."
+  },
+  {
+   "q": "Quali mercatini di Natale in provincia di Bergamo durano fino all'Epifania?",
+   "a": "Sarnico sul lungolago, Clusone in piazza dell'Orologio e Selvino: tutti fino al 6 gennaio."
+  },
+  {
+   "q": "Dove vedere i presepi a Bergamo?",
+   "a": "In Città Alta con le visite guidate gratuite di sabato 19 dicembre, e al Museo dei Presepi di Gandino fino al 6 gennaio."
+  },
+  {
    "q": "Quando iniziano i mercatini di Natale a Bergamo?",
    "a": "Di solito a fine novembre, e vanno avanti fino all'Epifania. Le date di ogni mercatino sono nell'elenco di questa pagina, aggiornato ogni notte."
   },
@@ -36,15 +89,18 @@
    "a": "Per tradizione Santa Lucia, nella notte tra il 12 e il 13 dicembre."
   }
  ],
- "fonti": [
-  {
-   "nome": "Eventi di Natale a Bergamo, su anyplans",
-   "url": "https://anyplans.in/bergamo/natale/"
-  }
- ],
+ "fonti": [],
  "correlate": [
-  "sagre-bergamasche-cosa-si-mangia",
+  "capodanno-a-bergamo",
+  "santa-lucia-bergamo",
   "cosa-fare-a-bergamo-con-i-bambini"
  ],
- "slug": "mercatini-di-natale-bergamo"
+ "slug": "mercatini-di-natale-bergamo",
+ "google": true,
+ "cta": {
+  "titolo": "Ci vai in compagnia?",
+  "testo": "Scrivici su Instagram a @anyplans_bergamo: se siamo in tanti a voler andare allo stesso mercatino, ci troviamo lì.",
+  "link": "Scrivici su Instagram",
+  "url": "https://www.instagram.com/anyplans_bergamo/"
+ }
 }
