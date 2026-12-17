@@ -84,17 +84,35 @@ function myUid(){
   try { return JSON.parse(atob(session.access_token.split(".")[1])).sub; } catch (_) { return null; }
 }
 
-async function refreshSession(){
-  try {
-    const r = await fetch(SB_URL + "/auth/v1/token?grant_type=refresh_token", {
-      method: "POST", headers: {"apikey": SB_ANON, "Content-Type": "application/json"},
-      body: JSON.stringify({ refresh_token: session.refresh_token })
-    });
-    if (!r.ok) return false;
-    const b = await r.json();
-    saveSession({ ...session, access_token: b.access_token, refresh_token: b.refresh_token });
-    return true;
-  } catch (_) { return false; }
+// Un solo rinnovo alla volta (17/12/2026): la home fa molte chiamate insieme e ognuna rinnovava per conto suo.
+// Torna "ok", "invalid" (il server rifiuta la sessione: si esce) o "retry" (rete o server giu': si resta collegati).
+let refreshing = null;
+function storedSession(){
+  for (const st of ["localStorage", "sessionStorage"]) {
+    try { const x = JSON.parse(window[st].getItem("anyplans_session")); if (x && x.refresh_token) return x; } catch (_) {}
+  }
+  return null;
+}
+function refreshSession(usedToken){
+  if (refreshing) return refreshing;
+  const other = storedSession();   // un'altra scheda puo' aver gia' rinnovato
+  if (other && other.access_token !== usedToken && other.refresh_token !== session.refresh_token) { session = other; return Promise.resolve("ok"); }
+  if (session.access_token !== usedToken) return Promise.resolve("ok");
+  refreshing = (async () => {
+    try {
+      const r = await fetch(SB_URL + "/auth/v1/token?grant_type=refresh_token", {
+        method: "POST", headers: {"apikey": SB_ANON, "Content-Type": "application/json"},
+        body: JSON.stringify({ refresh_token: session.refresh_token })
+      });
+      if (r.status === 400 || r.status === 401 || r.status === 403) return "invalid";
+      if (!r.ok) return "retry";
+      const b = await r.json();
+      if (!b.access_token || !b.refresh_token) return "retry";
+      saveSession({ ...session, access_token: b.access_token, refresh_token: b.refresh_token, expires_at: b.expires_at });
+      return "ok";
+    } catch (_) { return "retry"; }
+  })().finally(() => { refreshing = null; });
+  return refreshing;
 }
 
 // escape per tutto ciò che viene dal backend o da terzi e finisce in innerHTML
@@ -113,6 +131,7 @@ function esc(t){
 const FEED_LISTA = "feed_activities?select=id,sport,emoji,title,meeting_point_text,lat,lng,start_at,end_at,going_count,max_participants,my_status,is_mine,waitlist_count,claimed_by,gender_allowed,price_cents,photo_url,source,source_url,visibility,host_name,host_avatar,club_name,community_id,community_name";
 async function rpc(name, body, retry = true){
   let r;
+  const used = session && session.access_token;
   try {
     r = await fetch(SB_URL + "/rest/v1/rpc/" + name, {
       method: "POST",
@@ -121,8 +140,10 @@ async function rpc(name, body, retry = true){
     });
   } catch (_) { return null; }
   if (r.status === 401 && retry && session && session.refresh_token) {
-    if (await refreshSession()) return rpc(name, body, false);
-    logout(); return null;
+    const esito = await refreshSession(used);
+    if (esito === "ok") return rpc(name, body, false);
+    if (esito === "invalid") logout();
+    return null;
   }
   return r;
 }
