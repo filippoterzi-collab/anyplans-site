@@ -17,7 +17,7 @@
   }
   :root{
     --blue:#1B4FD8; --blue-lo:#1440AF; --tint:#E9EEFB;
-    --ink:#191919; --grey:#6E6E73; --bg:#FBF9F5;
+    --ink:#191919; --grey:#66666B; --bg:#FBF9F5;
     --round: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
     --display: "Bricolage Grotesque", var(--round);
   }
@@ -89,7 +89,7 @@
   .row .cnt{background:var(--tint); color:var(--blue); font-weight:700; font-size:11.5px; padding:3px 9px; border-radius:999px;}
   .row.out{color:var(--grey);}
   .fw-numlink{display:block; color:inherit;} .fw-numlink:hover{border-color:var(--blue);}
-  .foot{font-size:11.5px; color:#999; text-align:center;}
+  .foot{font-size:11.5px; color:#66666B; text-align:center;}
   .foot a:hover{color:var(--blue);}
   main.viewing{align-items:flex-start;}
   [hidden]{display:none !important;}
@@ -148,17 +148,17 @@
     </div>
     <div>
       <label>Sei <span style="color:var(--blue)">*</span></label>
-      <div class="seg" id="seg-gender">
+      <div class="seg" id="seg-gender" role="group" aria-label="Sei">
         <button type="button" data-g="donna" onclick="setGender('donna')">Donna</button>
         <button type="button" data-g="uomo" onclick="setGender('uomo')">Uomo</button>
         <button type="button" data-g="non_binary" onclick="setGender('non_binary')">Altro</button>
       </div>
-      <p class="hint">Serve per gli eventi riservati alle donne o agli uomini. Non lo mostriamo a nessuno.</p>
+      <p class="hint">Serve per gli eventi riservati alle donne o agli uomini. Chi è iscritto ad anyplans lo vede nel tuo profilo.</p>
     </div>
     <div>
       <label for="birth">La tua data di nascita <span style="color:var(--blue)">*</span></label>
       <input id="birth" type="date" required>
-      <p class="hint">Serve solo per confermare che hai almeno 18 anni. Non la mostriamo a nessuno.</p>
+      <p class="hint">Serve per confermare che hai almeno 18 anni. Nel profilo si vede la tua età, non la data.</p>
     </div>
     <div id="extra" hidden>
       <div style="margin-bottom:20px">
@@ -168,11 +168,12 @@
       <div>
         <label for="ig">Instagram <span style="color:var(--grey); font-weight:600">(se vuoi)</span></label>
         <div class="igrow"><span onclick="this.nextElementSibling.focus()">instagram.com/</span><input id="ig" type="text" maxlength="30" placeholder="Il tuo nome utente Instagram" autocomplete="off" autocapitalize="none"></div>
-        <p class="hint">Lo vedono solo le persone iscritte ai tuoi stessi eventi.</p>
+        <p class="hint">Lo vede chi è iscritto ad anyplans e apre il tuo profilo.</p>
       </div>
     </div>
     <button class="btn" id="btn" type="submit">Entra su anyplans</button>
     <p class="note" id="note"><span style="color:var(--blue)">*</span> Obbligatorio</p>
+    <p class="hint">Come usiamo questi dati: <a href="/privacy-it.html" style="text-decoration:underline">informativa privacy</a>.</p>
     <button class="textbtn" id="btn-logout" type="button" hidden onclick="if(confirm('Vuoi uscire?')) logout()">Esci da anyplans</button>
   </form>
 
@@ -220,7 +221,7 @@
   </div>
 </main>
 
-<script src="app.js?v=1793801808"></script>
+<script src="app.js?v=1797517361"></script>
 <script>
   requireLogin();
   mountTabbar("profilo");
@@ -417,7 +418,7 @@
   let genderChoice = null;
   function setGender(g){
     genderChoice = g;
-    document.querySelectorAll("#seg-gender button").forEach(b => b.classList.toggle("on", b.dataset.g === g));
+    document.querySelectorAll("#seg-gender button").forEach(b => { b.classList.toggle("on", b.dataset.g === g); b.setAttribute("aria-pressed", b.dataset.g === g); });
   }
   // ---- salvataggio ----
   async function saveProfile(e){

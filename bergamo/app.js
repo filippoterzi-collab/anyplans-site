@@ -622,7 +622,7 @@ function mountNav(active, opts){
     .sn .brand{display:flex; align-items:center; gap:9px; font-family:"Bricolage Grotesque", ui-rounded, system-ui, sans-serif; font-weight:800;
                font-size:20px; letter-spacing:-.045em; line-height:1; color:#191919; text-decoration:none;}
     .sn .brand img{width:28px; height:28px; display:block;}
-    .sn .lnk{font-weight:600; font-size:15px; color:#6E6E73; text-decoration:none;}
+    .sn .lnk{font-weight:600; font-size:15px; color:#66666B; text-decoration:none;}
     .sn .lnk.on{font-weight:700; color:#1B4FD8;}
     .sn .right{margin-left:auto; display:flex; align-items:center; gap:12px;}
     .sn .cta{background:#1B4FD8; color:#fff; font-weight:700; font-size:13.5px; padding:9px 16px; border-radius:999px; white-space:nowrap; text-decoration:none;}
@@ -655,7 +655,7 @@ function mountNav(active, opts){
         <div id="menu" hidden>
           <div style="padding:9px 12px; border-bottom:1px solid rgba(25,25,25,.08); margin-bottom:4px">
             <div id="menu-name" style="font-weight:700; font-size:14px"></div>
-            <div id="menu-email" style="font-size:12px; color:#6E6E73; overflow:hidden; text-overflow:ellipsis">${esc((session && session.email) || "")}</div>
+            <div id="menu-email" style="font-size:12px; color:#66666B; overflow:hidden; text-overflow:ellipsis">${esc((session && session.email) || "")}</div>
           </div>
           <a href="profilo.html">Il mio profilo</a>
           <a href="miei.html">I miei eventi</a>
@@ -719,7 +719,7 @@ function mountTabbar(active){
       #tabbar{display:flex; position:fixed; left:0; right:0; bottom:0; z-index:45; background:#fff;
         border-top:1.5px solid rgba(25,25,25,.10); padding:6px 4px calc(6px + env(safe-area-inset-bottom));}
       #tabbar a{flex:1; display:flex; flex-direction:column; align-items:center; gap:3px;
-        font-weight:700; font-size:10.5px; color:#6E6E73; text-decoration:none; padding:4px 0;}
+        font-weight:700; font-size:10.5px; color:#66666B; text-decoration:none; padding:4px 0;}
       #tabbar a svg{width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
       #tabbar a.on{color:#1B4FD8;}
       #tabbar a.crea svg{width:40px; height:40px; background:#1B4FD8; color:#fff; border-radius:999px; padding:9px; margin-top:-16px; box-shadow:0 4px 12px rgba(27,79,216,.35);}
@@ -747,3 +747,30 @@ function eventUrl(ev, city){
   return s ? location.origin + "/" + (city || "bergamo") + "/" + s + "/?id=" + ev.id
            : location.origin + "/bergamo/evento.html?id=" + ev.id;
 }
+
+// accessibilità (17/12/2026): interruttori, foto e righe cliccabili si usano anche da tastiera, Esc chiude le finestre,
+// e chi cerca un campo lo vede. I div con onclick restano com'erano: qui si aggiungono ruolo, fuoco e tasti.
+(function(){
+  const st = document.createElement("style");
+  st.textContent = `[role=button]:focus-visible,[role=switch]:focus-visible,summary:focus-visible,textarea:focus-visible,.chip:focus-within{outline:2px solid #1B4FD8;outline-offset:2px}
+    .srch:focus-within,.search:focus-within,.prefix:focus-within,.igrow:focus-within,.cc-field:focus-within,.ck-in:focus-within{outline:2px solid #1B4FD8;outline-offset:1px}`;
+  document.head.appendChild(st);
+  const NAMES = { pic: "Scegli una foto", ph: "Scegli una foto" };
+  const SEL = ".toggle-row[onclick], #pic[onclick], #ph[onclick], .row[onclick]";
+  function dress(el){
+    const sw = el.classList.contains("toggle-row");
+    if (!el.hasAttribute("role")) el.setAttribute("role", sw ? "switch" : "button");
+    if (!el.hasAttribute("tabindex")) el.tabIndex = 0;
+    if (NAMES[el.id] && !el.hasAttribute("aria-label")) el.setAttribute("aria-label", NAMES[el.id]);
+    const state = sw ? ["aria-checked", "on"] : el.classList.contains("row") ? ["aria-pressed", "in"] : null;
+    if (state) { const v = String(el.classList.contains(state[1])); if (el.getAttribute(state[0]) !== v) el.setAttribute(state[0], v); }
+  }
+  const all = () => document.querySelectorAll(SEL).forEach(dress);
+  function start(){ all(); new MutationObserver(all).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] }); }
+  document.body ? start() : document.addEventListener("DOMContentLoaded", start);
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") document.querySelectorAll(".ov:not([hidden]), .mov:not([hidden])").forEach(o => { o.hidden = true; });
+    const el = e.target;
+    if ((e.key === "Enter" || e.key === " ") && el.matches && el.matches(SEL) && !el.hasAttribute("onkeydown")) { e.preventDefault(); el.click(); }
+  });
+})();

@@ -16,7 +16,7 @@
   }
   :root{
     --blue:#1B4FD8; --blue-lo:#1440AF; --tint:#E9EEFB;
-    --ink:#191919; --grey:#6E6E73; --bg:#FBF9F5; --green:#1E8E3E; --red:#B3261E;
+    --ink:#191919; --grey:#66666B; --bg:#FBF9F5; --green:#137333; --red:#B3261E;
     --round: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
     --display: "Bricolage Grotesque", var(--round);
   }
@@ -73,7 +73,7 @@
   .tag.ok{background:#E6F4EA; color:var(--green);}
   .tag.in{background:var(--green); color:#fff;}
   .tag.adm{background:var(--blue); color:#fff;}
-  .tag.wait{background:#FFF3E0; color:#B4530A;}
+  .tag.wait{background:#FFF3E0; color:#9E4707;}
   .person .r{margin-top:2px;}
   .more{position:relative;}
   .more > button{width:34px; height:34px; border-radius:50%; border:1.5px solid rgba(25,25,25,.16); background:#fff; cursor:pointer; font-size:18px; line-height:1; color:var(--grey); font-family:var(--round); letter-spacing:1px;}
@@ -149,7 +149,7 @@
       <div class="sec">Chi c'è <small id="list-n"></small></div>
       <div class="tools" style="margin-top:10px">
         <input id="q" type="search" placeholder="Cerca per nome" oninput="draw()">
-        <select id="filter" onchange="draw()">
+        <select id="filter" aria-label="Filtra le persone" onchange="draw()">
           <option value="all">Tutti</option>
           <option value="in">Entrati</option>
           <option value="notin">Non ancora entrati</option>
@@ -173,7 +173,7 @@
   </div>
 </main>
 <div id="toast"></div>
-<script src="app.js?v=1793801808"></script>
+<script src="app.js?v=1797517361"></script>
 <script>
   requireLogin();
   mountNav("i miei eventi", { col: 860 });

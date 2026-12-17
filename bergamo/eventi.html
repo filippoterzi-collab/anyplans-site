@@ -18,7 +18,7 @@
   }
   :root{
     --blue:#1B4FD8; --blue-lo:#1440AF; --tint:#E9EEFB;
-    --ink:#191919; --grey:#6E6E73; --bg:#FBF9F5;
+    --ink:#191919; --grey:#66666B; --bg:#FBF9F5;
     --round: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
     --display: "Bricolage Grotesque", var(--round);
   }
@@ -148,7 +148,7 @@
   .ev .tile{width:52px; height:52px; background:var(--tint); border-radius:13px; display:flex;
             align-items:center; justify-content:center; font-size:26px; flex-shrink:0;}
   .ev .time{font-size:12.5px; font-weight:700; color:var(--blue);}
-  .ev .time .soon, .pop .soon{color:#B4530A;}
+  .ev .time .soon, .pop .soon{color:#9E4707;}
   /* in evidenza (deciso 06/09/2026): i piani che si fanno già, 2+ persone */
   .ev.hot{border-color:var(--blue); box-shadow:0 6px 18px rgba(27,79,216,.12);}
   .ev .fa{display:inline-flex; align-items:center; gap:4px; background:var(--tint); color:var(--blue); font-weight:800; font-size:12px; padding:3px 9px; border-radius:999px; margin-top:6px;}
@@ -156,10 +156,10 @@
   .pin.hot{width:50px; height:50px; font-size:24px; box-shadow:0 0 0 3px var(--blue), 0 4px 14px rgba(27,79,216,.35);}
   .pin.people::after, .pin.hot::after{content:attr(data-n); position:absolute; right:-6px; top:-6px; min-width:20px; height:20px; padding:0 5px; border-radius:999px; background:var(--blue); color:#fff; font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center; font-family:var(--round); border:2px solid #fff;}
   /* orario sopra ogni pin, sempre (deciso 06/09/2026: "così uno sulla mappa vede quanto manca") */
-  .pin .tm{position:absolute; top:-26px; left:50%; transform:translateX(-50%); white-space:nowrap; background:#E8F5EC; color:#1E8E3E; font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px; pointer-events:none;}
-  .pin .tm.soon{background:#FDEEDC; color:#B4530A;}
+  .pin .tm{position:absolute; top:-26px; left:50%; transform:translateX(-50%); white-space:nowrap; background:#E8F5EC; color:#137333; font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px; pointer-events:none;}
+  .pin .tm.soon{background:#FDEEDC; color:#9E4707;}
   /* un evento già cominciato resta in lista finché non finisce: si vede a colpo d'occhio */
-  .ev .time .live, .pop .live{color:#0E8A4A;}
+  .ev .time .live, .pop .live{color:#0A733C;}
   .ev .t{font-weight:700; font-size:15px;} .ev a.t:hover{color:var(--blue);}
   .ev .m{font-size:12.5px; color:var(--grey);}
   .ev .tile{position:relative;}
@@ -349,7 +349,7 @@
         <h2 id="cc-h-what">Oppure scrivi cosa cerchi</h2>
         <div class="cc-col">
           <form class="cc-field cc-what" id="cc-what" onsubmit="event.preventDefault(); search()">
-            <svg class="lens" viewBox="0 0 24 24" fill="none" stroke="#6E6E73" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
+            <svg class="lens" viewBox="0 0 24 24" fill="none" stroke="#66666B" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
             <input id="q" placeholder="Per esempio: c'è qualcuno che fa ceramica?" aria-labelledby="cc-h-what" autocomplete="off"
                    enterkeyhint="search" oninput="document.getElementById('cc-what').classList.toggle('has', !!this.value.trim())">
             <button type="submit" class="cc-go" aria-label="Cerca">
@@ -391,7 +391,7 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
-<script src="app.js?v=1793801808"></script>
+<script src="app.js?v=1797517361"></script>
 <script>
   // sessione passata via #s= quando il browser blocca lo storage (safari su file://)
   if (!session && location.hash.startsWith("#s=")) {

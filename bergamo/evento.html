@@ -25,7 +25,7 @@
   }
   :root{
     --blue:#1B4FD8; --blue-lo:#1440AF; --tint:#E9EEFB;
-    --ink:#191919; --grey:#6E6E73; --bg:#FBF9F5; --red:#B3261E;
+    --ink:#191919; --grey:#66666B; --bg:#FBF9F5; --red:#B3261E;
     --round: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
     --display: "Bricolage Grotesque", var(--round);
   }
@@ -53,7 +53,7 @@
            font-weight:700; font-size:14px; padding:12px 8px;}
 
   main{max-width:860px; margin:0 auto; padding:16px 22px 70px; display:flex; flex-direction:column; gap:18px;}
-  #when b.live{color:#1E8E3E;} #when b.soon{color:#B4530A;}
+  #when b.live{color:#137333;} #when b.soon{color:#9E4707;}
   .cover{width:100%; height:230px; background:var(--tint); border-radius:22px; display:flex;
          align-items:center; justify-content:center; font-size:96px;}
   .chips{display:flex; gap:8px; flex-wrap:wrap;}
@@ -93,15 +93,15 @@
   .sec span{color:var(--grey); font-weight:600; font-size:13px;}
   .note{font-size:13px; color:var(--grey);}
   /* chi ci va: pannello con conteggio, barra dei posti, righe degli iscritti e blocco "chi organizza" */
-  .gcount{display:flex; align-items:center; gap:8px; font-weight:700; font-size:14.5px; color:#1E8E3E;}
-  .gcount .dot{width:8px; height:8px; border-radius:999px; background:#1E8E3E; flex-shrink:0;}
+  .gcount{display:flex; align-items:center; gap:8px; font-weight:700; font-size:14.5px; color:#137333;}
+  .gcount .dot{width:8px; height:8px; border-radius:999px; background:#137333; flex-shrink:0;}
   .gcount .free{color:var(--grey); font-weight:600; font-size:13px;}
   .faces{display:inline-flex; align-items:center; margin-right:2px;}
   .faces .avatar{width:28px; height:28px; font-size:12px; border:2px solid #fff; margin-left:-9px; box-shadow:0 0 0 1px rgba(25,25,25,.06);}
   .faces .avatar:first-child{margin-left:0;}
   .gbar{height:6px; border-radius:999px; background:rgba(25,25,25,.08); overflow:hidden;}
-  .gbar i{display:block; height:100%; background:#1E8E3E; border-radius:999px; width:0; transition:width .4s ease;}
-  .gbar.full i{background:#B4530A;}
+  .gbar i{display:block; height:100%; background:#137333; border-radius:999px; width:0; transition:width .4s ease;}
+  .gbar.full i{background:#9E4707;}
   .sec2{display:flex; align-items:center; justify-content:space-between; gap:10px; font-weight:800; font-size:15px; margin-top:6px;}
   .sec2 .textbtn{font-size:13px; padding:6px 10px; color:var(--blue); background:#fff; border:1.5px solid rgba(25,25,25,.12); border-radius:999px;}
   .plist{display:flex; flex-direction:column; background:#fff; border:1.5px solid rgba(25,25,25,.10); border-radius:14px; overflow:hidden;}
@@ -113,9 +113,9 @@
   .person .s{font-size:12.5px; color:var(--grey); min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .person .r{margin-left:auto; display:flex; align-items:center; gap:8px; flex-shrink:0;}
   .person .tag{font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--tint); color:var(--blue);}
-  .person .tag.ok{background:#E6F4EA; color:#1E8E3E;}
+  .person .tag.ok{background:#E6F4EA; color:#137333;}
   .person .tag.adm{background:var(--blue); color:#fff;}
-  .person .tag.in{background:#E6F4EA; color:#1E8E3E;}
+  .person .tag.in{background:#E6F4EA; color:#137333;}
   .person .act{font-size:11.5px; color:var(--blue); font-weight:700; background:none; border:none; cursor:pointer;
                font-family:var(--round); padding:0;}
   .calmenu{display:flex; gap:8px; flex-wrap:wrap; background:#fff; border:1.5px solid rgba(25,25,25,.12);
@@ -345,7 +345,7 @@
   <div class="sheet">
     <div style="display:flex; align-items:center; justify-content:space-between; gap:12px">
       <h2>Condividi l'evento</h2>
-      <button class="x" onclick="document.getElementById('share-ov').hidden=true">×</button>
+      <button class="x" onclick="document.getElementById('share-ov').hidden=true" aria-label="Chiudi">×</button>
     </div>
     <div class="preview"><div class="em" id="sh-em"></div><div><div class="t" id="sh-t"></div><div class="m" id="sh-m"></div></div></div>
     <p class="note" id="sh-priv" hidden>🔒 Questo evento è privato: lo vede solo chi riceve questo link.</p>
@@ -365,7 +365,7 @@
   <div class="sheet">
     <div style="display:flex; align-items:center; justify-content:space-between; gap:12px">
       <h2>Il mio biglietto</h2>
-      <button class="x" onclick="document.getElementById('ticket-ov').hidden=true">×</button>
+      <button class="x" onclick="document.getElementById('ticket-ov').hidden=true" aria-label="Chiudi">×</button>
     </div>
     <div class="ticket">
       <div style="font-size:40px" id="tk-em"></div>
@@ -413,7 +413,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="app.js?v=1793801808"></script>
+<script src="app.js?v=1797517361"></script>
 <script>
   const params = new URLSearchParams(location.search);
   const id = params.get("id");
@@ -917,7 +917,7 @@
     x.fillStyle = "#191919"; x.font = "800 62px " + DISPLAY;
     let y = wrapText(x, ev.title, 290, 150, 840, 68, 3);
     const when = new Date(ev.start_at);
-    x.fillStyle = "#6E6E73"; x.font = "600 30px " + ROUND; y += 24;
+    x.fillStyle = "#66666B"; x.font = "600 30px " + ROUND; y += 24;
     x.fillText(daySub(when) + ", " + timeStr(when) + " · " + (ev.meeting_point_text || "Bergamo") + " · anyplans.in", 290, y);
     x.fillStyle = "#1B4FD8"; x.beginPath(); x.roundRect(70, 470, 260, 84, 42); x.fill();
     x.fillStyle = "#fff"; x.font = "800 40px " + DISPLAY; x.fillText("Ci sei?", 130, 527);

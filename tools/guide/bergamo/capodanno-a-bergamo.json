@@ -19,8 +19,8 @@
    "corto": "In piazza",
    "kicker": "Gratis",
    "foto": "/guide/bergamo/capodanno-piazza.jpg",
-   "foto_alt": "La festa di Capodanno in piazza a Bergamo",
-   "didascalia": "Piazzale degli Alpini, la sera del 31",
+   "foto_alt": "Illustrazione: due persone a una festa di Capodanno in piazza",
+   "didascalia": "Immagine creata con l'intelligenza artificiale",
    "testo": [
     "La festa della città è «Voglio tornare negli anni '90», con frontman, dj, corpo di ballo e la musica dance di quegli anni. La organizza il Comune con Shining Production e PinkBear. Si entra solo con il biglietto digitale, da viale Papa Giovanni XXIII. L'anno scorso i posti sono finiti: conviene prenotare presto."
    ],
@@ -169,7 +169,7 @@
    "corto": "Teatro",
    "kicker": "Seduti",
    "foto": "/guide/bergamo/capodanno-teatro.jpg",
-   "foto_alt": "Un teatro di Bergamo la sera di Capodanno",
+   "foto_alt": "Illustrazione: un teatro la sera di Capodanno",
    "posti": [
     {
      "nome": "Katia Follesa, Speciale Capodanno",
@@ -193,7 +193,8 @@
      "link": "https://teatrodonizetti.vivaticket.it/it/event/concerto-di-capodanno/306329",
      "link_testo": "Biglietti"
     }
-   ]
+   ],
+   "didascalia": "Immagine creata con l'intelligenza artificiale"
   },
   {
    "h2": "Karaoke e feste di paese",
@@ -253,7 +254,7 @@
    "corto": "Cenoni",
    "kicker": "A tavola",
    "foto": "/guide/bergamo/capodanno-castello.jpg",
-   "foto_alt": "Un cenone di Capodanno in un castello della Bergamasca",
+   "foto_alt": "Illustrazione: un cenone di Capodanno in un castello",
    "testo": [
     "Trenta cenoni da Bergamo alle valli, divisi in tre fasce. Il prezzo è a persona."
    ],
@@ -457,7 +458,8 @@
       }
      ]
     }
-   ]
+   ],
+   "didascalia": "Immagine creata con l'intelligenza artificiale"
   },
   {
    "h2": "Se il gruppo per il 31 non c'è ancora",
@@ -515,7 +517,7 @@
  ],
  "slug": "capodanno-a-bergamo",
  "copertina": "/guide/bergamo/capodanno-copertina.jpg",
- "copertina_alt": "Un gruppo di amici brinda con i fuochi d'artificio sopra Bergamo",
+ "copertina_alt": "Illustrazione: un gruppo di amici brinda con i fuochi d'artificio su una città",
  "breve": [
   {
    "k": "Gratis",
@@ -534,5 +536,6 @@
    "v": "Concerto di Capodanno al Teatro Sociale alle 11"
   }
  ],
- "nota": "I prezzi sono quelli annunciati dai locali e la guida la aggiorniamo fino al 31: prima di prenotare conferma con loro, qualcosa può cambiare o essere già sold out."
+ "nota": "I prezzi sono quelli annunciati dai locali e la guida la aggiorniamo fino al 31: prima di prenotare conferma con loro, qualcosa può cambiare o essere già sold out.",
+ "copertina_credito": "Le immagini di questa guida sono create con l'intelligenza artificiale: non mostrano i posti veri."
 }

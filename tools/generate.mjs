@@ -878,7 +878,9 @@ function placeLd(p) {
 // un post Instagram del posto, col codice ufficiale di Instagram (blockquote + embed.js): la foto resta
 // loro, con il nome dell'account e il link al profilo. È il modo di mostrare la foto vera di un locale
 // senza copiarla (regole delle foto in marketing/foto-bergamo/LEGGIMI.md, UI.md §3.12).
-const igEmbed = (e) => !e ? "" : `<blockquote class="instagram-media" data-instgrm-permalink="${esc(e.url)}?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:0;border-radius:12px;margin:16px 0;max-width:540px;min-width:280px;width:100%"><a href="${esc(e.url)}" rel="noopener">${esc(e.testo || `Un post di @${e.account} su Instagram`)}</a></blockquote>`;
+// dal 17/12/2026 il post si carica solo se lo chiede chi legge: prima ogni visita alla guida contattava Meta
+const igEmbed = (e) => !e ? "" : `<div class="ig-box" data-ig="${esc(e.url)}" style="background:#fff;border:1.5px solid rgba(25,25,25,.12);border-radius:12px;margin:16px 0;padding:18px;max-width:540px"><p style="margin:0 0 12px"><a class="lnk" href="${esc(e.url)}" rel="noopener">${esc(e.testo || `Un post di @${e.account} su Instagram`)}</a></p><button type="button" class="btn" style="border:0;cursor:pointer">Mostra il post qui</button><p style="font-size:13px;margin:10px 0 0;color:var(--grey)">Se lo mostri, Instagram (Meta) riceve dati come il tuo indirizzo IP e può usare cookie.</p></div>`;
+const IG_CLICK = `<script>document.querySelectorAll(".ig-box button").forEach(function(b){b.addEventListener("click",function(){var d=b.closest(".ig-box"),q=document.createElement("blockquote");q.className="instagram-media";q.setAttribute("data-instgrm-permalink",d.dataset.ig);q.setAttribute("data-instgrm-version","14");q.style.cssText="background:#fff;border:0;border-radius:12px;margin:16px 0;max-width:540px;min-width:280px;width:100%";d.replaceWith(q);if(window.instgrm)window.instgrm.Embeds.process();else if(!document.getElementById("ig-js")){var s=document.createElement("script");s.id="ig-js";s.async=true;s.src="https://www.instagram.com/embed.js";document.body.appendChild(s)}})})</script>`;
 // "eventi": la guida mostra gli eventi veri in programma di un tipo o di una raccolta (le sagre, le
 // visite guidate, le castagnate), presi dal database a ogni corsa: il testo resta, la lista non invecchia
 // i run club della città giorno per giorno, dal database (gruppi e ritrovi fissi), come nella pagina
@@ -923,7 +925,7 @@ const GUIDE_CSS = `<style>
 .gd-hero h1{color:#fff;font-size:clamp(38px,8vw,72px);margin:0}
 .gd-top h1{font-size:clamp(36px,7vw,60px);margin:18px 0 0}
 .gd-kicker{display:inline-block;font:700 12px/1 var(--round);letter-spacing:.12em;text-transform:uppercase;background:#F2B705;color:#111;padding:7px 10px;border-radius:4px;margin-bottom:14px}
-.gd-meta{margin-top:14px;font-size:14.5px;line-height:1.4;opacity:.9}
+.gd-meta{margin-top:14px;font-size:14.5px;line-height:1.4}
 .gd-top .gd-meta{color:var(--mut,#6b6f78)}
 .gd-col{max-width:680px;width:100%;margin:0 auto}
 .gd .lead{font-family:Georgia,serif;font-size:21px;line-height:1.5;margin:34px 0 26px;color:var(--ink)}
@@ -1036,7 +1038,7 @@ ${g.nota ? `<p class="m" style="margin-top:28px">${esc(g.nota)}</p>` : ""}
   return { html: layout({ title: cut(g.titolo, 60) + " | anyplans", description: cut(g.descrizione, 160), url, image, ogType: "article", modified: agg,
     head: GUIDE_CSS,
     jsonLd: [jsonld(article), lista, faq.length ? faqLd(faq) : ""].filter(Boolean).join("\n"),
-    body: body + (conEmbed ? `<script async src="https://www.instagram.com/embed.js"></script>` : ""), alt: null, google: !!g.google }), lastmod: agg };
+    body: body + (conEmbed ? IG_CLICK : ""), alt: null, google: !!g.google }), lastmod: agg };
 }
 function guideIndex() {
   const url = guideIndexUrl();
@@ -1251,7 +1253,7 @@ const months = monthsWanted.filter(m => (monthIdx.get(m) || []).length >= MIN_WH
 // ── shared layout ─────────────────────────────────────────────────────────────
 const CSS = `
 @font-face{font-family:"Bricolage Grotesque";src:url("/bricolage-grotesque-latin-800-normal.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
-:root{--blue:#1B4FD8;--blue-lo:#1440AF;--tint:#E9EEFB;--ink:#191919;--grey:#6E6E73;--bg:#FBF9F5;--round:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif;--display:"Bricolage Grotesque",var(--round)}
+:root{--blue:#1B4FD8;--blue-lo:#1440AF;--tint:#E9EEFB;--ink:#191919;--grey:#66666B;--bg:#FBF9F5;--round:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif;--display:"Bricolage Grotesque",var(--round)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--round);color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
@@ -1278,7 +1280,7 @@ main{max-width:860px;margin:0 auto;padding:16px 22px 70px;display:flex;flex-dire
 .nearby li+li{border-top:1px solid rgba(25,25,25,.08)}.nearby li a{display:grid;grid-template-columns:44px minmax(0,1fr) 16px;gap:12px;align-items:center;padding:10px 12px;min-height:64px;color:inherit;text-decoration:none}
 .nearby .em{width:44px;height:44px;border-radius:12px;background:var(--tint);display:grid;place-items:center;font-size:22px}
 .nearby .c{display:flex;flex-direction:column;gap:2px;min-width:0}.nearby .t{font-weight:700;font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.nearby .m{font-size:13px;color:var(--grey)}.nearby .m .soon{color:#B4530A}.nearby .m .now{color:#137333}
+.nearby .m{font-size:13px;color:var(--grey)}.nearby .m .soon{color:#9E4707}.nearby .m .now{color:#137333}
 .nearby .m3{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:2px}.nearby .g{font-size:13px;font-weight:700;color:#137333}
 .nearby .ar{color:var(--grey);font-size:16px}.nearby .lnk{display:inline-block;padding:12px 0;font-weight:700}
 @media (max-width:599px){.nearby li:nth-child(n+4){display:none}}
@@ -1322,10 +1324,10 @@ main{max-width:860px;margin:0 auto;padding:16px 22px 70px;display:flex;flex-dire
 .cost{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--tint);color:var(--blue);white-space:nowrap}
 .ig{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:var(--blue);text-decoration:none}
 .ig svg{width:15px;height:15px}
-.ig.wa{color:#1E8E3E}
+.ig.wa{color:#137333}
 .btn.ico{display:inline-flex;align-items:center;gap:7px}
 .btn.ico svg{width:16px;height:16px}
-.btn.ico.wa{color:#1E8E3E;border-color:#1E8E3E}
+.btn.ico.wa{color:#137333;border-color:#137333}
 .meet{display:flex;align-items:flex-start;gap:8px;font-size:15px;font-weight:600;margin:6px 0}
 .meet .n{color:var(--grey);font-weight:500}
 @media (max-width:700px){.rc-grid{grid-template-columns:1fr}.rc{grid-template-columns:56px minmax(0,1fr);grid-template-areas:"logo body" "foot foot" "go go"}.rc .go{justify-self:start}}
@@ -1344,7 +1346,7 @@ main{max-width:860px;margin:0 auto;padding:16px 22px 70px;display:flex;flex-dire
 .upd{font-size:12.5px;color:var(--grey)}
 .cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .cover #map{display:block;width:100%;height:100%;cursor:pointer}
-.hero-when{align-items:flex-start}.hero-when .place{color:var(--blue);font-weight:700;display:block;margin-top:2px}.hero-when .t b.rel{color:#B4530A;margin-left:6px}.hero-when .t b.rel.now{color:#1E8E3E}
+.hero-when{align-items:flex-start}.hero-when .place{color:var(--blue);font-weight:700;display:block;margin-top:2px}.hero-when .t b.rel{color:#9E4707;margin-left:6px}.hero-when .t b.rel.now{color:#137333}
 #domande details{border-top:1px solid rgba(25,25,25,.08);padding:10px 0}#domande details:first-of-type{border-top:0}#domande summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:10px}#domande summary::-webkit-details-marker{display:none}#domande summary::after{content:"+";color:var(--blue);font-weight:800}#domande details[open] summary::after{content:"–"}#domande details p{margin:8px 0 0;color:var(--grey);font-size:14.5px}
 footer{border-top:1px solid rgba(0,0,0,.06);padding:32px 22px 44px;color:var(--grey);font-size:13.5px}
 footer .wrap{max-width:860px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
@@ -1823,7 +1825,7 @@ ${p.description ? `<div class="box"><h2>${S.about}</h2>${E ? `<div class="m">${/
 ${p.going > 0 && !p.isPast ? `<div class="box">
   <h2>${S.who} <span class="s">(${p.going})</span></h2>
   <div><b style="color:#137333">${esc(goingPhrase(p.going, p, true))}</b>${p.max ? ` <span class="m">· ${p.going >= p.max ? S.full : `${p.max - p.going} ${p.max - p.going === 1 ? S.free1 : S.freeN} ${S.of} ${p.max}`}</span>` : ""}</div>
-  ${p.max ? `<div style="height:8px;border-radius:999px;background:#E6F4EA;overflow:hidden"><i style="display:block;height:100%;width:${Math.min(100, Math.round(p.going / p.max * 100))}%;background:${p.going >= p.max ? "#B3261E" : "#1E8E3E"};border-radius:999px"></i></div>` : ""}
+  ${p.max ? `<div style="height:8px;border-radius:999px;background:#E6F4EA;overflow:hidden"><i style="display:block;height:100%;width:${Math.min(100, Math.round(p.going / p.max * 100))}%;background:${p.going >= p.max ? "#B3261E" : "#137333"};border-radius:999px"></i></div>` : ""}
   <div class="m">${S.whoSee}</div>
 </div>` : ""}
 <div class="box">
@@ -2809,10 +2811,10 @@ const WHEN_JS = String.raw`<script>
     [].slice.call(curDay().querySelectorAll(".wf")).forEach(function(sec){ sec.hidden = sec.getAttribute("data-f") !== fascia; });
     var shown = 0, cut = 0, lockAfter = null;
     [].slice.call(curDay().querySelectorAll(".wf > .wr, .wf > .wg")).forEach(function(el){
-      var ok = visible(el); el.hidden = !ok; el.classList.remove("wcut");
+      var ok = visible(el); el.hidden = !ok; el.classList.remove("wcut"); el.inert = false;
       if (!ok) return;
       shown++;
-      if (!logged && shown > 4) { el.classList.add("wcut"); cut += el.classList.contains("wg") ? el.querySelectorAll(".wr").length : 1; if (!lockAfter) lockAfter = el; }
+      if (!logged && shown > 4) { el.classList.add("wcut"); el.inert = true; cut += el.classList.contains("wg") ? el.querySelectorAll(".wr").length : 1; if (!lockAfter) lockAfter = el; }
     });
     var lock = $("wlock");
     if (lockAfter) { lockAfter.parentNode.insertBefore(lock, lockAfter); lock.hidden = false; $("wlockn").textContent = T.more === "altri eventi" ? "Ci sono altri " + cut + " eventi " + (weekend ? dayFascia() : cfg.when[fascia]) + ". " + T.only : cut + " " + T.more + ". " + T.only; }
@@ -2892,7 +2894,7 @@ const WHEN_JS = String.raw`<script>
     track("ruota_gira", location.pathname + "?giro=" + (4 - left));
     setTimeout(function(){
       left--;
-      var c = r.cloneNode(true); c.classList.remove("wcut"); c.hidden = false;
+      var c = r.cloneNode(true); c.classList.remove("wcut"); c.inert = false; c.hidden = false;
       $("wres").innerHTML = '<span class="s">' + T.go + "</span>"; $("wres").appendChild(c);
       var ci = document.createElement("a"); ci.className = "btn"; ci.href = r.getAttribute("href"); ci.textContent = T.ci; ci.onclick = function(){ track("ruota_join", r.getAttribute("href")); }; $("wres").appendChild(ci);
       $("wres").hidden = false;
@@ -2917,7 +2919,7 @@ function testaWhen(kind, h1, list) {
   const kicker = `<span class="gd-kicker">${E ? (kind === "oggi" ? "Today" : "This weekend") : (kind === "oggi" ? "Oggi" : "Nel weekend")} · ${esc(CITY_NAME)}</span>`;
   const meta = `<div class="gd-meta">${E ? "Updated every night" : "Si aggiorna da sola ogni notte"} · ${list.length} ${E ? "events" : "eventi"}</div>`;
   const testa = foto
-    ? `<header class="gd-hero"><img src="${esc(foto)}" alt="${esc(h1)}" width="1400" height="1050" loading="eager" decoding="async"><div class="in">${kicker}<h1>${esc(h1)}</h1>${meta}</div></header>`
+    ? `<header class="gd-hero"><img src="${esc(foto)}" alt="" width="1400" height="1050" loading="eager" decoding="async"><div class="in">${kicker}<h1>${esc(h1)}</h1>${meta}</div></header><div class="gd-did" style="padding:0 22px">Immagine di copertina creata con l'intelligenza artificiale</div>`
     : `<header class="gd-top">${kicker}<h1>${esc(h1)}</h1>${meta}</header>`;
   const free = list.filter(p => !(p.price_cents > 0)).length, solo = list.filter(isSolo).length;
   // «Stasera»: serate vere (concerti, spettacoli, cene, karaoke, discoteca) che cominciano dalle 19; mai piste o mercati aperti tutto il giorno

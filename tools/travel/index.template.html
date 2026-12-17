@@ -19,8 +19,8 @@
 <style>
 :root{
   --blue:#1B4FD8; --blue-lo:#1440AF; --tint:#E9EEFB; --tint-lo:#DCE4F8;
-  --ink:#191919; --grey:#6E6E73; --hair:rgba(25,25,25,.10); --bg:#FBF9F5; --card:#FFFFFF;
-  --warn:#B4530A; --err:#B3261E;
+  --ink:#191919; --grey:#66666B; --hair:rgba(25,25,25,.10); --bg:#FBF9F5; --card:#FFFFFF;
+  --warn:#9E4707; --err:#B3261E;
   --round: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --display: "Bricolage Grotesque", var(--round);
   color-scheme: light;
@@ -102,7 +102,7 @@ header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid 
 .srch input{border:0;outline:0;flex:1;font:inherit;font-size:14.5px;background:transparent;min-width:0}
 .cscroll{max-height:44vh;overflow:auto;padding-right:4px}
 .cgroup{margin-bottom:12px}
-.cgroup h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#999;font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between}
+.cgroup h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#66666B;font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between}
 .cgroup h3 span{text-transform:none;letter-spacing:0;font-weight:600}
 .cgroup[hidden]{display:none}
 .chip .fl{margin-right:6px;font-size:15px}
@@ -216,7 +216,7 @@ header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid 
 .nores .alt{margin-top:14px;display:flex;flex-direction:column;gap:4px;font-size:13.5px}
 .nores .alt a{color:var(--blue);font-weight:700}
 
-.fly{font-weight:700}.fly.ok{color:#0E8A4A}.fly.no{color:var(--grey)}
+.fly{font-weight:700}.fly.ok{color:#0A733C}.fly.no{color:var(--grey)}
 /* capodanno */
 .ny{margin-top:44px;background:var(--ink);color:#fff;border-radius:24px;padding:26px 24px 22px}
 .ny h2{color:#fff;font-size:26px}
@@ -267,7 +267,7 @@ header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid 
 .tr-foot a{color:var(--blue);font-weight:700}
 footer{margin-top:60px;padding:36px 0 50px;border-top:1px solid var(--hair);color:var(--grey);font-size:14px}
 footer .cols{display:flex;flex-wrap:wrap;gap:30px 48px}
-footer h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#999;margin-bottom:10px}
+footer h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#66666B;margin-bottom:10px}
 footer li{list-style:none;margin-bottom:6px}
 footer li a.now{color:var(--blue);font-weight:700}
 
@@ -297,7 +297,7 @@ footer li a.now{color:var(--blue);font-weight:700}
 .fsec ul{padding-left:20px}
 .fsec li{margin-bottom:4px}
 .dep-table{width:100%;border-collapse:collapse;font-size:14px}
-.dep-table th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#999;padding:8px 8px;border-bottom:1.5px solid var(--hair);font-weight:700}
+.dep-table th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#66666B;padding:8px 8px;border-bottom:1.5px solid var(--hair);font-weight:700}
 .dep-table td{padding:10px 8px;border-bottom:1px solid var(--hair);vertical-align:middle}
 .dep-table .btn{height:40px;font-size:13.5px;padding:0 14px}
 .dep-table tr.full td:not(.st){opacity:.6}
@@ -365,7 +365,7 @@ body.locked .mk,body.locked .strip{display:none}
 .kind a{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-weight:700;font-size:14.5px;color:var(--grey);border:1.5px solid transparent}
 .kind a .i{font-size:20px;line-height:1}.kind a.on{color:var(--ink);background:#fff;border-color:var(--hair)}
 .tr-hero .honest b{color:var(--ink)}
-.seats{font-weight:700}.seats.ok{color:#0E8A4A}.seats.last{color:#B4530A}.seats.full{color:var(--grey)}
+.seats{font-weight:700}.seats.ok{color:#0A733C}.seats.last{color:#9E4707}.seats.full{color:var(--grey)}
 .dep .dm{line-height:1.5}
 footer .copy{margin-top:28px;font-size:13px}
 /* la barra resta cliccabile da sloggati: il tap sulle categorie porta alla registrazione (data-gate) */
@@ -434,7 +434,7 @@ footer .copy{margin-top:28px;font-size:13px}
           <div class="pfoot"><button class="lnk" data-clear="days">Qualsiasi durata</button><button class="btn" data-next="close">Cerca</button></div>
         </div>
       </div>
-      <button class="fbtn" id="openfilters" data-gate="filtri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2.2" fill="#fff"/><circle cx="15" cy="12" r="2.2" fill="#fff"/><circle cx="7" cy="18" r="2.2" fill="#fff"/></svg><span>Filtri</span><b class="badge" id="fbadge" hidden>0</b></button>
+      <button class="fbtn" id="openfilters" aria-label="Filtri" data-gate="filtri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2.2" fill="#fff"/><circle cx="15" cy="12" r="2.2" fill="#fff"/><circle cx="7" cy="18" r="2.2" fill="#fff"/></svg><span>Filtri</span><b class="badge" id="fbadge" hidden>0</b></button>
     </div>
     <nav class="cats" id="cats" aria-label="Categorie"></nav>
   </div>

@@ -51,8 +51,8 @@
    "corto": "Fino all'Epifania",
    "kicker": "Fino al 6 gennaio",
    "foto": "/guide/bergamo/mercatini-lago.jpg",
-   "foto_alt": "Mercatino di Natale sul lungolago",
-   "didascalia": "Il mercatino sul lungolago, a Sarnico",
+   "foto_alt": "Illustrazione: un mercatino di Natale in riva a un lago",
+   "didascalia": "Immagine creata con l'intelligenza artificiale",
    "posti": [
     {
      "nome": "Sarnico",
@@ -145,7 +145,7 @@
    "corto": "Presepi",
    "kicker": "Con i bambini",
    "foto": "/guide/bergamo/mercatini-presepe.jpg",
-   "foto_alt": "Un presepe fatto a mano in una chiesa",
+   "foto_alt": "Illustrazione: un presepe fatto a mano",
    "posti": [
     {
      "nome": "Museo dei Presepi",
@@ -156,7 +156,8 @@
      "dove": "Casa Museo Andrea Vitali, Berbenno · dal 19 dicembre al 3 gennaio",
      "cosa": "Con visita guidata."
     }
-   ]
+   ],
+   "didascalia": "Immagine creata con l'intelligenza artificiale"
   },
   {
    "h2": "Santa Lucia, prima di Babbo Natale",
@@ -218,7 +219,7 @@
   "url": "https://www.instagram.com/anyplans_bergamo/"
  },
  "copertina": "/guide/bergamo/mercatini-copertina.jpg",
- "copertina_alt": "Un mercatino di Natale al tramonto in una piazza di paese",
+ "copertina_alt": "Illustrazione: un mercatino di Natale al tramonto in una piazza di paese",
  "breve": [
   {
    "k": "In città",
@@ -237,5 +238,6 @@
    "v": "Museo dei Presepi di Gandino, visite in Città Alta il 19"
   }
  ],
- "nota": "Date e orari sono quelli annunciati dai comuni e dagli organizzatori: col maltempo qualche mercatino può spostarsi, meglio controllare prima di partire."
+ "nota": "Date e orari sono quelli annunciati dai comuni e dagli organizzatori: col maltempo qualche mercatino può spostarsi, meglio controllare prima di partire.",
+ "copertina_credito": "Le immagini di questa guida sono create con l'intelligenza artificiale: non mostrano i posti veri."
 }

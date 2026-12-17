@@ -17,7 +17,7 @@
   }
   :root{
     --blue:#1B4FD8; --blue-lo:#1440AF; --tint:#E9EEFB;
-    --ink:#191919; --grey:#6E6E73; --bg:#FBF9F5; --red:#B3261E;
+    --ink:#191919; --grey:#66666B; --bg:#FBF9F5; --red:#B3261E;
     --round: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
     --display: "Bricolage Grotesque", var(--round);
   }
@@ -89,7 +89,7 @@
     <button class="btn ghost" onclick="openGuest()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Aggiungi una persona</button>
   </div>
   <div class="search">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6E6E73" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#66666B" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
     <input id="q" placeholder="Cerca un nome" oninput="render()">
   </div>
   <div id="list" style="display:flex; flex-direction:column; gap:8px"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
@@ -98,7 +98,7 @@
 
 <div class="ov" id="scan" hidden>
   <video id="video" playsinline muted></video>
-  <div class="top"><span id="scan-title">Inquadra il codice quadrato sul biglietto</span><button class="x" onclick="closeScanner()">×</button></div>
+  <div class="top"><span id="scan-title">Inquadra il codice quadrato sul biglietto</span><button class="x" onclick="closeScanner()" aria-label="Chiudi">×</button></div>
   <div class="frame"></div>
   <div class="res" id="res" hidden><div class="avatar" id="res-av"></div><div><div id="res-n"></div><div class="s" id="res-s"></div></div></div>
 </div>
@@ -108,16 +108,16 @@
   <form class="sheet" onsubmit="event.preventDefault(); addGuest()">
     <div style="display:flex; align-items:center; justify-content:space-between; gap:12px">
       <h2>Aggiungi una persona senza account</h2>
-      <button type="button" class="x" onclick="document.getElementById('guest-ov').hidden=true">×</button>
+      <button type="button" class="x" onclick="document.getElementById('guest-ov').hidden=true" aria-label="Chiudi">×</button>
     </div>
     <label class="lbl" for="guest-name">Nome</label>
-    <input class="inp" id="guest-name" type="text" maxlength="60" placeholder="Es. Mario Rossi" autocomplete="off">
-    <p class="note">Per chi non ha il telefono o l'app: lo segni tu, lo vedi nella lista e al check-in.</p>
+    <input class="inp" id="guest-name" type="text" maxlength="60" placeholder="Es. Mario" autocomplete="off">
+    <p class="note">Per chi non ha il telefono o l'app: chiedi prima se va bene. Basta il nome di battesimo.</p>
     <button class="btn" id="guest-send" type="submit">Aggiungi</button>
   </form>
 </div>
 
-<script src="app.js?v=1793801808"></script>
+<script src="app.js?v=1797517361"></script>
 <script>
   requireLogin();
   mountNav("", { col: 760 });
