@@ -5,7 +5,7 @@
  "google": true,
  "titolo": "Capodanno a Bergamo 2027: piazza, feste, cenoni e serate",
  "h1": "Capodanno a Bergamo 2027",
- "descrizione": "Cosa fare a Bergamo la notte del 31 dicembre 2026: la festa gratis in piazzale Alpini, le serate senza cenone, i karaoke, i cenoni dai 40 ai 150 euro.",
+ "descrizione": "Cosa fare a Bergamo la notte del 31 dicembre 2026: la festa gratis in piazzale Alpini, le serate senza cenone, i karaoke, i cenoni dai 30 ai 150 euro.",
  "lead": "La festa gratis in piazza, le serate per ballare senza cenone, i karaoke, i teatri e 30 cenoni divisi per prezzo. Tutto quello che si fa la notte del 31 dicembre 2026 a Bergamo e in provincia.",
  "cta": {
   "titolo": "Il gruppo per il 31 non c'è ancora?",
@@ -65,6 +65,13 @@
     "Per chi vuole ballare o stare in compagnia senza sedersi tre ore a tavola."
    ],
    "posti": [
+    {
+     "nome": "Capodanno zero sbatti",
+     "dove": "Unplug, via Broseta 57/F, Bergamo · dalle 21",
+     "cosa": "Si parte alle 21 al bancone dell'Unplug, senza cenone e senza dress code.",
+     "link": "https://www.instagram.com/unplug__bg/",
+     "link_testo": "Su Instagram"
+    },
     {
      "nome": "3SOME di Capodanno",
      "dove": "Daste, Bergamo · dalle 23",
@@ -149,6 +156,11 @@
      "anyplans": "7c0808d2",
      "link": "https://www.eventbrite.it/e/il-grande-gnam-capodanno-2027-una-notte-da-gatsby-tickets-2005507143854",
      "link_testo": "Biglietti"
+    },
+    {
+     "nome": "Muretto",
+     "dove": "Bergamo · dalle 23",
+     "cosa": "La cena è sold out, la festa dopo no: si arriva dalle 23."
     }
    ]
   },
@@ -257,11 +269,6 @@
        "link_testo": "Prenota"
       },
       {
-       "nome": "Muretto",
-       "dove": "Bergamo · buffet senza limiti e 2 drink, poi festa",
-       "prezzo": "40 €"
-      },
-      {
        "nome": "Niniva Lounge",
        "dove": "Almè",
        "prezzo": "45–50 €",
@@ -301,6 +308,14 @@
     {
      "titolo": "Da 75 a 110 €",
      "voci": [
+      {
+       "nome": "Ai Giardini",
+       "dove": "Piazzale della Repubblica 2, Bergamo · sushi e risotto",
+       "prezzo": "75 €",
+       "cosa": "Caffè incluso, acqua e vini esclusi. Si prenota al telefono.",
+       "link": "https://www.instagram.com/a.i.giardini/",
+       "link_testo": "Su Instagram"
+      },
       {
        "nome": "Into the Woods",
        "dove": "Torre Boldone · cena cantata",
@@ -483,11 +498,11 @@
   },
   {
    "q": "Cosa fare a Capodanno a Bergamo senza spendere tanto?",
-   "a": "La piazza (gratis), la serata a Daste (21 €), il Nakama (25 €), il buffet del Muretto (40 €) o le feste degli oratori in provincia."
+   "a": "La piazza (gratis), la serata a Daste (21 €), il Nakama (25 €), il Muretto dalle 23 o le feste degli oratori in provincia."
   },
   {
    "q": "Dove festeggiare il Capodanno a Bergamo senza cenone?",
-   "a": "Daste, Keller Factory, Nakama, il buffet del Muretto, oppure uno dei dopocena che aprono alle 23:30."
+   "a": "L'Unplug dalle 21, Daste, Keller Factory, Nakama, il Muretto dalle 23, oppure uno dei dopocena che aprono alle 23:30."
   },
   {
    "q": "Cosa si fa a Bergamo il 1° gennaio?",
@@ -507,8 +522,8 @@
    "v": "Festa anni '90 in piazzale degli Alpini, con prenotazione"
   },
   {
-   "k": "Da 21 €",
-   "v": "Serate senza cenone: Daste, Keller, Nakama"
+   "k": "Senza cenone",
+   "v": "Serate senza cenone: Unplug dalle 21, Daste, Keller, Nakama"
   },
   {
    "k": "29,90–150 €",
