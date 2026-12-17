@@ -3305,6 +3305,8 @@ if (INDICE) {
   sitemaps.push("sitemap-sito.xml", ...stato.map(c => `sitemap-${c.slug}.xml`));
   // i viaggi di gruppo hanno la loro sitemap: la scrive generate-travel.mjs (passo --travel, prima dell'indice)
   try { await stat(path.join(OUT, "sitemap-viaggi.xml")); sitemaps.push("sitemap-viaggi.xml"); } catch { /* niente viaggi stanotte */ }
+  // il blog lo scrive marketing/blog/build.py (17/12/2026)
+  try { await stat(path.join(OUT, "sitemap-blog.xml")); sitemaps.push("sitemap-blog.xml"); } catch { /* niente blog */ }
   await writeFile(path.join(OUT, "sitemap.xml"), sitemapIndexXml(sitemaps));
   await writeFile(path.join(OUT, "robots.txt"), ROBOTS);
   const tot = stato.reduce((n, c) => n + c.eventi, 0);
