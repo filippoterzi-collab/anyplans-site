@@ -985,7 +985,7 @@ body.mapgate.mapmode .map .lock{position:fixed;inset:60px 0 0}
     </div>
     <div class="dates" aria-label="Quando">
       <div class="chips" data-f="day">
-        <button class="chip" data-v="oggi" data-gate="quando">Oggi</button><button class="chip" data-v="halloween" data-gate="quando" id="hallochip">🎃 Halloween</button><button class="chip" data-v="domani" data-gate="quando">Domani</button><button class="chip" data-v="weekend" data-gate="quando">Fine settimana</button>
+        <button class="chip" data-v="oggi" data-gate="quando">Oggi</button><button class="chip" data-v="halloween" data-gate="quando" id="hallochip">🎃 Halloween</button><button class="chip" data-v="capodanno" data-gate="quando" id="capochip">🎆 Capodanno</button><button class="chip" data-v="domani" data-gate="quando">Domani</button><button class="chip" data-v="weekend" data-gate="quando">Fine settimana</button>
         <button class="chip wheelchip" id="wheelopen2" type="button" aria-haspopup="dialog">Se non lo sai, tira a sorte</button>
         <label class="chip" data-gate="quando"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10 L20.5 10"/><path d="M8 3 L8 7"/><path d="M16 3 L16 7"/></svg><span id="date-txt">Un altro giorno</span><input type="date" id="freedate2" aria-label="Scegli un giorno"></label>
       </div>
@@ -1265,6 +1265,13 @@ const HALLO_DAYS = ["2026-10-28","2026-10-29","2026-10-30","2026-10-31","2026-11
 const HALLO_ON = TODAY <= "2026-11-01";
 const HALLO_RX = /halloween|\bzucc|horror|streg|dolcetto|muertos|maschera|spook|terrore|orrori/i;
 const isHallo = e => HALLO_DAYS.includes(e.ymd) && HALLO_RX.test(e.title + " " + (e.meeting_point_text || ""));
+// 🎆 Capodanno come giorno, subito dopo "Oggi" (Filippo, 21/12/2026; docs/UI.md §3.17b: "per Natale e Capodanno si
+// rifà uguale cambiando date ed espressione"): eventi del 31/12 e del 1/1 a tema, con l'espressione della raccolta
+// capodanno (testi.json) più cenone e veglione. Sparisce da sola dal 2 gennaio.
+const CAPO_DAYS = ["2026-12-31","2027-01-01"];
+const CAPO_ON = TODAY <= "2027-01-01";
+const CAPO_RX = /capodanno|new year|\bnye\b|san silvestro|veglion|cenone|31 dicembre/i;
+const isCapo = e => CAPO_DAYS.includes(e.ymd) && CAPO_RX.test(e.title + " " + (e.meeting_point_text || ""));
 const addDays = (ymd, n) => { const d = new Date(ymd + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const GRID_LAST = addDays(TODAY, 13);   // ultimo giorno della griglia "Quando" (14 caselle)
 const ymdLabel = ymd => ymd === TODAY ? "Oggi" : ymd === addDays(TODAY, 1) ? "Domani" : fmtDay.format(new Date(ymd + "T12:00:00Z"));
@@ -1378,7 +1385,7 @@ function passes(e, ignoreDay, ignoreCat){
   if (e.km > 30) return false;   // il feed copre 50 km: la home mostra la città e i dintorni
   if (ignoreDay) {}
   else if (F.date.size) { if (!F.date.has(e.ymd)) return false; }
-  else if (F.day.size) { const d = [...F.day][0]; if (d === "oggi" && e.ymd !== TODAY) return false; if (d === "domani" && e.ymd !== addDays(TODAY, 1)) return false; if (d === "weekend" && !WEEKEND.includes(e.ymd)) return false; if (d === "sera" && !(e.ymd === TODAY && e.h >= 18)) return false; if (d === "halloween" && !isHallo(e)) return false; }
+  else if (F.day.size) { const d = [...F.day][0]; if (d === "oggi" && e.ymd !== TODAY) return false; if (d === "domani" && e.ymd !== addDays(TODAY, 1)) return false; if (d === "weekend" && !WEEKEND.includes(e.ymd)) return false; if (d === "sera" && !(e.ymd === TODAY && e.h >= 18)) return false; if (d === "halloween" && !isHallo(e)) return false; if (d === "capodanno" && !isCapo(e)) return false; }
   if (F.cat.size && !ignoreCat) { const c = CATBY[[...F.cat][0]]; if (c && c.s && !c.s.includes(e.sport)) return false; }
   if (QTEXT) { const q = QTEXT.toLowerCase(); if (!(e.title + " " + (e.meeting_point_text || "") + " " + (e.community_name || e.club_name || e.host_name || "")).toLowerCase().includes(q)) return false; }
   if (F.price.size) { const p = [...F.price][0]; const c = e.price_cents || 0; if (p === "free" && !isFree(e)) return false; if (p === "cheap" && !(isFree(e) || (c > 0 && c <= 1000))) return false; if (p === "paid" && !c) return false; }   // (22/09/2026) "gratis" = gratis davvero, non prezzo ignoto
@@ -1390,7 +1397,7 @@ function passes(e, ignoreDay, ignoreCat){
 let visibleN = 30, lastToggled = null, lastRows = [];
 function summarize(){ const p = [];
   if (F.town.size) p.push(`da ${[...F.town][0]} (${CENTER.nome})`); else if (PLACE) p.push(PLACE.name); else if (F.city.size) p.push(CITYBY[[...F.city][0]]); else if (F.where.size) p.push("vicino a te");
-  if (F.date.size) p.push([...F.date].map(d => fmtDay.format(new Date(d + "T12:00:00Z"))).join(", ")); else if (F.day.size) { const d = [...F.day][0]; p.push(d === "oggi" ? "oggi" : d === "domani" ? "domani" : d === "weekend" ? "nel fine settimana" : d === "halloween" ? "ad Halloween" : "stasera"); }
+  if (F.date.size) p.push([...F.date].map(d => fmtDay.format(new Date(d + "T12:00:00Z"))).join(", ")); else if (F.day.size) { const d = [...F.day][0]; p.push(d === "oggi" ? "oggi" : d === "domani" ? "domani" : d === "weekend" ? "nel fine settimana" : d === "halloween" ? "ad Halloween" : d === "capodanno" ? "a Capodanno" : "stasera"); }
   if (F.cat.size) p.push(CATBY[[...F.cat][0]].n.toLowerCase());
   if (QTEXT) p.push(`"${QTEXT}"`);
   if (F.price.size) p.push({ free: "gratis", cheap: "fino a 10 €", paid: "a pagamento" }[[...F.price][0]]);
@@ -1402,7 +1409,7 @@ function summarize(){ const p = [];
 function syncBar(n){
   const set = (id, txt, on) => { const el = document.getElementById(id); el.textContent = txt; el.classList.toggle("set", on); };
   set("v-dove", F.town.size ? `${[...F.town][0]} · ${CENTER.nome}` : PLACE ? PLACE.name : F.city.size ? CITYBY[[...F.city][0]] : F.where.size ? "Vicino a me" : "Cerca destinazioni", !!(F.town.size || PLACE || F.city.size || F.where.size));
-  set("v-quando", F.date.size ? [...F.date].map(ymdLabel).join(", ") : F.day.size ? ({ oggi: "Oggi", domani: "Domani", weekend: "Fine settimana", sera: "Stasera" }[[...F.day][0]]) : "Aggiungi date", !!(F.date.size || F.day.size));
+  set("v-quando", F.date.size ? [...F.date].map(ymdLabel).join(", ") : F.day.size ? ({ oggi: "Oggi", domani: "Domani", weekend: "Fine settimana", sera: "Stasera", capodanno: "🎆 Capodanno" }[[...F.day][0]]) : "Aggiungi date", !!(F.date.size || F.day.size));
   set("v-cosa", F.cat.size ? CATBY[[...F.cat][0]].n : QTEXT ? `"${QTEXT}"` : "Aggiungi attività", !!(F.cat.size || QTEXT));
   const nAdv = F.price.size + F.hour.size + F.who.size + F.going.size; const bd = document.getElementById("fbadge"); bd.hidden = !nAdv; bd.textContent = nAdv;
   const sb = document.getElementById("showbtn"); sb.textContent = n ? `Mostra ${n} event${n === 1 ? "o" : "i"}` : "Nessun evento"; sb.classList.toggle("zero", !n);
@@ -1464,8 +1471,8 @@ function syncMapBar(){
   // il giorno: Oggi, Domani, poi i 12 giorni seguenti con la data (chiesto il 29/09/2026: "non solo fine settimana"), Fine settimana, Stasera, Tutti
   const dayV = F.date.size ? [...F.date][0] : F.day.size ? [...F.day][0] : MAP_ALL ? "tutti" : "oggi";
   const dayLab = y => capFirst(fmtDay.format(new Date(y + "T12:00:00Z")));
-  const dayTxt = F.date.size ? dayLab(dayV) : { oggi: MAP_TODAY || F.day.size ? "Oggi" : "Prossimi", halloween: "🎃 Halloween", domani: "Domani", weekend: "Fine settimana", sera: "Stasera", tutti: "Tutti i giorni" }[dayV];
-  const opts = HALLO_ON ? [["oggi","Oggi"],["halloween","🎃 Halloween"],["domani","Domani"]] : [["oggi","Oggi"],["domani","Domani"]];
+  const dayTxt = F.date.size ? dayLab(dayV) : { oggi: MAP_TODAY || F.day.size ? "Oggi" : "Prossimi", halloween: "🎃 Halloween", capodanno: "🎆 Capodanno", domani: "Domani", weekend: "Fine settimana", sera: "Stasera", tutti: "Tutti i giorni" }[dayV];
+  const opts = HALLO_ON ? [["oggi","Oggi"],["halloween","🎃 Halloween"],["domani","Domani"]] : CAPO_ON ? [["oggi","Oggi"],["capodanno","🎆 Capodanno"],["domani","Domani"]] : [["oggi","Oggi"],["domani","Domani"]];
   for (let i = 2; i < 14; i++) { const y = addDays(TODAY, i); opts.push([y, dayLab(y)]); }
   if (F.date.size && !opts.some(o => o[0] === dayV)) opts.push([dayV, dayTxt]);
   opts.push(["weekend","Fine settimana"],["sera","Stasera"],["tutti","Tutti i giorni"]);
@@ -1484,7 +1491,7 @@ function syncMapBar(){
 
 // ---------- pannelli, categorie, città ----------
 function buildStatic(){
-  { const hc = document.getElementById("hallochip"); if (hc && !HALLO_ON) hc.remove(); }
+  { const hc = document.getElementById("hallochip"); if (hc && !HALLO_ON) hc.remove(); const cc2 = document.getElementById("capochip"); if (cc2 && !CAPO_ON) cc2.remove(); }
   document.getElementById("citylinks").innerHTML = "Le città con la loro pagina: " + CITIES.map(c => `<a href="/${c.slug}/">${c.nome}</a>`).join(" · ");
   let h = ""; for (let i = 0; i < 14; i++) { const y = addDays(TODAY, i); const d = new Date(y + "T12:00:00Z"); h += `<button class="chip" data-v="${y}" data-ymd="${y}" title="${GG[d.getUTCDay()]} ${d.getUTCDate()}">${i === 0 ? "Oggi" : i === 1 ? "Domani" : GG[d.getUTCDay()] + " " + d.getUTCDate()}<small>0</small></button>`; }
   document.getElementById("dgrid").innerHTML = h;
@@ -1749,7 +1756,7 @@ function bindAll(){
     const parts = [];
     if (QTEXT) parts.push(QTEXT);
     else if (F.cat.size) { const k = [...F.cat][0]; const c = CATS.find(x => x.k === k); if (c) parts.push(c.n.toLowerCase()); }
-    if (F.day.size) { const d = [...F.day][0]; parts.push({ oggi: "oggi", domani: "domani", weekend: "nel weekend", sera: "stasera", halloween: "ad Halloween" }[d] || d); }
+    if (F.day.size) { const d = [...F.day][0]; parts.push({ oggi: "oggi", domani: "domani", weekend: "nel weekend", sera: "stasera", halloween: "ad Halloween", capodanno: "a Capodanno" }[d] || d); }
     else if (F.date.size) parts.push("in una data scelta");
     if (F.price.has("free")) parts.push("gratis");
     if (F.where.size) parts.push("vicino a me");
