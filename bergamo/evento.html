@@ -272,6 +272,7 @@
     <p class="m">Manda il link ai tuoi amici. Chi si iscrive lo vedi qui sotto; per tutto il resto c'è "Gestisci l'evento".</p>
     <p class="m" id="host-full" hidden>È pieno. Per far entrare altre persone aumenta i posti da "Modifica l'evento".</p>
     <p class="m" id="host-req" hidden style="font-weight:700"></p>
+    <div id="host-reqs" hidden style="display:flex; flex-direction:column; gap:8px; margin:4px 0 10px"></div>
     <div class="row">
       <button class="btn" onclick="shareEvent()">Condividi l'evento</button>
       <a class="btn ghost" id="lnk-manage" href="#">Gestisci l'evento</a>
@@ -671,6 +672,11 @@
     const gtxt = (lk === "closed" ? "Nessuno ci va ancora" : lk === "waiting" ? "1 persona: ne manca una perché si faccia"
                   : goingPhrase(going, ev, true)) + seatsTxt() + fila;   // "N persone (da anyplans) ci vanno" — app.js, UI.md §3.15
     ["going-guest","going-join","going-in","going-req","going-host","going-wait","going-lock"].forEach(x => document.getElementById(x).textContent = gtxt);
+    if (hostReqN && lk !== "closed") document.getElementById("going-host").textContent = goingPhrase(going, ev, true) + " · " + hostReqN + " da confermare" + seatsTxt() + fila;
+    else if (hostReqN) document.getElementById("going-host").textContent = gtxt + " · " + hostReqN + " da confermare";
+    // chi crea un evento con approvazione vede il riepilogo in alto nel box (UI.md §3.10, 21/12/2026)
+    const hrq = document.getElementById("host-req");
+    if (ev.is_mine && (needsApproval() || hostReqN)) { hrq.hidden = false; hrq.textContent = document.getElementById("going-host").textContent; }
     const chip = document.getElementById("chip-full");
     chip.hidden = !isFull(); chip.textContent = fullTxt(going, ev.max_participants, wl);
     updateBoxes();
@@ -684,7 +690,30 @@
   }
 
   // ---- partecipanti (get_participants è pubblica; le richieste le vede solo l'host) ----
-  let guests = [];
+  let guests = [], hostReqN = 0;
+  // richieste da confermare nella pagina evento (UI.md §3.10, 21/12/2026): un tocco, senza aprire Gestisci
+  async function drawHostReqs(reqs){
+    const box = document.getElementById("host-reqs");
+    box.hidden = !reqs.length;
+    if (!reqs.length) { box.innerHTML = ""; return; }
+    let ans = {};
+    const ra = await rpc("get_activity_answers", { p_activity_id: ev.id });
+    if (ra && ra.ok) (await ra.json().catch(() => [])).forEach(x => { (ans[x.user_id] = ans[x.user_id] || []).push(x); });
+    box.innerHTML = reqs.map(p => {
+      const av = `<div class="avatar"${avatarStyle(p.avatar_url)}>${p.avatar_url ? "" : esc((p.display_name || "?")[0].toUpperCase())}</div>`;
+      const qa = (ans[p.user_id] || []).map(a => `<div style="font-size:12.5px; color:var(--grey)">${esc(a.prompt)}: <b style="color:var(--ink)">${esc(a.answer)}</b></div>`).join("");
+      return `<div class="req" style="flex-wrap:wrap">${av}<div style="min-width:0; flex:1"><div class="n">${esc(p.display_name || "Qualcuno")}</div>${qa}</div>` +
+        `<div class="acts"><button class="btn no" onclick="hostRespond('${p.user_id}', false, this)">No</button><button class="btn" onclick="hostRespond('${p.user_id}', true, this)">Conferma</button></div></div>`;
+    }).join("");
+  }
+  async function hostRespond(uid, ok, btn){
+    btn.parentElement.querySelectorAll("button").forEach(b => b.disabled = true);
+    const r = await rpc("respond_to_request", { p_activity_id: ev.id, p_user_id: uid, p_approve: ok });
+    if (r && r.ok) { toast(ok ? "Confermato: ora ci va." : "Ok, non partecipa."); await loadPeople(); await reloadEvent(); return; }
+    btn.parentElement.querySelectorAll("button").forEach(b => b.disabled = false);
+    const b = r ? await r.json().catch(() => ({})) : {};
+    toast((b.message || "").includes("activity_full") ? "Posti finiti. Per confermare altre persone aumenta i posti da Modifica." : "Non ha funzionato, riprova.");
+  }
   async function loadPeople(){
     const r = await rpc("get_participants", { p_activity_id: ev.id });
     if (!r || !r.ok) return;
@@ -700,7 +729,8 @@
     const l2 = document.getElementById("lnk-manage-2"); if (canManage && !ev.is_mine) { l2.hidden = false; l2.href = "gestisci.html?id=" + ev.id; }
     const hr = document.getElementById("host-req");
     hr.hidden = !(ev.is_mine && reqs.length);
-    if (ev.is_mine && reqs.length) hr.innerHTML = `${reqs.length === 1 ? "1 persona chiede di partecipare" : reqs.length + " persone chiedono di partecipare"}: <a href="gestisci.html?id=${esc(ev.id)}" style="color:var(--blue)">rispondi da Gestisci l'evento →</a>`;
+    hostReqN = ev.is_mine ? reqs.length : 0;
+    if (ev.is_mine) { await drawHostReqs(reqs); renderCounts(); }
     // ospiti senza account: li vedono solo chi gestisce e chi partecipa, agli altri non chiediamo nulla
     guests = [];
     if (logged && (canManage || (meRow && meRow.status === "going"))) {
