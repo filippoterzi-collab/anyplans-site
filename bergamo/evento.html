@@ -701,9 +701,10 @@
     if (ra && ra.ok) (await ra.json().catch(() => [])).forEach(x => { (ans[x.user_id] = ans[x.user_id] || []).push(x); });
     box.innerHTML = reqs.map(p => {
       const av = `<div class="avatar"${avatarStyle(p.avatar_url)}>${p.avatar_url ? "" : esc((p.display_name || "?")[0].toUpperCase())}</div>`;
-      const qa = (ans[p.user_id] || []).map(a => `<div style="font-size:12.5px; color:var(--grey)">${esc(a.prompt)}: <b style="color:var(--ink)">${esc(a.answer)}</b></div>`).join("");
-      return `<div class="req" style="flex-wrap:wrap">${av}<div style="min-width:0; flex:1"><div class="n">${esc(p.display_name || "Qualcuno")}</div>${qa}</div>` +
-        `<div class="acts"><button class="btn no" onclick="hostRespond('${p.user_id}', false, this)">No</button><button class="btn" onclick="hostRespond('${p.user_id}', true, this)">Conferma</button></div></div>`;
+      const qa = (ans[p.user_id] || []).map(a => `<div style="margin-top:8px; font-size:12.5px; line-height:1.35; color:var(--grey)">${esc(a.prompt)}<div style="margin-top:2px; font-size:14px; font-weight:700; color:var(--ink)">${esc(a.answer)}</div></div>`).join("");
+      return `<div class="req" style="display:block; padding:14px">` +
+        `<div style="display:flex; align-items:center; gap:10px">${av}<div class="n" style="min-width:0">${esc(p.display_name || "Qualcuno")}</div></div>${qa}` +
+        `<div style="display:flex; gap:8px; margin-top:12px"><button class="btn no" style="flex:1" onclick="hostRespond('${p.user_id}', false, this)">No</button><button class="btn" style="flex:2" onclick="hostRespond('${p.user_id}', true, this)">Conferma</button></div></div>`;
     }).join("");
   }
   async function hostRespond(uid, ok, btn){
