@@ -214,7 +214,9 @@ const CATALOG = {
   games:     { e:"🎲", l:"Giochi da tavolo",          c:"cultura" },
   exhibition:{ e:"🖼️", l:"Mostre",                    c:"cultura" },
   singles:   { e:"💘", l:"Serate per single",         c:"cultura" },
-  networking:{ e:"🤝", l:"Networking",                c:"cultura" }
+  networking:{ e:"🤝", l:"Networking",                c:"cultura" },
+  // 22/12/2026 (migrazione 0117): eventi online, pin nella città di chi organizza e «Online» al posto del posto
+  online:    { e:"💻", l:"Online",                    c:"cultura" }
 };
 
 // categoria del sito per ogni slug non sportivo; tutto il resto è "sport"
@@ -222,7 +224,7 @@ const CAT_BY_SLUG = { cooking:"cucina", dinner:"cucina", aperitivo:"cucina", lun
                       gardening:"giardinaggio", festival:"cultura", estivo:"cultura", yoga:"benessere",
                       concert:"cultura", show:"cultura", market:"cultura", karaoke:"cultura", tour:"cultura", culture:"cultura", fair:"cultura",
                       dancing:"cultura", nightlife:"cultura", cinema:"cultura", games:"cultura", exhibition:"cultura",
-                      singles:"cultura", networking:"cultura", match:"sport" };
+                      singles:"cultura", networking:"cultura", online:"cultura", match:"sport" };
 // parole con cui la gente cerca ogni attività (il titolo da solo non basta: "corsa" vs "corro 10k")
 const SEARCH_WORDS = {
   running: "corsa correre corro run running jogging km parco allenamento",
