@@ -165,11 +165,11 @@
   </div>
 
   <div>
-    <label for="place">Punto di ritrovo</label>
+    <label for="place" id="place-label">Punto di ritrovo</label>
     <input id="place" type="text" required placeholder="Scrivi un posto: parco, bar, via, paese…" autocomplete="off" oninput="placeSearch()">
     <div id="place-list" hidden style="margin-top:8px; background:#fff;
          border:1.5px solid rgba(25,25,25,.14); border-radius:14px; overflow:hidden"></div>
-    <p class="hint">Scegli dalla lista. Oppure tocca la mappa nel punto giusto.</p>
+    <p class="hint" id="place-hint">Scegli dalla lista. Oppure tocca la mappa nel punto giusto.</p>
   </div>
 
   <div>
@@ -326,6 +326,16 @@
     o.value = slug; o.textContent = CATALOG[slug].e + "  " + CATALOG[slug].l;
     sel.appendChild(o);
   });
+  // eventi online (22/12/2026): il posto diventa la città di chi organizza, sulla mappa si legge «Online»
+  function syncOnline(){
+    const on = sel.value === "online";
+    document.getElementById("place-label").textContent = on ? "Da che città organizzi?" : "Punto di ritrovo";
+    document.getElementById("place").placeholder = on ? "Scrivi la tua città: Bergamo, Milano…" : "Scrivi un posto: parco, bar, via, paese…";
+    document.getElementById("place-hint").textContent = on
+      ? "L'evento compare sulla mappa in questa città, con scritto «Online». Il link della videochiamata mandalo a chi si iscrive, oppure scrivilo nella descrizione."
+      : "Scegli dalla lista. Oppure tocca la mappa nel punto giusto.";
+  }
+  sel.addEventListener("change", syncOnline);
 
   // default: la prossima ora tonda ad almeno 2 ore da adesso (sempre nel futuro)
   const pad = n => String(n).padStart(2, "0");
@@ -468,7 +478,7 @@
     editCo = rco && rco.ok ? (await rco.json().catch(() => [])).map(x => x.id) : [];
     coSel = new Set(editCo); syncCo();
     const back = document.getElementById("lnk-back"); back.hidden = false; back.href = "evento.html?id=" + editId;
-    sel.value = a.sport; editSport = a.sport;
+    sel.value = a.sport; editSport = a.sport; syncOnline();
     document.getElementById("title").value = a.title || "";
     const d = new Date(a.start_at);
     document.getElementById("date").value = localDate(d);
@@ -524,7 +534,7 @@
     document.getElementById("btn").textContent = "Sblocca l'evento: vado io";
     document.getElementById("note").textContent = "Sbloccandolo ci vai. Quando arriva un'altra persona, l'evento si fa.";
     const back = document.getElementById("lnk-back"); back.hidden = false; back.href = "evento.html?id=" + fromId;
-    sel.value = a.sport; sel.disabled = true;
+    sel.value = a.sport; sel.disabled = true; syncOnline();
     document.getElementById("title").value = a.title || "";
     const d = new Date(a.start_at);
     document.getElementById("date").value = localDate(d);
@@ -870,7 +880,7 @@
         p_end_at: endAt ? endAt.toISOString() : null,
         p_clear_end: !endAt && editHadEnd,
         p_lat: point.lat, p_lng: point.lng,
-        p_meeting_point_text: place,
+        p_meeting_point_text: sel.value === "online" ? "Online" : place,
         p_max_participants: Number.isFinite(maxp) ? maxp : null,
         p_source_url: eventLink()      // "" per togliere il link: update_activity fa coalesce, con null resterebbe com'era
       });
@@ -906,7 +916,7 @@
       p_activity_kind: "uscita",
       p_title: title,
       p_lat: point.lat, p_lng: point.lng,
-      p_meeting_point_text: place,
+      p_meeting_point_text: sel.value === "online" ? "Online" : place,
       p_start_at: startAt.toISOString(),
       p_end_at: endAt ? endAt.toISOString() : null,
       p_timezone: "Europe/Rome",
