@@ -504,6 +504,11 @@
     document.getElementById("place").textContent = (ev.meeting_point_text || "Zona indicativa") + " · apri nelle mappe →";
     document.getElementById("place").href = mapsUrl();
     if (!ev.meeting_point_text) document.getElementById("map-note").hidden = false;
+    if (ev.sport === "online") {   // 22/12/2026: niente mappa né indicazioni, il link lo manda chi organizza
+      const pl = document.getElementById("place");
+      pl.textContent = "Online · il link lo manda chi organizza"; pl.removeAttribute("href");
+      document.getElementById("map").parentElement.hidden = true;
+    }
     document.getElementById("join-hint").hidden = !isReq;
 
     if (ev.host_name) {
@@ -841,7 +846,7 @@
     document.getElementById("tk-host").textContent = ev.community ? ev.community.name + (ev.community.is_verified ? " · verificato da anyplans" : "") : (ev.host_name ? "Di " + ev.host_name : "");
     const when = new Date(ev.start_at);
     document.getElementById("tk-when").textContent = dayLabel(when) + " " + timeStr(when);
-    document.getElementById("tk-where").textContent = ev.meeting_point_text || "Zona indicativa";
+    document.getElementById("tk-where").textContent = ev.sport === "online" ? "Online" : (ev.meeting_point_text || "Zona indicativa");
     ov.hidden = false;
     if (!ticketToken) {
       try { ticketToken = localStorage.getItem("anyplans_ticket_" + ev.id); } catch (_) {}
