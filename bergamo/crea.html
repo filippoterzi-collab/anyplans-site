@@ -43,6 +43,7 @@
   input:focus, select:focus, textarea:focus{outline:2px solid var(--blue); outline-offset:1px;}
   .grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
   .grid2[hidden], .toggle-row[hidden]{display:none;}
+  .q-opts[hidden]{display:none !important;}
   .btn{display:block; width:100%; background:var(--blue); color:#fff; font-weight:700;
        padding:15px 0; border-radius:999px; border:none; cursor:pointer; font-size:16.5px;
        font-family:var(--round); text-align:center;}
@@ -69,11 +70,36 @@
   .seg button{flex:1; border:none; background:transparent; border-radius:999px; padding:11px 0; font-family:var(--round);
               font-weight:700; font-size:15px; color:var(--grey); cursor:pointer;}
   .seg button.on{background:var(--blue); color:#fff;}
+  .age-line{display:flex; align-items:center; gap:10px; font-weight:700; font-size:15px;}
+  .age-box{width:68px !important; text-align:center; font-size:17px !important; padding:10px 6px !important;}
+  .age-chip{display:inline-block; background:#E8EEFC; color:var(--blue); font-weight:700; font-size:12.5px; padding:3px 10px; border-radius:999px; margin-right:6px;}
   .money{display:flex; align-items:center; background:#fff; border:1.5px solid rgba(25,25,25,.16); border-radius:12px; padding-left:16px;}
   .money span{font-weight:700; font-size:16px; color:var(--grey);}
   .money input{border:none; border-radius:0 12px 12px 0; padding-left:8px;}
   .money input:focus{outline:none;}  .money:focus-within{outline:2px solid var(--blue); outline-offset:1px;}
   @media (max-width:600px){ .grid2{grid-template-columns:1fr;} }
+  /* passi (nuovo design 23/12/2026): una domanda per schermata */
+  .step-off{display:none !important;}
+  .stepper{display:flex; flex-direction:column; gap:8px;}
+  .prog{display:flex; gap:6px;}
+  .prog button{flex:1; height:6px; border-radius:3px; border:none; padding:0; background:rgba(25,25,25,.1); cursor:default;}
+  .prog button.on{background:var(--blue);}
+  .prog.jump button{cursor:pointer; height:10px;}
+  .stepn{font-size:13px; font-weight:700; color:var(--grey);}
+  .step-q{display:flex; align-items:center; gap:14px; margin-bottom:14px;}
+  .step-q h2{font-size:28px;}
+  .title-ico{width:60px; height:60px; border-radius:18px; background:var(--tint); display:flex; align-items:center; justify-content:center; font-size:32px; flex-shrink:0;}
+  .cat-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px;}
+  .cat-card{background:#fff; border:1.5px solid rgba(25,25,25,.12); border-radius:14px; padding:14px; text-align:left; cursor:pointer;
+            font-family:var(--round); font-weight:700; font-size:15px; color:var(--ink); display:flex; gap:10px; align-items:center;}
+  .cat-card .e{font-size:22px;}
+  .cat-card.on{border-color:var(--blue); background:var(--tint); color:var(--blue);}
+  .cat-card[disabled]{opacity:.55; cursor:default;}
+  .step-nav{display:flex; gap:10px;}
+  .step-nav .btn{flex:1;}
+  .btn.ghost{background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1.5px rgba(25,25,25,.18);}
+  .btn.ghost:hover{background:#fff;}
+
 
   /* ux: transizioni e feedback al tocco */
   .btn, .chip, .ev, .iconbtn, .card, .city, .qz-chip, .place-item, .toggle-row{
@@ -93,91 +119,24 @@
 <main>
   <h1 class="display" id="h1">Pubblica un evento</h1>
 
-  <div>
-    <label for="sport">Che tipo di evento è?</label>
-    <select id="sport"></select>
+  <div class="stepper" id="stepper">
+    <div class="prog" id="prog" role="list"></div>
+    <p class="stepn" id="stepn">Passo 1 di 5</p>
   </div>
 
-  <div id="as-wrap" hidden>
+  <div data-step="1">
+    <div class="step-q"><span class="title-ico" id="title-ico" aria-hidden="true">✨</span><h2 class="display">Cosa fai?</h2></div>
+    <label for="title">Nome dell'evento</label>
+    <input id="title" type="text" required minlength="3" placeholder="Es. corso di ceramica, anche principianti">
+  </div>
+
+  <div data-step="1" id="as-wrap" hidden>
     <label for="as">Chi lo organizza?</label>
     <select id="as"><option value="">Io</option></select>
     <p class="hint">Chi segue il gruppo riceve un avviso.</p>
   </div>
 
-  <div>
-    <label>Chi può partecipare?</label>
-    <div class="seg" id="seg-vis">
-      <button type="button" class="on" data-v="public" onclick="setVis('public')">Tutti</button>
-      <button type="button" data-v="request" onclick="setVis('request')">Con approvazione</button>
-    </div>
-    <p class="hint" id="vis-hint">Tutti: chiunque entra subito.</p>
-    <div class="toggle-row" id="priv" style="margin-top:12px" onclick="togglePrivate()" role="switch" aria-checked="false" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); togglePrivate()}">
-      <div>
-        <div class="t">Privato: solo con il link</div>
-        <div class="s">Non compare sulla mappa né nella lista. Lo vede solo chi riceve il link da te.</div>
-      </div>
-      <div class="sw"><div class="k"></div></div>
-    </div>
-    <div class="toggle-row" id="showp" style="margin-top:12px" onclick="toggleShowP()" role="switch" aria-checked="false" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); toggleShowP()}">
-      <div>
-        <div class="t">Chi partecipa si vede</div>
-        <div class="s" id="showp-s">I nomi di chi ci va li vedete solo tu e i collaboratori. Il numero resta visibile.</div>
-      </div>
-      <div class="sw"><div class="k"></div></div>
-    </div>
-  </div>
-
-  <div>
-    <label for="title">Nome dell'evento</label>
-    <input id="title" type="text" required minlength="3" placeholder="Es. corso di ceramica, anche principianti">
-  </div>
-
-  <div class="grid2">
-    <div>
-      <label for="date">Che giorno?</label>
-      <input id="date" type="date" required>
-    </div>
-    <div>
-      <label for="time">A che ora?</label>
-      <input id="time" type="time" required value="19:00">
-    </div>
-  </div>
-
-  <div class="grid2">
-    <div>
-      <label for="end-date">Quando finisce? (facoltativo)</label>
-      <input id="end-date" type="date">
-    </div>
-    <div>
-      <label for="end-time">A che ora finisce?</label>
-      <input id="end-time" type="time">
-    </div>
-  </div>
-  <p class="hint" style="margin-top:-6px">Lascia vuoto se non sai quando finisce. Solo l'ora = finisce lo stesso giorno.</p>
-
-  <!-- ripeti ogni settimana (0104): crea il ritrovo fisso sul gruppo, le date le genera materialize_schedules -->
-  <div class="toggle-row" id="rep" hidden onclick="toggleRepeat()" role="switch" aria-checked="false" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); toggleRepeat()}">
-    <div>
-      <div class="t">Ripeti ogni settimana</div>
-      <div class="s" id="rep-s">Stesso giorno, stessa ora, stesso posto. Le date delle prossime settimane compaiono da sole sulla mappa.</div>
-    </div>
-    <div class="sw"><div class="k"></div></div>
-  </div>
-
-  <div>
-    <label for="place" id="place-label">Punto di ritrovo</label>
-    <input id="place" type="text" required placeholder="Scrivi un posto: parco, bar, via, paese…" autocomplete="off" oninput="placeSearch()">
-    <div id="place-list" hidden style="margin-top:8px; background:#fff;
-         border:1.5px solid rgba(25,25,25,.14); border-radius:14px; overflow:hidden"></div>
-    <p class="hint" id="place-hint">Scegli dalla lista. Oppure tocca la mappa nel punto giusto.</p>
-  </div>
-
-  <div>
-    <div id="map"></div>
-    <p class="hint" id="map-hint">Tocca la mappa nel punto di ritrovo</p>
-  </div>
-
-  <div>
+  <div data-step="1">
     <label>Foto dell'evento <span style="color:var(--grey); font-weight:600">(se vuoi)</span></label>
     <div style="display:flex; align-items:center; gap:14px">
       <div id="ph" onclick="document.getElementById('phfile').click()"
@@ -192,21 +151,100 @@
     </div>
   </div>
 
-  <div>
+  <div data-step="1">
     <label for="desc">Descrizione <span style="color:var(--grey); font-weight:600">(se vuoi)</span></label>
     <textarea id="desc" placeholder="Due righe per chi non ti conosce: cosa si fa, cosa portare…"></textarea>
   </div>
 
   <!-- chi organizza ha spesso gia' una pagina sua (biglietti, programma, iscrizione): dal 04/10/2026 la puo' mettere qui.
        E' un link in piu' dentro l'evento: l'iscrizione su anyplans e il bottone "Ci sono" non cambiano. -->
-  <div>
+  <div data-step="1">
     <label for="link">Hai una pagina dell'evento? <span style="color:var(--grey); font-weight:600">(se vuoi)</span></label>
     <input id="link" type="url" inputmode="url" autocomplete="off" placeholder="https://… biglietti, programma, iscrizione">
     <p class="hint">Il link compare dentro l'evento, per chi vuole i dettagli o il biglietto. Qui ci si iscrive come sempre.</p>
   </div>
 
-  <div>
-    <label>Chi può venire?</label>
+  <div data-step="2">
+    <div class="step-q"><h2 class="display">Che tipo di evento?</h2></div>
+    <div class="cat-cards" id="cat-cards"></div>
+    <label for="sport" style="margin-top:14px">Tutte le categorie</label>
+    <select id="sport"></select>
+  </div>
+
+  <div data-step="3">
+    <div class="step-q"><h2 class="display">Dove?</h2></div>
+    <label for="place" id="place-label">Punto di ritrovo</label>
+    <input id="place" type="text" required placeholder="Scrivi un posto: parco, bar, via, paese…" autocomplete="off" oninput="placeSearch()">
+    <div id="place-list" hidden style="margin-top:8px; background:#fff;
+         border:1.5px solid rgba(25,25,25,.14); border-radius:14px; overflow:hidden"></div>
+    <p class="hint" id="place-hint">Scegli dalla lista. Oppure tocca la mappa nel punto giusto.</p>
+  </div>
+
+  <div data-step="3">
+    <div id="map"></div>
+    <p class="hint" id="map-hint">Tocca la mappa nel punto di ritrovo</p>
+  </div>
+
+  <div data-step="4" class="grid2">
+    <div class="step-q" style="grid-column:1/-1"><h2 class="display">Quando?</h2></div>
+    <div>
+      <label for="date">Che giorno?</label>
+      <input id="date" type="date" required>
+    </div>
+    <div>
+      <label for="time">A che ora?</label>
+      <input id="time" type="time" required value="19:00">
+    </div>
+  </div>
+
+  <div data-step="4" class="grid2">
+    <div>
+      <label for="end-date">Quando finisce? (facoltativo)</label>
+      <input id="end-date" type="date">
+    </div>
+    <div>
+      <label for="end-time">A che ora finisce?</label>
+      <input id="end-time" type="time">
+    </div>
+  </div>
+
+  <p data-step="4" class="hint" style="margin-top:-6px">Lascia vuoto se non sai quando finisce. Solo l'ora = finisce lo stesso giorno.</p>
+
+  <!-- ripeti ogni settimana (0104): crea il ritrovo fisso sul gruppo, le date le genera materialize_schedules -->
+  <div data-step="4" class="toggle-row" id="rep" hidden onclick="toggleRepeat()" role="switch" aria-checked="false" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); toggleRepeat()}">
+    <div>
+      <div class="t">Ripeti ogni settimana</div>
+      <div class="s" id="rep-s">Stesso giorno, stessa ora, stesso posto. Le date delle prossime settimane compaiono da sole sulla mappa.</div>
+    </div>
+    <div class="sw"><div class="k"></div></div>
+  </div>
+
+  <div data-step="5">
+    <div class="step-q"><h2 class="display">Chi può venire?</h2></div>
+    <label>Come si entra?</label>
+    <div class="seg" id="seg-vis">
+      <button type="button" class="on" data-v="public" onclick="setVis('public')">Tutti</button>
+      <button type="button" data-v="request" onclick="setVis('request')">Con approvazione</button>
+    </div>
+    <p class="hint" id="vis-hint">Tutti: chiunque entra subito.</p>
+    <div class="toggle-row" id="priv" style="margin-top:12px" onclick="togglePrivate()" role="switch" aria-checked="false" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); togglePrivate()}">
+      <div>
+        <div class="t">Privato: solo con il link</div>
+        <div class="s">Non compare sulla mappa né nella lista. Lo vede solo chi riceve il link da te.</div>
+      </div>
+      <div class="sw"><div class="k"></div></div>
+    </div>
+    <div class="toggle-row on" id="showp" style="margin-top:12px" onclick="toggleShowP()" role="switch" aria-checked="true" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); toggleShowP()}">
+      <div>
+        <div class="t">Chi partecipa si vede</div>
+        <div class="s" id="showp-s">Nella pagina dell'evento si vedono i nomi di chi ci va.</div>
+      </div>
+      <div class="sw"><div class="k"></div></div>
+    </div>
+  </div>
+
+  <div data-step="5">
+    <label>Donne, uomini o tutti?</label>
     <div class="seg" id="seg-gender">
       <button type="button" class="on" data-g="" onclick="setGender('')">Tutti</button>
       <button type="button" data-g="donna" onclick="setGender('donna')">Solo donne</button>
@@ -215,19 +253,21 @@
     <p class="hint">Chi non rientra vede l'evento ma non può iscriversi.</p>
   </div>
 
-  <div class="grid2" id="age-wrap" hidden>
-    <div>
-      <label for="min-age">Chi può venire: da che età?</label>
-      <input id="min-age" type="number" min="18" max="99" value="18">
+  <!-- eta' (0118, 23/12/2026): "Tutte le eta'" o "Scegli tu" con due quadratini; il bollino si vede subito -->
+  <div data-step="5" id="age-wrap">
+    <label>Età</label>
+    <div class="seg" id="seg-age">
+      <button type="button" class="on" data-a="all" onclick="setAgeMode('all')">Tutte le età</button>
+      <button type="button" data-a="pick" onclick="setAgeMode('pick')">Scegli tu</button>
     </div>
-    <div>
-      <label for="max-age">Fino a che età? <span style="color:var(--grey); font-weight:600">(vuoto = nessun limite)</span></label>
-      <input id="max-age" type="number" min="18" max="99" placeholder="Es. 35">
+    <div id="age-pick" hidden style="margin-top:12px">
+      <div class="age-line">Da <input id="min-age" class="age-box" type="number" inputmode="numeric" min="18" max="99" value="18" oninput="syncAge()"> a <input id="max-age" class="age-box" type="number" inputmode="numeric" min="18" max="99" placeholder="" oninput="syncAge()"> anni</div>
+      <p class="hint">Lascia vuoto il secondo per «e oltre». Minimo 18.</p>
     </div>
-    <p class="hint" style="grid-column:1/-1; margin-top:-4px">Chi è fuori fascia vede l'evento ma non può iscriversi.</p>
+    <p class="hint" id="age-prev">Sull'evento compare «18+». La fascia è un'indicazione: l'evento lo vedono tutti e ci si può iscrivere comunque.</p>
   </div>
 
-  <div class="grid2">
+  <div data-step="5" class="grid2">
     <div>
       <label for="maxp">Quante persone al massimo? <span style="color:var(--grey); font-weight:600">(se lo lasci vuoto, nessun limite)</span></label>
       <input id="maxp" type="number" min="2" placeholder="Es. 12" oninput="syncWaitlistRow()">
@@ -241,8 +281,8 @@
     </div>
   </div>
 
-  <div>
-    <label>Domande per chi si iscrive <span style="color:var(--grey); font-weight:600">(se vuoi, fino a 5)</span></label>
+  <div data-step="5">
+    <label>Domande per chi si iscrive <span style="color:var(--grey); font-weight:600">(se vuoi, fino a 10)</span></label>
     <div id="qs" style="display:flex; flex-direction:column; gap:10px"></div>
     <button type="button" id="addq" onclick="addQuestion()"
       style="margin-top:8px; background:transparent; color:var(--blue); box-shadow:inset 0 0 0 2px var(--blue);
@@ -251,14 +291,15 @@
     <p class="hint">Es. "hai mai fatto ceramica?". Chi si iscrive risponde, e le risposte le vedi solo tu.</p>
   </div>
 
-  <div class="toggle-row" id="paid" onclick="togglePaid()">
+  <div data-step="5" class="toggle-row" id="paid" onclick="togglePaid()">
     <div>
       <div class="t">Si paga</div>
       <div class="s">Se lo accendi, chi partecipa paga a te. Se resta spento è gratis.</div>
     </div>
     <div class="sw"><div class="k"></div></div>
   </div>
-  <div class="grid2" id="price-wrap" hidden>
+
+  <div data-step="5" class="grid2" id="price-wrap" hidden>
     <div>
       <label for="price">Prezzo a persona</label>
       <div class="money"><span>€</span><input id="price" type="text" inputmode="decimal" placeholder="12,00" autocomplete="off"></div>
@@ -270,7 +311,7 @@
     <p class="hint" style="grid-column:1/-1; margin-top:-4px">Su anyplans non si paga niente. Chi partecipa vede il prezzo e paga direttamente a te, sul posto o come preferisci.</p>
   </div>
 
-  <div class="toggle-row" id="vis" onclick="this.classList.toggle('on'); syncWaitlistRow()">
+  <div data-step="5" class="toggle-row" id="vis" onclick="this.classList.toggle('on'); syncWaitlistRow()">
     <div>
       <div class="t">Decidi tu chi partecipa</div>
       <div class="s">Ogni persona ti manda una richiesta. L'indirizzo preciso lo vede solo chi accetti.</div>
@@ -278,19 +319,26 @@
     <div class="sw"><div class="k"></div></div>
   </div>
 
-  <button class="btn" id="btn" onclick="submitNewEvent()">Pubblica l'evento</button>
+  <p class="note err" id="step-err" hidden></p>
+  <div class="step-nav" id="step-nav">
+    <button type="button" class="btn ghost" id="step-back" onclick="goStep(curStep-1)">Indietro</button>
+    <button type="button" class="btn" id="step-next" onclick="nextStep()">Avanti</button>
+  </div>
+
+  <button class="btn" id="btn" onclick="submitNewEvent()">Pubblica sulla mappa</button>
   <a id="lnk-back" hidden href="#" style="text-align:center; font-weight:700; font-size:14px; color:var(--grey)">Lascia stare, torna all'evento</a>
   <p class="note" id="note">Pubblicare è gratis, sempre. Il tuo nome è già nella lista dei partecipanti.</p>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
-<script src="app.js?v=1797517361"></script>
+<script src="app.js?v=1798033711"></script>
 <script>
   requireLogin();
   mountNav("", { col: 760 });
   mountTabbar("crea");
   const editId = new URLSearchParams(location.search).get("edit");
   const fromId = new URLSearchParams(location.search).get("from");
+  const copyId = new URLSearchParams(location.search).get("copy");
   let editVisibility = "open", editSport = null, editApproval = false;
   let genderChoice = null, editGender = null; // null = tutti, 'donna', 'uomo'
   function setGender(g){
@@ -301,6 +349,36 @@
     if (wanted === current) return;
     const r = await rpc("set_activity_gender", { p_activity_id: activityId, p_gender: wanted });
     if (!r || !r.ok) toast("Salvato, ma \"chi può venire\" no. Riprova da \"Modifica l'evento\".");
+  }
+  // eta' (0118): mode 'all' = 18 senza tetto; 'pick' = i due quadratini
+  let ageMode = "all", editAge = { min: 18, max: null };
+  function setAgeMode(m){
+    ageMode = m;
+    document.querySelectorAll("#seg-age button").forEach(b => b.classList.toggle("on", b.dataset.a === m));
+    document.getElementById("age-pick").hidden = m !== "pick";
+    if (m === "pick" && document.activeElement && document.activeElement.closest("#seg-age")) document.getElementById("min-age").focus();
+    syncAge();
+  }
+  function readAge(){   // -> {min, max} oppure {err}
+    if (ageMode === "all") return { min: 18, max: null };
+    const mi = parseInt(document.getElementById("min-age").value, 10);
+    const mxRaw = document.getElementById("max-age").value.trim();
+    const mx = mxRaw === "" ? null : parseInt(mxRaw, 10);
+    const min = Number.isFinite(mi) ? mi : 18;
+    if (min < 18 || min > 99) return { err: "L'età minima è 18." };
+    if (mx != null && (!Number.isFinite(mx) || mx < min || mx > 99)) return { err: "Il secondo numero deve essere almeno " + min + "." };
+    return { min, max: mx };
+  }
+  function syncAge(){
+    const a = readAge(), el = document.getElementById("age-prev");
+    if (a.err) { el.innerHTML = '<span style="color:#B3261E; font-weight:600">' + a.err + "</span>"; return; }
+    const lab = ageLabel(a.min, a.max);   // app.js
+    el.innerHTML = lab ? 'Così lo vedono gli altri: <span class="age-chip">' + lab + "</span> È un'indicazione: ci si può iscrivere comunque." : "Sull'evento compare «18+». La fascia è un'indicazione: l'evento lo vedono tutti e ci si può iscrivere comunque.";
+  }
+  async function saveAge(activityId, wanted, current){
+    if (wanted.min === current.min && wanted.max === current.max) return;
+    const r = await rpc("set_activity_age", { p_activity_id: activityId, p_min_age: wanted.min, p_max_age: wanted.max });
+    if (!r || !r.ok) toast("Salvato, ma l'età no. Riprova da \"Modifica l'evento\".");
   }
   // in modifica: stato attuale dell'evento per lista d'attesa e validazione dei posti
   let editWaitlist = true, editCap = null, editGoing = 0, editWaitCount = 0;
@@ -466,6 +544,9 @@
     editVisibility = a.visibility || "open"; editApproval = !!a.approval_required;
     editShowP = a.show_participants !== false; setShowP(editShowP);
     editGender = a.gender_allowed || null; setGender(editGender);
+    { const ra = await rpc("activity_ages", { p_ids: [editId] }); const ar = ra && ra.ok ? (await ra.json().catch(() => []))[0] : null;
+      if (ar) { editAge = { min: ar.min_age || 18, max: ar.max_age ?? null };
+        document.getElementById("min-age").value = editAge.min; document.getElementById("max-age").value = editAge.max ?? ""; setAgeMode("pick"); } }
     if (a.is_mine) {   // ripeti ogni settimana: solo chi l'ha creato (repeat_activity_weekly, p_repeat null = leggi)
       const rrep = await rpc("repeat_activity_weekly", { p_activity_id: editId, p_repeat: null });
       editRepeat = !!(rrep && rrep.ok && await rrep.json().catch(() => null));
@@ -505,20 +586,61 @@
       document.getElementById("price-note").value = a.price_note || "";
     }
     setPoint(a.lat, a.lng); map.jumpTo({ center: [a.lng, a.lat], zoom: 15 });
-    const rq = await rpc("get_activity_questions", { p_activity_id: editId });
-    const qs = rq && rq.ok ? await rq.json().catch(() => []) : [];
-    qs.forEach(q => {
-      addQuestion();
-      const row = document.querySelector(".qrow:last-child");
-      row.querySelector(".q-prompt").value = q.prompt;
-      row.querySelector(".q-kind").value = q.kind;
-      if (q.kind === "choice") { row.querySelector(".q-opts").hidden = false; row.querySelector(".q-opts").value = (q.options || []).join("\n"); }
-      row.querySelector(".q-req").checked = !!q.required;
-    });
+    await fillQuestions(editId);
     document.activeElement && document.activeElement.blur();
     window.scrollTo(0, 0);
   }
   if (editId) loadForEdit();
+
+  // domande salvate di un evento → righe del modulo (modifica e duplica)
+  async function fillQuestions(actId){
+    const rq = await rpc("get_activity_questions", { p_activity_id: actId });
+    const qs = rq && rq.ok ? (await rq.json().catch(() => [])).sort((a, b) => a.pos - b.pos) : [];
+    qs.forEach(q => {
+      addQuestion();
+      const row = document.querySelector(".qrow:last-child");
+      row.querySelector(".q-prompt").value = q.prompt;
+      row.querySelector(".q-kind").value = q.kind === "text" && /insta/i.test(q.prompt) ? "instagram"
+        : q.kind === "text" && /telefono|cellulare|phone/i.test(q.prompt) ? "phone" : q.kind;
+      if (q.kind === "choice") { row.querySelector(".q-opts").hidden = false; (q.options || []).forEach(o => addOpt(row, o)); }
+      row.querySelector(".q-req").checked = !!q.required;
+    });
+  }
+
+  // ?copy=<id> (Duplica, 23/12/2026): modulo nuovo già compilato come l'evento di partenza, data vuota.
+  // Si pubblica con create_activity come un evento qualsiasi; foto, gruppo e co-organizzatori non si copiano.
+  async function loadForCopy(){
+    const r = await rpc("activity_by_id", { p_id: copyId });
+    const a = r && r.ok ? (await r.json().catch(() => []))[0] : null;
+    if (!a || !(a.is_mine || a.can_manage)) return;
+    document.getElementById("h1").textContent = "Duplica l'evento";
+    document.getElementById("note").textContent = "È una copia di «" + a.title + "»: scegli la data e pubblica. Chi partecipa al primo evento non viene copiato.";
+    if (a.visibility === "private") setPrivate(true);
+    setVis(a.visibility === "request" || (a.visibility === "private" && a.approval_required) ? "request" : "public");
+    setShowP(a.show_participants !== false);
+    if (a.gender_allowed) setGender(a.gender_allowed);
+    { const ra = await rpc("activity_ages", { p_ids: [copyId] }); const ar = ra && ra.ok ? (await ra.json().catch(() => []))[0] : null;
+      if (ar) { document.getElementById("min-age").value = ar.min_age || 18; document.getElementById("max-age").value = ar.max_age ?? ""; setAgeMode("pick"); } }
+    sel.value = a.sport; syncOnline();
+    document.getElementById("title").value = a.title || "";
+    document.getElementById("place").value = a.meeting_point_text || "";
+    document.getElementById("desc").value = a.description || "";
+    document.getElementById("link").value = a.source_url || "";
+    if (a.max_participants) document.getElementById("maxp").value = a.max_participants;
+    if (typeof syncWaitlistRow === "function") syncWaitlistRow();
+    if (a.price_cents != null && a.price_cents > 0) {
+      document.getElementById("paid").classList.add("on"); document.getElementById("price-wrap").hidden = false;
+      document.getElementById("price").value = fmtAmount(a.price_cents);
+      document.getElementById("price-note").value = a.price_note || "";
+    }
+    if (a.lat != null && a.lng != null) { setPoint(a.lat, a.lng); map.jumpTo({ center: [a.lng, a.lat], zoom: 15 }); }
+    await fillQuestions(copyId);
+    track("event_duplicate_open");
+    document.activeElement && document.activeElement.blur();
+    window.scrollTo(0, 0);
+    document.getElementById("date").focus({ preventScroll: true });
+  }
+  if (copyId && !editId && !fromId) loadForCopy();
 
   // ?from=<id>: apro il lucchetto (UI.md §3.9). L'evento è quello che è — si vede, non si cambia:
   // si decide solo chi può venire (fascia d'età, posti, approvazione) e si va per primi.
@@ -558,7 +680,6 @@
     // suggerimenti sui campi che qui sono bloccati
     document.querySelectorAll("#place ~ p.hint, #end-time").forEach(el => { const h = el.id === "end-time" ? el.closest("main > div").nextElementSibling : el; if (h && h.classList.contains("hint")) h.hidden = true; });
     document.getElementById("paid").hidden = true; document.getElementById("price-wrap").hidden = true;
-    document.getElementById("age-wrap").hidden = false;
     document.activeElement && document.activeElement.blur();
     window.scrollTo(0, 0);
   }
@@ -567,11 +688,8 @@
   async function submitClaim(){
     const note = document.getElementById("note");
     function fail(msg){ note.className = "note err"; note.textContent = msg; toast(msg); note.scrollIntoView({ block: "center", behavior: "smooth" }); }
-    const minA = parseInt(document.getElementById("min-age").value, 10);
-    const maxRaw = document.getElementById("max-age").value.trim();
-    const maxA = maxRaw === "" ? null : parseInt(maxRaw, 10);
-    if (!Number.isFinite(minA) || minA < 18) return fail("L'età minima è 18.");
-    if (maxA != null && (!Number.isFinite(maxA) || maxA < minA)) return fail("L'età massima deve essere almeno quella minima.");
+    const ag = readAge(); if (ag.err) return fail(ag.err);
+    const minA = ag.min, maxA = ag.max;
     const maxp = parseInt(document.getElementById("maxp").value, 10);
     const hasCap = Number.isFinite(maxp);
     if (hasCap && maxp < 2) return fail("Almeno 2 posti: l'evento si fa in due.");
@@ -793,7 +911,7 @@
 
   function addQuestion(){
     const qs = document.getElementById("qs");
-    if (qs.children.length >= 5) { toast("Puoi mettere al massimo 5 domande."); return; }
+    if (qs.children.length >= 10) { toast("Puoi mettere al massimo 10 domande."); return; }
     const row = document.createElement("div");
     row.className = "qrow";
     row.style.cssText = "background:#fff; border:1.5px solid rgba(25,25,25,.12); border-radius:14px; padding:12px 14px; display:flex; flex-direction:column; gap:8px";
@@ -801,23 +919,47 @@
       '<input class="q-prompt" type="text" maxlength="200" placeholder="La domanda… (es. hai mai fatto ceramica?)" style="border:none; padding:4px 2px; font-size:15px; outline:none">' +
       '<div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap">' +
         '<select class="q-kind" style="width:auto; padding:8px 12px; font-size:13.5px; border-radius:9px">' +
-          '<option value="text">Risposta libera</option><option value="yesno">Sì o no</option><option value="choice">A scelta</option></select>' +
+          '<option value="text">Risposta libera</option><option value="yesno">Sì o no</option><option value="choice">Risposta multipla</option><option value="instagram">Instagram</option><option value="phone">Telefono</option></select>' +
         '<label style="display:flex; align-items:center; gap:6px; font-weight:600; font-size:13px; color:var(--grey); margin:0; cursor:pointer">' +
           '<input class="q-req" type="checkbox" style="width:auto"> Obbligatoria</label>' +
         '<button type="button" onclick="this.closest(\'.qrow\').remove()" ' +
           'style="margin-left:auto; background:none; border:none; cursor:pointer; font-weight:700; font-size:16px; color:var(--grey)">×</button>' +
       '</div>' +
-      '<textarea class="q-opts" hidden rows="3" maxlength="400" placeholder="Le risposte tra cui scegliere, una per riga (da 2 a 6)" ' +
-        'style="border:1.5px solid rgba(25,25,25,.12); border-radius:10px; padding:8px 10px; font-size:14px; font-family:var(--round)"></textarea>';
-    row.querySelector(".q-kind").addEventListener("change", e => { row.querySelector(".q-opts").hidden = e.target.value !== "choice"; });
+      '<div class="q-opts" hidden style="display:flex; flex-direction:column; gap:6px">' +
+        '<div class="q-opt-list" style="display:flex; flex-direction:column; gap:6px"></div>' +
+        '<button type="button" class="q-opt-add" style="align-self:flex-start; background:none; border:none; padding:4px 2px; cursor:pointer; font-weight:700; font-size:13.5px; color:var(--blue)">+ Aggiungi una risposta</button>' +
+      '</div>';
+    row.querySelector(".q-opt-add").addEventListener("click", () => addOpt(row));
+    row.querySelector(".q-kind").addEventListener("change", e => {
+      // Instagram (23/12/2026): una domanda di testo gia' scritta; nelle risposte diventa il link al profilo
+      if (e.target.value === "instagram") { const pr = row.querySelector(".q-prompt"); if (!pr.value.trim()) pr.value = "Il tuo profilo Instagram"; row.querySelector(".q-req").checked = true; }
+      // Telefono (0122): testo già scritto; nelle risposte diventa un numero da toccare per chiamare
+      if (e.target.value === "phone") { const pr = row.querySelector(".q-prompt"); if (!pr.value.trim()) pr.value = "Il tuo numero di telefono"; row.querySelector(".q-req").checked = true; }
+      const on = e.target.value === "choice"; row.querySelector(".q-opts").hidden = !on;
+      if (on && !row.querySelectorAll(".q-opt").length) { addOpt(row); addOpt(row); row.querySelector(".q-opt").focus(); }
+    });
     qs.appendChild(row);
     row.querySelector(".q-prompt").focus();
   }
-  const optsOf = r => r.querySelector(".q-opts").value.split("\n").map(x => x.trim()).filter(Boolean).slice(0, 6);
+  // risposta multipla (23/12/2026): un campo per ogni risposta, come Google Moduli; 2-10 risposte (0121)
+  function addOpt(row, val){
+    const list = row.querySelector(".q-opt-list");
+    if (list.children.length >= 10) { toast("Al massimo 10 risposte."); return; }
+    const d = document.createElement("div");
+    d.style.cssText = "display:flex; align-items:center; gap:8px";
+    d.innerHTML = '<span style="width:14px; height:14px; border:1.5px solid rgba(25,25,25,.35); border-radius:50%; flex:none"></span>' +
+      '<input class="q-opt" type="text" maxlength="60" placeholder="Risposta ' + (list.children.length + 1) + '" style="flex:1; border:none; border-bottom:1.5px solid rgba(25,25,25,.12); border-radius:0; padding:6px 2px; font-size:14.5px; outline:none">' +
+      '<button type="button" aria-label="Togli" style="background:none; border:none; cursor:pointer; font-weight:700; font-size:15px; color:var(--grey)">×</button>';
+    d.querySelector("button").onclick = () => d.remove();
+    d.querySelector("input").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); addOpt(row); const all = row.querySelectorAll(".q-opt"); all[all.length - 1].focus(); } });
+    if (val) d.querySelector("input").value = val;
+    list.appendChild(d);
+  }
+  const optsOf = r => Array.from(r.querySelectorAll(".q-opt")).map(x => x.value.trim()).filter(Boolean).slice(0, 10);
   function collectQuestions(){
     return Array.from(document.querySelectorAll(".qrow")).map(r => ({
       prompt: r.querySelector(".q-prompt").value.trim(),
-      kind: r.querySelector(".q-kind").value,
+      kind: ["instagram", "phone"].includes(r.querySelector(".q-kind").value) ? "text" : r.querySelector(".q-kind").value,
       required: r.querySelector(".q-req").checked,
       options: r.querySelector(".q-kind").value === "choice" ? optsOf(r) : undefined
     })).filter(x => x.prompt.length >= 3 && (x.kind !== "choice" || x.options.length >= 2));
@@ -891,6 +1033,7 @@
         await saveVisibility(editId, chosenVisibility(), editVisibility);
         if (chosenVisibility() === "private") await saveApproval(editId, chosenApproval(), editApproval);
         await saveGender(editId, genderChoice, editGender);
+        await saveAge(editId, readAge(), editAge);
         await saveShowP(editId, chosenShowP(), editShowP);
         await saveCo(editId);
         if (hasCap && !chosenApproval()) await saveWaitlist(editId, chosenWaitlist(), editWaitlist);
@@ -911,6 +1054,7 @@
       const bu = ru ? await ru.json().catch(() => ({})) : {};
       return fail((bu.message || "").includes("start_in_past") ? "Questa data è già passata. Scegli un giorno futuro." : (bu.message || "").includes("invalid_end") ? "La fine deve venire dopo l'inizio." : "Non ha funzionato, riprova.");
     }
+    const ageNow = readAge(); if (ageNow.err) { btn.disabled = false; return fail(ageNow.err); }
     const r = await rpc("create_activity", {
       p_sport: sel.value,
       p_activity_kind: "uscita",
@@ -923,6 +1067,7 @@
       p_description: document.getElementById("desc").value.trim() || null,
       p_max_participants: Number.isFinite(maxp) ? maxp : null,
       p_visibility: chosenVisibility() === "request" ? "request" : "open",
+      p_min_age: ageNow.min, p_max_age: ageNow.max,
       p_source_url: eventLink() || null
     });
     btn.disabled = false;
@@ -937,7 +1082,7 @@
       await savePhoto(newId);
       if (chosenVisibility() === "private") { await saveVisibility(newId, "private", "open"); if (chosenApproval()) await saveApproval(newId, true, false); }
       if (genderChoice) await saveGender(newId, genderChoice, null);
-      if (chosenShowP()) await saveShowP(newId, true, false);   // default false dal 25/11/2026 (0108)
+      if (!chosenShowP()) await saveShowP(newId, false, true);   // default true dal 18/12/2026 (0115)
       await saveCo(newId);
       if (hasCap && !chosenApproval() && !chosenWaitlist()) await saveWaitlist(newId, false, true);
       const asC = document.getElementById("as").value;
@@ -962,6 +1107,115 @@
     else if (code.includes("start_in_past")) note.textContent = "Questa data è già passata. Scegli un giorno futuro.";
     else note.textContent = "Non riesco a pubblicare l'evento, riprova.";
   }
+
+  // ===== passi (nuovo design 23/12/2026): una domanda per schermata, stessi campi e stesse RPC =====
+  const STEP_TITLES = ["Cosa fai?", "Che tipo di evento?", "Dove?", "Quando?", "Chi può venire?"];
+  let curStep = 1, catTouched = false;
+  const freeJump = () => !!(editId || fromId);
+  function stepErr(msg){
+    const e = document.getElementById("step-err");
+    e.hidden = !msg; e.textContent = msg || "";
+  }
+  function checkStep(n){   // -> messaggio d'errore oppure ""
+    if (n === 1) {
+      if (document.getElementById("title").value.trim().length < 3) return "Dai un nome all'evento (almeno 3 lettere).";
+    }
+    if (n === 3) {
+      if (!document.getElementById("place").value.trim()) return "Scrivi il punto di ritrovo.";
+    }
+    if (n === 4 && !fromId) {
+      const date = document.getElementById("date").value, time = document.getElementById("time").value;
+      if (!date || !time) return "Scegli giorno e ora.";
+      const startAt = new Date(date + "T" + time);
+      if (startAt <= new Date()) return "Questa data è già passata. Scegli un giorno futuro.";
+      const ed = document.getElementById("end-date").value, et = document.getElementById("end-time").value;
+      if ((ed || et) && new Date((ed || date) + "T" + (et || "23:59")) <= startAt) return "La fine deve venire dopo l'inizio.";
+    }
+    return "";
+  }
+  function goStep(n){
+    n = Math.max(1, Math.min(5, n));
+    curStep = n; stepErr("");
+    document.querySelectorAll("main [data-step]").forEach(el => el.classList.toggle("step-off", el.dataset.step !== String(n)));
+    const prog = document.getElementById("prog");
+    prog.classList.toggle("jump", freeJump());
+    prog.innerHTML = STEP_TITLES.map((t, i) =>
+      '<button type="button" role="listitem" aria-label="Passo ' + (i + 1) + ': ' + t + '"' + (i < n ? ' class="on"' : "") +
+      (freeJump() ? "" : " tabindex=\"-1\"") + ' data-go="' + (i + 1) + '"></button>').join("");
+    document.getElementById("stepn").textContent = "Passo " + n + " di 5 · " + STEP_TITLES[n - 1];
+    document.getElementById("step-back").style.visibility = n > 1 ? "visible" : "hidden";
+    document.getElementById("step-next").classList.toggle("step-off", n === 5);
+    // il bottone che salva: all'ultimo passo, oppure sempre quando si modifica o si sblocca
+    document.getElementById("btn").classList.toggle("step-off", n !== 5 && !freeJump());
+    if (n === 2) syncCatCards();
+    if (n === 3) setTimeout(() => map.resize(), 0);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function nextStep(){
+    const err = checkStep(curStep);
+    if (err) { stepErr(err); return; }
+    goStep(curStep + 1);
+  }
+  document.getElementById("prog").addEventListener("click", e => {
+    const b = e.target.closest("[data-go]");
+    if (b && freeJump()) goStep(+b.dataset.go);
+  });
+  // categoria come card: le principali, la select sotto resta per tutte le altre
+  const CARD_SLUGS = [...first, "online"].filter(s => CATALOG[s]);
+  function syncCatCards(){
+    const box = document.getElementById("cat-cards");
+    const slugs = CARD_SLUGS.includes(sel.value) || !sel.value ? CARD_SLUGS : [sel.value, ...CARD_SLUGS];
+    box.innerHTML = slugs.map(s => '<button type="button" class="cat-card' + (s === sel.value ? " on" : "") + '" data-slug="' + s + '"' +
+      (sel.disabled ? " disabled" : "") + '><span class="e">' + CATALOG[s].e + "</span>" + CATALOG[s].l + "</button>").join("");
+  }
+  document.getElementById("cat-cards").addEventListener("click", e => {
+    const b = e.target.closest("[data-slug]");
+    if (!b || sel.disabled) return;
+    catTouched = true;
+    sel.value = b.dataset.slug;
+    sel.dispatchEvent(new Event("change"));
+  });
+  sel.addEventListener("change", () => { catTouched = true; syncCatCards(); syncTitleIcon(); });
+  // icona automatica dal nome: parole -> categoria del catalogo (stesso vocabolario della mappa)
+  const ICON_WORDS = [
+    [/pizz|cena|cenett|tavolat/, "dinner"], [/aperitiv|spritz|apericena/, "aperitivo"], [/pranz|brunch/, "lunch"],
+    [/vin[io]\b|degustaz|cantin/, "wine"], [/sagra|festa|feste/, "festival"], [/ceramic|tornio|argilla/, "ceramics"],
+    [/cucin|cooking/, "cooking"], [/pittur|disegn|acquerell|arte/, "painting"], [/giardin|volontar|orto/, "gardening"],
+    [/yoga|pilates|meditaz/, "yoga"], [/trail/, "trail"], [/cors[ae]|running|run\b|corriamo/, "running"],
+    [/cammin|passeggiat|walk/, "walking"], [/escursion|trekking|rifugio|sentier/, "hiking"], [/mtb|mountain bike/, "mtb"],
+    [/bici|cicl/, "cycling"], [/padel/, "padel"], [/tennis/, "tennis"], [/calcio|calcetto/, "football"],
+    [/basket/, "basketball"], [/volley|pallavolo/, "volleyball"], [/nuot|piscina/, "swimming"], [/arrampic|boulder/, "climbing"],
+    [/palestra|allenament/, "gym"], [/bowling/, "bowling"], [/online|videochiamat|zoom/, "online"]
+  ];
+  function guessSlug(t){
+    t = t.toLowerCase();
+    const hit = ICON_WORDS.find(([re, s]) => CATALOG[s] && re.test(t));
+    if (hit) return hit[1];
+    const byLabel = Object.keys(CATALOG).find(s => CATALOG[s].l.toLowerCase().split(/[\s\/,()]+/).some(w => w.length > 3 && t.includes(w)));
+    return byLabel || null;
+  }
+  function syncTitleIcon(){
+    const ico = document.getElementById("title-ico");
+    ico.textContent = sel.value && CATALOG[sel.value] && (catTouched || editId || fromId || copyId) ? CATALOG[sel.value].e : (guessSlug(document.getElementById("title").value) ? CATALOG[guessSlug(document.getElementById("title").value)].e : "✨");
+  }
+  document.getElementById("title").addEventListener("input", () => {
+    const g = guessSlug(document.getElementById("title").value);
+    if (g && !catTouched && !editId && !fromId && !copyId && !sel.disabled) { sel.value = g; syncOnline(); }
+    syncTitleIcon();
+    if (curStep === 1) stepErr("");
+  });
+  document.getElementById("title").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); nextStep(); } });
+  // un errore del salvataggio porta al passo giusto
+  new MutationObserver(() => {
+    const n = document.getElementById("note");
+    if (!n.classList.contains("err")) return;
+    const m = n.textContent;
+    const to = /nome all'evento/.test(m) ? 1 : /ritrovo|posto/.test(m) ? 3 : /data|giorno e ora|fine deve/.test(m) ? 4 : 0;
+    if (to && to !== curStep) goStep(to);
+  }).observe(document.getElementById("note"), { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  // nei dati caricati (modifica, copia, sblocco) la categoria è già scelta
+  setTimeout(syncTitleIcon, 1500);
+  goStep(1);
 </script>
 </body>
 </html>
