@@ -155,6 +155,27 @@
   .req .no{background:#fff; color:var(--ink); box-shadow:inset 0 0 0 1.5px rgba(25,25,25,.16);}
   @keyframes sk{from{background-position:200% 0} to{background-position:-200% 0}}
   .center{display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center; padding:60px 0;}
+
+  /* nuovo design (23/12/2026): due colonne, a destra la scheda con data, chi ci va e il bottone */
+  main{max-width:1060px;}
+  .nav{max-width:1060px;}
+  .evgrid{display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:28px; align-items:start;}
+  .col-main, .col-side{display:flex; flex-direction:column; gap:18px;}
+  .col-side{position:sticky; top:16px;}
+  .sidecard{background:#fff; border:1.5px solid rgba(25,25,25,.10); border-radius:22px; padding:18px; display:flex; flex-direction:column; gap:14px;}
+  .sidecard .box{border:0; padding:0; background:transparent;}
+  .sidecard .box.in{background:var(--tint); border:0; padding:16px; border-radius:16px;}
+  .col-side > .row{gap:8px;}
+  .cover{height:300px; border-radius:22px; background-size:cover; background-position:center;}
+  #title .by{display:block; font-size:.55em; letter-spacing:-.03em; margin-bottom:6px; color:var(--ink);}
+  #title .by em{font-style:normal; color:var(--blue);}
+  #people-wrap.locked #people-faces .avatar, #people-wrap.locked #people .person{filter:blur(4px); pointer-events:none; user-select:none;}
+  #remind-hint{margin-top:-4px;}
+  @media (max-width:760px){
+    .evgrid{grid-template-columns:1fr; gap:18px;}
+    .col-side{position:static;}
+    .cover{height:200px;}
+  }
   [hidden]{display:none !important;}
   @media (max-width:600px){ h1{font-size:28px;} .cover{height:180px; font-size:72px;} }
 
@@ -177,6 +198,8 @@
 </header>
 
 <main id="page" hidden>
+  <div class="evgrid">
+  <div class="col-main">
   <div class="cover" id="cover">📍</div>
   <div class="chips">
     <span class="chip" id="chip-cat"></span>
@@ -184,12 +207,48 @@
     <span class="chip w" id="chip-full" hidden></span>
     <span class="chip w" id="chip-req" hidden>Con approvazione</span>
     <span class="chip w" id="chip-gender" hidden></span>
+    <span class="chip w" id="chip-age" hidden></span>
     <span class="chip solo" id="chip-solo" hidden>Ci puoi andare da solo</span>
     <span class="chip w" id="chip-priv" hidden>🔒 Privato · solo con il link</span>
     <span class="chip w" id="chip-agg" hidden>Da un altro sito</span>
   </div>
   <h1 class="display" id="title"></h1>
+  <!-- richieste da approvare (solo host) -->
+  <!-- host / fonte -->
+  <div class="hostcard" id="host" hidden>
+    <div class="avatar" id="host-avatar"></div>
+    <div><div class="n" id="host-name"></div><div class="s">Organizza</div></div>
+  </div>
+  <a class="comm" id="comm" hidden href="#">
+    <div class="avatar" id="comm-emoji" style="background:var(--tint); font-size:20px"></div>
+    <div><div class="n" id="comm-name"></div><div class="s" id="comm-sub">Organizza questo gruppo</div><div class="s" id="comm-age" hidden></div></div>
+    <div style="margin-left:auto; font-weight:700; font-size:13.5px; color:var(--blue)">Vedi →</div>
+  </a>
+  <div id="co-wrap" hidden style="margin:10px 0 4px">
+    <div class="sec" style="margin-bottom:8px">Insieme a</div>
+    <div id="co-list" style="display:flex; flex-wrap:wrap; gap:8px"></div>
+  </div>
+  <div class="hostcard" id="source" hidden>
+    <div class="avatar" style="background:var(--tint); color:var(--blue)">↗</div>
+    <div><div class="n" id="source-n">Questo evento l'abbiamo trovato su un altro sito</div>
+      <div class="s"><a id="source-link" style="color:var(--blue); font-weight:700" target="_blank" rel="noopener">Apri l'annuncio originale</a> <span id="source-s">· orari e prezzi possono cambiare: controlla lì</span></div></div>
+  </div>
 
+  
+  <div id="desc-wrap" hidden>
+    <div class="sec" style="margin-bottom:6px">Di cosa si tratta</div>
+    <p class="desc" id="desc"></p>
+  </div>
+  <div>
+    <div class="sec" style="margin-bottom:8px">Dove</div>
+    <div id="map"></div>
+    <p class="note" style="margin-top:6px">Tocca la mappa per aprire il percorso nell'app delle mappe.</p>
+    <p class="note" id="map-note" hidden>Qui vedi la zona. L'indirizzo preciso arriva quando ti iscrivi.</p>
+  </div>
+  <p class="note"><a id="lnk-report" href="#" style="color:var(--grey); text-decoration:underline">Segnala questo evento</a> · Se qualcosa non va, ci pensiamo noi.</p>
+  </div>
+  <aside class="col-side">
+  <div class="sidecard">
   <div class="whenrow">
     <div class="datebox"><div class="m" id="d-month"></div><div class="d" id="d-day"></div></div>
     <div>
@@ -197,7 +256,20 @@
       <a class="s" id="place" href="#" target="_blank" rel="noopener" style="color:var(--blue); font-weight:700"></a>
     </div>
   </div>
+  <!-- chi ci va -->
+  <div id="people-wrap" hidden style="display:flex; flex-direction:column; gap:10px">
+    <div class="sec">Chi ci va <span id="people-n"></span></div>
+    <div class="gcount"><span class="faces" id="people-faces"></span><span class="dot" id="people-dot"></span><span id="people-going"></span><span class="free" id="people-free"></span></div>
+    <div class="gbar" id="people-bar" hidden><i></i></div>
+    <div class="sec2" id="hosts-head" hidden><span>Chi organizza</span></div>
+    <div class="plist" id="hosts"></div>
+    <div class="sec2" id="people-head" hidden><span>Ultimi iscritti</span><button class="textbtn" id="people-all" hidden onclick="showAllPeople()">Tutti →</button></div>
+    <div class="plist" id="people" hidden></div>
+    <p class="note" id="people-lock" hidden>🔒 Entra per vedere chi c'è</p>
+    <p id="people-hidden" hidden style="font-size:14px; color:var(--grey)">I nomi di chi partecipa li vede solo chi organizza.</p>
+  </div>
 
+  
   <!-- box azione -->
   <!-- eventi con iscrizione altrove (Playtomic 10/09/2026, comehome 14/09/2026; dal 15/09/2026 ogni aggregata con link; un solo riquadro,
        deciso 14/09/2026): "Ci sono" apre il loro sito/app (extSourceFor in app.js); da loggati segna anche "ci vado" qui, così gli altri lo vedono -->
@@ -277,56 +349,15 @@
       <button class="btn" onclick="shareEvent()">Condividi l'evento</button>
       <a class="btn ghost" id="lnk-manage" href="#">Gestisci l'evento</a>
       <a class="btn ghost" id="lnk-edit" href="#">Modifica l'evento</a>
+      <a class="btn ghost" id="lnk-copy" href="#">Duplica</a>
       <span class="note" id="going-host"></span>
     </div>
     <p class="pay" id="pay-host" hidden></p>
   </div>
 
-  <!-- richieste da approvare (solo host) -->
-  <!-- host / fonte -->
-  <div class="hostcard" id="host" hidden>
-    <div class="avatar" id="host-avatar"></div>
-    <div><div class="n" id="host-name"></div><div class="s">Organizza</div></div>
+  
+  <p class="note" id="remind-hint">Il giorno prima ti mandiamo un promemoria.</p>
   </div>
-  <a class="comm" id="comm" hidden href="#">
-    <div class="avatar" id="comm-emoji" style="background:var(--tint); font-size:20px"></div>
-    <div><div class="n" id="comm-name"></div><div class="s" id="comm-sub">Organizza questo gruppo</div><div class="s" id="comm-age" hidden></div></div>
-    <div style="margin-left:auto; font-weight:700; font-size:13.5px; color:var(--blue)">Vedi →</div>
-  </a>
-  <div id="co-wrap" hidden style="margin:10px 0 4px">
-    <div class="sec" style="margin-bottom:8px">Insieme a</div>
-    <div id="co-list" style="display:flex; flex-wrap:wrap; gap:8px"></div>
-  </div>
-  <div class="hostcard" id="source" hidden>
-    <div class="avatar" style="background:var(--tint); color:var(--blue)">↗</div>
-    <div><div class="n" id="source-n">Questo evento l'abbiamo trovato su un altro sito</div>
-      <div class="s"><a id="source-link" style="color:var(--blue); font-weight:700" target="_blank" rel="noopener">Apri l'annuncio originale</a> <span id="source-s">· orari e prezzi possono cambiare: controlla lì</span></div></div>
-  </div>
-
-  <div id="desc-wrap" hidden>
-    <div class="sec" style="margin-bottom:6px">Di cosa si tratta</div>
-    <p class="desc" id="desc"></p>
-  </div>
-
-  <div>
-    <div class="sec" style="margin-bottom:8px">Dove</div>
-    <div id="map"></div>
-    <p class="note" style="margin-top:6px">Tocca la mappa per aprire il percorso nell'app delle mappe.</p>
-    <p class="note" id="map-note" hidden>Qui vedi la zona. L'indirizzo preciso arriva quando ti iscrivi.</p>
-  </div>
-
-  <!-- chi ci va -->
-  <div id="people-wrap" hidden style="display:flex; flex-direction:column; gap:10px">
-    <div class="sec">Chi ci va <span id="people-n"></span></div>
-    <div class="gcount"><span class="faces" id="people-faces"></span><span class="dot" id="people-dot"></span><span id="people-going"></span><span class="free" id="people-free"></span></div>
-    <div class="gbar" id="people-bar" hidden><i></i></div>
-    <div class="sec2" id="hosts-head" hidden><span>Chi organizza</span></div>
-    <div class="plist" id="hosts"></div>
-    <div class="sec2" id="people-head" hidden><span>Ultimi iscritti</span><button class="textbtn" id="people-all" hidden onclick="showAllPeople()">Tutti →</button></div>
-    <div class="plist" id="people" hidden></div>
-    <p id="people-hidden" hidden style="font-size:14px; color:var(--grey)">I nomi di chi partecipa li vede solo chi organizza.</p>
-  </div>
-
   <!-- in lista d'attesa (solo chi organizza e i collaboratori) -->
   <div class="row">
     <button class="btn ghost" id="btn-share" onclick="shareEvent()">Condividi l'evento</button>
@@ -338,7 +369,8 @@
     <a id="cal-ics" href="#" download="evento.ics">📅 Calendario del telefono (iPhone, Outlook)</a>
     <a id="cal-google" href="#" target="_blank" rel="noopener">📅 Google Calendar</a>
   </div>
-  <p class="note"><a id="lnk-report" href="#" style="color:var(--grey); text-decoration:underline">Segnala questo evento</a> · Se qualcosa non va, ci pensiamo noi.</p>
+  </aside>
+  </div>
 </main>
 
 <!-- condividi: whatsapp, storie instagram, link, card -->
@@ -414,7 +446,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="app.js?v=1797517361"></script>
+<script src="app.js?v=1798033711"></script>
 <script>
   const params = new URLSearchParams(location.search);
   const id = params.get("id");
@@ -423,6 +455,7 @@
   const promoted = params.get("promoted") === "1"; // arrivo dall'avviso "si è liberato un posto"
   const logged = !!(session && session.access_token);
   let ev = null, extSrc = null;   // extSrc: fonte fuori da anyplans (ogni aggregata con link, dal 15/09/2026), vedi extSourceFor in app.js
+  let ageTxt = "";   // bollino eta' (0118): anche nel messaggio a chi e' fuori fascia
   if (logged) mountNav("", { col: 1000, hero: true });
   let canManage = false;
 
@@ -485,6 +518,7 @@
       cs.hidden = !lv || past; cs.classList.toggle("pick", lv === "pick");
       sw.hidden = !lv || past; if (lv) sw.innerHTML = `<span class="solo${lv === "pick" ? " pick" : ""}">Ci puoi andare da solo</span><span>${esc(soloWhy(ev))}</span>`; }
     cg.textContent = ev.gender_allowed === "donna" ? "Solo donne" : ev.gender_allowed === "uomo" ? "Solo uomini" : "";
+    fetchAges([ev.id]).then(m => { const l = m.get(ev.id) || (ev.host_name || ev.claimed_by ? "18+" : ""); ageTxt = l; const ca = document.getElementById("chip-age"); ca.textContent = l; ca.hidden = !l; });
     document.getElementById("chip-priv").hidden = ev.visibility !== "private";
     const pz = priceLabel(ev), cpz = document.getElementById("chip-price");   // vuoto = prezzo ignoto: niente chip
     cpz.textContent = pz; cpz.hidden = !pz;
@@ -494,7 +528,10 @@
     // anyplans, perche' il bottone esterno vive solo nel ramo delle aggregate (04/10/2026). Il link si vede sotto.
     if (ev.host_name) extSrc = null;
     renderPay();
-    document.getElementById("title").textContent = ev.title;
+    // titolo come frase (nuovo design 23/12/2026): "Marta organizza" sopra il titolo, che resta com'è scritto
+    const tEl = document.getElementById("title");
+    tEl.textContent = ev.title;
+    if (ev.host_name) tEl.innerHTML = `<span class="by"><em>${esc(ev.host_name)}</em> organizza</span>` + esc(ev.title);
     document.getElementById("d-month").textContent = MONTHS[when.getMonth()].slice(0, 3);
     document.getElementById("d-day").textContent = when.getDate();
     const endAt = ev.end_at ? new Date(ev.end_at) : null;
@@ -559,6 +596,7 @@
       document.getElementById("btn-cancel").hidden = false;
       document.getElementById("btn-share").hidden = true;
       document.getElementById("lnk-edit").href = "crea.html?edit=" + ev.id;
+      document.getElementById("lnk-copy").href = "crea.html?copy=" + ev.id;
       document.getElementById("lnk-manage").href = "gestisci.html?id=" + ev.id;
       const l2 = document.getElementById("lnk-manage-2"); l2.hidden = false; l2.href = "gestisci.html?id=" + ev.id;
     }
@@ -603,6 +641,7 @@
     const eh = document.getElementById("ext-hint"); eh.hidden = !extSrc;
     if (extSrc) eh.textContent = extSrc.how + " Con \"Ci sono\" si apre " + extSrc.name + " e qui gli altri vedono che ci vai.";
     document.getElementById("box-host").hidden = !(logged && ev.is_mine);
+    document.getElementById("remind-hint").hidden = !!ev.is_mine;
     const canAct = logged && !ev.is_mine && st !== "going" && st !== "requested" && st !== "waitlisted";
     document.getElementById("box-lock").hidden = !(canAct && closed);
     document.getElementById("box-join").hidden = !(canAct && !closed);
@@ -706,7 +745,7 @@
     if (ra && ra.ok) (await ra.json().catch(() => [])).forEach(x => { (ans[x.user_id] = ans[x.user_id] || []).push(x); });
     box.innerHTML = reqs.map(p => {
       const av = `<div class="avatar"${avatarStyle(p.avatar_url)}>${p.avatar_url ? "" : esc((p.display_name || "?")[0].toUpperCase())}</div>`;
-      const qa = (ans[p.user_id] || []).map(a => `<div style="margin-top:8px; font-size:12.5px; line-height:1.35; color:var(--grey)">${esc(a.prompt)}<div style="margin-top:2px; font-size:14px; font-weight:700; color:var(--ink)">${esc(a.answer)}</div></div>`).join("");
+      const qa = (ans[p.user_id] || []).map(a => `<div style="margin-top:8px; font-size:12.5px; line-height:1.35; color:var(--grey)">${esc(a.prompt)}<div style="margin-top:2px; font-size:14px; font-weight:700; color:var(--ink)">${answerHtml(a.prompt, a.answer)}</div></div>`).join("");
       return `<div class="req" style="display:block; padding:14px">` +
         `<div style="display:flex; align-items:center; gap:10px">${av}<div class="n" style="min-width:0">${esc(p.display_name || "Qualcuno")}</div></div>${qa}` +
         `<div style="display:flex; gap:8px; margin-top:12px"><button class="btn no" style="flex:1" onclick="hostRespond('${p.user_id}', false, this)">No</button><button class="btn" style="flex:2" onclick="hostRespond('${p.user_id}', true, this)">Conferma</button></div></div>`;
@@ -785,6 +824,9 @@
       // show_participants (0083): spento, chi non gestisce riceve solo host/collaboratori/sé stesso
       document.getElementById("people-hidden").hidden = !(ev.show_participants === false && !canManage);
       renderPeople(false);
+      // chi non è dentro vede facce e nomi sfocati (nuovo design 23/12/2026); chi organizza resta in chiaro
+      document.getElementById("people-wrap").classList.toggle("locked", !inside);
+      document.getElementById("people-lock").hidden = inside || !peopleRows.length && !going.length;
     }
   }
   // ultimi iscritti: al massimo 6 righe, il bottone "Tutti →" apre tutta la lista
@@ -1050,7 +1092,7 @@
     const b = r ? await r.json().catch(() => ({})) : {};
     const code = b.message || "";
     if (code.includes("profile_required")) { rememberNext(); location.href = "profilo.html"; return false; }
-    if (code.includes("age_not_allowed")) { toast("Questo evento non è aperto alla tua età."); return false; }
+    if (code.includes("age_not_allowed")) { toast(ageTxt ? "Questo evento è per chi ha " + ageTxt.replace(/^Dai/, "dai") + "." : "Questo evento non è aperto alla tua età."); return false; }
     if (code.includes("gender_required")) { toast("Prima dicci se sei donna o uomo, nel profilo."); rememberNext(); location.href = "profilo.html"; return false; }
     if (code.includes("gender_not_allowed")) { toast(ev.gender_allowed === "donna" ? "Questo evento è solo per donne." : "Questo evento è solo per uomini."); return false; }
     if (code.includes("already")) { await reloadEvent(); return true; }
@@ -1085,7 +1127,7 @@
       }
       return `<div data-q="${q.id}" data-req="${q.required}" data-kind="text">
         <div style="font-weight:700; font-size:14.5px; margin-bottom:8px">${esc(q.prompt)}${req}</div>
-        <input type="text" maxlength="500" placeholder="La tua risposta"
+        <input type="text" maxlength="500" placeholder="${/insta/i.test(q.prompt) ? "@nomeutente" : /telefono|cellulare|phone/i.test(q.prompt) ? "+39 333 123 4567" : "La tua risposta"}"${/insta/i.test(q.prompt) ? ' autocapitalize="none" autocorrect="off" spellcheck="false"' : /telefono|cellulare|phone/i.test(q.prompt) ? ' inputmode="tel" autocomplete="tel"' : ""}
           style="width:100%; background:#fff; border:1.5px solid rgba(25,25,25,.16); border-radius:12px;
                  padding:12px 15px; font-size:15px; font-family:var(--round)"></div>`;
     }).join("");
@@ -1145,7 +1187,7 @@
       toast(waitOn() ? "I posti sono appena finiti. Puoi metterti in lista d'attesa." : "Posti finiti per questo evento.");
       return false;
     }
-    if (code.includes("age_not_allowed")) { toast("Questo evento non è aperto alla tua età."); return false; }
+    if (code.includes("age_not_allowed")) { toast(ageTxt ? "Questo evento è per chi ha " + ageTxt.replace(/^Dai/, "dai") + "." : "Questo evento non è aperto alla tua età."); return false; }
     if (code.includes("gender_required")) { toast("Prima dicci se sei donna o uomo, nel profilo."); rememberNext(); location.href = "profilo.html"; return false; }
     if (code.includes("gender_not_allowed")) { toast(ev.gender_allowed === "donna" ? "Questo evento è solo per donne." : "Questo evento è solo per uomini."); return false; }
     if (code.includes("already")) { ev.my_status = isReq ? "requested" : "going"; renderCounts(); return true; }
