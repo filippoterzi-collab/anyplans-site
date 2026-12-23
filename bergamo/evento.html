@@ -370,6 +370,7 @@
     <h2>Richiesta mandata ⏳</h2>
     <p class="m">Chi organizza la legge e ti risponde. Se dice sì, vedi anche l'indirizzo preciso.</p>
     <div class="row">
+      <button class="btn ans-btn" id="btn-ans-req" type="button" hidden onclick="answerLater()">Rispondi alle domande</button>
       <button class="btn ghost" onclick="leaveEvent()">Annulla la richiesta</button>
       <span class="note" id="going-req"></span>
     </div>
@@ -379,6 +380,7 @@
     <h2 id="in-h2">Ci sei! 🫶</h2>
     <p class="m" id="in-m">Chi organizza e gli altri iscritti vedono il tuo nome.</p>
     <div class="row">
+      <button class="btn ans-btn" id="btn-ans-in" type="button" hidden onclick="answerLater()">Rispondi alle domande</button>
       <button class="btn" id="btn-ticket" onclick="openTicket()">Il mio biglietto</button>
       <a class="btn" id="lnk-ext-in" hidden target="_blank" rel="noopener" onclick="track('source_open')">Apri su Playtomic →</a>
       <button class="btn ghost" onclick="leaveEvent()">Non ci vado più</button>
@@ -470,7 +472,7 @@
   <div style="width:100%; max-width:400px; background:var(--bg); border-radius:22px; padding:28px;
        display:flex; flex-direction:column; gap:16px; max-height:85vh; overflow-y:auto">
     <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px">
-      <h2 class="display" style="font-size:22px">Prima di iscriverti, chi organizza ti chiede:</h2>
+      <h2 class="display" id="q-title" style="font-size:22px">Prima di iscriverti, chi organizza ti chiede:</h2>
       <button onclick="document.getElementById('q-overlay').hidden = true"
         style="width:32px; height:32px; border-radius:999px; background:rgba(25,25,25,.08); border:none;
                cursor:pointer; font-size:16px; font-weight:700; color:var(--ink); flex-shrink:0">×</button>
@@ -511,10 +513,11 @@
   function syncCta(){
     const bar = document.getElementById("ctabar");
     let btn = null;
-    if (!canManage) for (const id of ["box-guest","box-join","box-lock","box-wait"]) {
+    syncAns();
+    if (!canManage) for (const id of ["box-guest","box-join","box-lock","box-wait","box-requested","box-in"]) {
       const b = document.getElementById(id);
       if (!b || b.hidden || b.closest("[hidden]")) continue;
-      btn = [...b.querySelectorAll(".btn:not(.ghost)")].find(x => !x.hidden && x.offsetParent !== null);
+      btn = [...b.querySelectorAll(id === "box-requested" || id === "box-in" ? ".ans-btn:not(.ghost)" : ".btn:not(.ghost)")].find(x => !x.hidden && x.offsetParent !== null);
       if (btn) break;
     }
     document.body.classList.toggle("cta", !!btn);
@@ -1138,6 +1141,25 @@
   let joinBusy = false; // un tocco alla volta: prima 4 tocchi = 4 iscrizioni in parallelo
   // aprire il lucchetto = creare il proprio piano su questo evento (crea.html?from=)
   function claimEvent(){ explainLock("crea.html?from=" + ev.id); }
+  // chi si è iscritto prima che ci fossero le domande risponde dopo (23/12/2026)
+  var answerOnly = false;
+  const ansKey = () => "anyplans_ans_" + ev.id;
+  function markAnswered(){ try { localStorage.setItem(ansKey(), "1"); } catch (_) {} }
+  function answered(){ try { return localStorage.getItem(ansKey()) === "1"; } catch (_) { return false; } }
+  async function answerLater(){
+    if (!(await loadQuestions())) { toast("Non riesco a caricare le domande, riprova."); return; }
+    answerOnly = true; openQuestions();
+  }
+  let ansAsked = false;
+  async function syncAns(){
+    if (!ev || !ev.id) return;
+    const mine = !ev.is_mine && (ev.my_status === "going" || ev.my_status === "requested");
+    if (mine && !ansAsked) { ansAsked = true; if (!(await loadQuestions())) ansAsked = false; }
+    const has = mine && Array.isArray(questions) && questions.length > 0;
+    document.querySelectorAll(".ans-btn").forEach(b => { b.hidden = !has; b.classList.toggle("ghost", answered()); b.textContent = answered() ? "Cambia le risposte" : "Rispondi alle domande"; });
+    // link dall'email: ?rispondi=1 apre subito le domande
+    if (has && !answered() && !window._ansOpened && new URLSearchParams(location.search).get("rispondi")) { window._ansOpened = true; answerLater(); }
+  }
   async function joinEvent(){
     if (extSrc && ev.source_url) { window.open(ev.source_url, "_blank", "noopener"); track("source_open"); }
     if (joinBusy) return;
@@ -1145,7 +1167,7 @@
     const ok = await loadQuestions();
     joinBusy = false;
     if (!ok) { toast("Non riesco a caricare l'evento. Controlla la connessione e riprova."); return; }
-    pendingWait = false;
+    pendingWait = false; answerOnly = false;
     if (questions.length) { openQuestions(); return; }
     doJoin();
   }
@@ -1155,7 +1177,7 @@
     const ok = await loadQuestions();
     joinBusy = false;
     if (!ok) { toast("Non riesco a caricare l'evento. Controlla la connessione e riprova."); return; }
-    pendingWait = true;
+    pendingWait = true; answerOnly = false;
     if (questions.length) { openQuestions(); return; }
     doJoinWaitlist();
   }
@@ -1215,7 +1237,8 @@
           style="width:100%; background:#fff; border:1.5px solid rgba(25,25,25,.16); border-radius:12px;
                  padding:12px 15px; font-size:15px; font-family:var(--round)"></div>`;
     }).join("");
-    document.getElementById("q-send").textContent = pendingWait ? "Conferma: mettimi in lista d'attesa" : needsApproval() ? "Manda la richiesta" : "Conferma: ci sono";
+    document.getElementById("q-send").textContent = answerOnly ? "Invia le risposte" : pendingWait ? "Conferma: mettimi in lista d'attesa" : needsApproval() ? "Manda la richiesta" : "Conferma: ci sono";
+    document.getElementById("q-title").textContent = answerOnly ? "Chi organizza ti chiede:" : "Prima di iscriverti, chi organizza ti chiede:";
     document.getElementById("q-note").textContent = "";
     document.getElementById("q-overlay").hidden = false;
   }
@@ -1241,10 +1264,18 @@
     });
     if (missing) { document.getElementById("q-note").textContent = "Manca qualche risposta obbligatoria (quelle con *)."; document.getElementById("q-note").style.color = "var(--red)"; return; }
     const btn = document.getElementById("q-send"); btn.disabled = true;
+    if (answerOnly) {
+      const ra = await rpc("answer_questions", { p_activity_id: ev.id, p_answers: answers });
+      btn.disabled = false;
+      if (!ra || !ra.ok) { document.getElementById("q-note").textContent = "Non si sono salvate, riprova."; return; }
+      markAnswered(); syncAns(); document.getElementById("q-overlay").hidden = true; toast("Risposte inviate, grazie!");
+      return;
+    }
     const ok = pendingWait ? await doJoinWaitlist() : await doJoin();
     if (ok && Object.keys(answers).length) {
       const ra = await rpc("answer_questions", { p_activity_id: ev.id, p_answers: answers });
       if (!ra || !ra.ok) toast("Iscrizione fatta, ma le risposte non si sono salvate. Riprova.");
+      else markAnswered();
     }
     btn.disabled = false;
     if (ok) document.getElementById("q-overlay").hidden = true;
