@@ -179,16 +179,22 @@
   .mgrbar{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px;}
   .mgrbar a, .mgrbar button{display:flex; flex-direction:column; align-items:center; gap:2px; background:#fff; border:1.5px solid rgba(25,25,25,.12); border-radius:14px; padding:10px 0; font:700 12.5px var(--round); color:var(--ink); cursor:pointer;}
   .mgrbar span{font-size:19px;}
+  .mgrbar .pri{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .mgrrow{display:flex; align-items:center; gap:8px; background:#fff; border:1.5px solid rgba(25,25,25,.12); border-radius:14px; padding:12px 14px; font:700 14px var(--round); color:var(--ink);}
+  .mgrrow span{margin-left:auto; color:var(--grey); font-size:18px;}
   @media (max-width:760px){
-    body.mgr .evgrid{display:flex; flex-direction:column;}
+    body.mgr .evgrid{display:flex; flex-direction:column; align-items:stretch;}
+    body.mgr .evgrid > * > *{align-self:stretch;}
     body.mgr .col-main, body.mgr .col-side{display:contents;}
     body.mgr .col-main > *{order:6;}
-    body.mgr #cover{order:1;} body.mgr .chips{order:2;} body.mgr #title{order:3;} body.mgr #mgr-bar{order:4;}
+    body.mgr #cover{order:1;} body.mgr .chips{order:2;} body.mgr #title{order:3;} body.mgr #mgr-bar{order:4;} body.mgr #mb-checkin{order:4;}
     body.mgr .col-side > *{order:5;}
-    body.mgr #desc-wrap{order:7;}
-    body.mgr .col-main > div:has(#map){order:8;}
+    body.mgr .col-main > div:has(#map){order:6;}
+    body.mgr #desc-wrap{order:8;}
     body.mgr .col-main > p:has(#lnk-report){order:9;}
   }
+  .mwhen{display:none; margin:-6px 0 0; font:700 15px var(--round); color:var(--ink);}
+  @media (max-width:760px){ .mwhen{display:block;} .whenrow .datebox, #when{display:none;} body.mgr #m-when{order:3;} }
   [hidden]{display:none !important;}
   @media (max-width:600px){ h1{font-size:28px;} .cover{height:180px; font-size:72px;} }
 
@@ -226,12 +232,14 @@
     <span class="chip w" id="chip-agg" hidden>Da un altro sito</span>
   </div>
   <h1 class="display" id="title"></h1>
+  <p class="mwhen" id="m-when"></p>
   <div class="mgrbar" id="mgr-bar" hidden>
+    <button type="button" class="pri" onclick="shareEvent()"><span>🔗</span>Invita</button>
+    <a id="mb-msg" href="#"><span>✉️</span>Scrivi</a>
     <a id="mb-manage" href="#"><span>⚙️</span>Gestisci</a>
     <a id="mb-edit" href="#"><span>✏️</span>Modifica</a>
-    <a id="mb-msg" href="#"><span>✉️</span>Scrivi</a>
-    <button type="button" onclick="shareEvent()"><span>🔗</span>Invita</button>
   </div>
+  <a class="mgrrow" id="mb-checkin" hidden href="#">✅ Segna le presenze <span>›</span></a>
   <!-- richieste da approvare (solo host) -->
   <!-- host / fonte -->
   <div class="hostcard" id="host" hidden>
@@ -479,7 +487,7 @@
   let canManage = false;
   function applyMgr(){
     document.body.classList.toggle("mgr", !!canManage);
-    const b = document.getElementById("mgr-bar"); b.hidden = !canManage;
+    const b = document.getElementById("mgr-bar"); b.hidden = !canManage; const ck = document.getElementById("mb-checkin"); ck.hidden = !canManage; if (canManage && ev && ev.id) ck.href = "checkin.html?id=" + ev.id;
     if (canManage && ev && ev.id){
       document.getElementById("mb-manage").href = "gestisci.html?id=" + ev.id;
       const me2 = document.getElementById("mb-edit"); me2.href = "crea.html?edit=" + ev.id; me2.hidden = !ev.is_mine; document.getElementById("mgr-bar").style.gridTemplateColumns = ev.is_mine ? "" : "repeat(3,minmax(0,1fr))";
@@ -559,13 +567,15 @@
     // titolo come frase (nuovo design 23/12/2026): "Marta organizza" sopra il titolo, che resta com'è scritto
     const tEl = document.getElementById("title");
     tEl.textContent = ev.title;
-    if (ev.host_name) tEl.innerHTML = `<span class="by"><em>${esc(ev.host_name)}</em> organizza</span>` + esc(ev.title);
+    const byLine = ev.host_name && ev.host_name.trim().toLowerCase() !== (ev.title || "").trim().toLowerCase();
+    if (byLine) tEl.innerHTML = `<span class="by"><em>${esc(ev.host_name)}</em> organizza</span>` + esc(ev.title);
     document.getElementById("d-month").textContent = MONTHS[when.getMonth()].slice(0, 3);
     document.getElementById("d-day").textContent = when.getDate();
     const endAt = ev.end_at ? new Date(ev.end_at) : null;
     const endTxt = !endAt ? "" : (dayKey(endAt) === dayKey(when) ? " – " + timeStr(endAt) : " → fino a " + daySub(endAt) + " " + timeStr(endAt));
     const paintWhen = () => document.getElementById("when").innerHTML = esc((dayKind(when) ? dayLabel(when) + " · " : "") + daySub(when) + " · " + timeStr(when) + endTxt) + ` · <b class="${relClass(when, endAt)}">` + esc(relTime(when, endAt) === "in corso" ? "in corso adesso" : relTime(when, endAt)) + "</b>";
-    paintWhen(); setInterval(paintWhen, 60000);   // il timer corre
+    const paintAll = () => { paintWhen(); document.getElementById("m-when").innerHTML = document.getElementById("when").innerHTML; };
+    paintAll(); setInterval(paintAll, 60000);   // il timer corre
     document.getElementById("place").textContent = (ev.meeting_point_text || "Zona indicativa") + " · apri nelle mappe →";
     document.getElementById("place").href = mapsUrl();
     if (!ev.meeting_point_text) document.getElementById("map-note").hidden = false;
@@ -577,7 +587,7 @@
     document.getElementById("join-hint").hidden = !isReq;
 
     if (ev.host_name) {
-      document.getElementById("host").hidden = false;
+      document.getElementById("host").hidden = byLine;   // 23/12/2026: niente "organizza" due volte
       document.getElementById("host-name").textContent = ev.host_name;
       const ha = document.getElementById("host-avatar");
       if (ev.host_avatar) ha.style.backgroundImage = "url('" + ev.host_avatar.replace(/'/g, "") + "')";
