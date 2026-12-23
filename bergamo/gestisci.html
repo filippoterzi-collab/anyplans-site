@@ -75,6 +75,8 @@
   .tag.adm{background:var(--blue); color:#fff;}
   .tag.wait{background:#FFF3E0; color:#9E4707;}
   .person .r{margin-top:2px;}
+  /* 23/12/2026: da telefono i bottoni vanno sotto, le risposte usano tutta la larghezza */
+  @media (max-width:600px){ .person:has(.ans){flex-wrap:wrap;} .person:has(.ans) .col{flex:1 1 calc(100% - 60px);} .person:has(.ans) .r{flex-basis:100%; justify-content:flex-end; margin-left:0;} }
   .more{position:relative;}
   .more > button{width:34px; height:34px; border-radius:50%; border:1.5px solid rgba(25,25,25,.16); background:#fff; cursor:pointer; font-size:18px; line-height:1; color:var(--grey); font-family:var(--round); letter-spacing:1px;}
   .more > button[aria-expanded="true"]{background:var(--tint); border-color:var(--blue); color:var(--blue);}
@@ -412,6 +414,7 @@
   function answerTo(uid, qq){ const a = (answers[uid] || []).find(x => x.question_id === qq.id || x.prompt === qq.prompt); return a ? a.answer : ""; }
   function reqAnsHtml(uid){
     if (!questions.length) return ansHtml(uid);
+    if (!questions.some(qq => answerTo(uid, qq))) return `<span class="ans"><i>Non ha ancora risposto alle domande</i></span>`;
     return questions.map(qq => { const a = answerTo(uid, qq); return `<span class="ans">${esc(qq.prompt)}: ${a ? "<b>" + answerHtml(qq.prompt, a) + "</b>" : "<i>non ha risposto</i>"}</span>`; }).join("");
   }
   function ansHtml(uid){ const list = answers[uid] || []; return list.length ? list.map(a => `<span class="ans">${esc(a.prompt)}: <b>${answerHtml(a.prompt, a.answer)}</b></span>`).join("") : ""; }
