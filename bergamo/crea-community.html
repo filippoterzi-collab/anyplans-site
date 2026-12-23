@@ -111,7 +111,7 @@
 
     <div>
       <label for="desc">Di cosa si occupa il gruppo?</label>
-      <textarea id="desc" maxlength="500" placeholder="Due righe per chi vi scopre sulla mappa…"></textarea>
+      <textarea id="desc" maxlength="300" placeholder="Due righe per chi vi scopre sulla mappa…"></textarea>
     </div>
 
     <div>
@@ -220,6 +220,8 @@
       }
       if (code.includes("too_many_communities")) return fail("Hai già raggiunto il numero massimo di gruppi.");
       if (code.includes("invalid_category")) return fail("Scegli una categoria dall'elenco.");
+      if (code.includes("invalid_description")) return fail("La descrizione è troppo lunga: massimo 300 caratteri.");
+      if (code.includes("invalid_name")) return fail("Il nome deve stare tra 2 e 60 caratteri.");
       return fail("Non riesco a creare il gruppo, riprova.");
     }
     const newId = await r.json();
