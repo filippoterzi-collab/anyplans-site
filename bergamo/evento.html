@@ -176,6 +176,19 @@
     .col-side{position:static;}
     .cover{height:200px;}
   }
+  .mgrbar{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px;}
+  .mgrbar a, .mgrbar button{display:flex; flex-direction:column; align-items:center; gap:2px; background:#fff; border:1.5px solid rgba(25,25,25,.12); border-radius:14px; padding:10px 0; font:700 12.5px var(--round); color:var(--ink); cursor:pointer;}
+  .mgrbar span{font-size:19px;}
+  @media (max-width:760px){
+    body.mgr .evgrid{display:flex; flex-direction:column;}
+    body.mgr .col-main, body.mgr .col-side{display:contents;}
+    body.mgr .col-main > *{order:6;}
+    body.mgr #cover{order:1;} body.mgr .chips{order:2;} body.mgr #title{order:3;} body.mgr #mgr-bar{order:4;}
+    body.mgr .col-side > *{order:5;}
+    body.mgr #desc-wrap{order:7;}
+    body.mgr .col-main > div:has(#map){order:8;}
+    body.mgr .col-main > p:has(#lnk-report){order:9;}
+  }
   [hidden]{display:none !important;}
   @media (max-width:600px){ h1{font-size:28px;} .cover{height:180px; font-size:72px;} }
 
@@ -213,6 +226,12 @@
     <span class="chip w" id="chip-agg" hidden>Da un altro sito</span>
   </div>
   <h1 class="display" id="title"></h1>
+  <div class="mgrbar" id="mgr-bar" hidden>
+    <a id="mb-manage" href="#"><span>⚙️</span>Gestisci</a>
+    <a id="mb-edit" href="#"><span>✏️</span>Modifica</a>
+    <a id="mb-msg" href="#"><span>✉️</span>Scrivi</a>
+    <button type="button" onclick="shareEvent()"><span>🔗</span>Invita</button>
+  </div>
   <!-- richieste da approvare (solo host) -->
   <!-- host / fonte -->
   <div class="hostcard" id="host" hidden>
@@ -458,6 +477,15 @@
   let ageTxt = "";   // bollino eta' (0118): anche nel messaggio a chi e' fuori fascia
   if (logged) mountNav("", { col: 1000, hero: true });
   let canManage = false;
+  function applyMgr(){
+    document.body.classList.toggle("mgr", !!canManage);
+    const b = document.getElementById("mgr-bar"); b.hidden = !canManage;
+    if (canManage && ev && ev.id){
+      document.getElementById("mb-manage").href = "gestisci.html?id=" + ev.id;
+      const me2 = document.getElementById("mb-edit"); me2.href = "crea.html?edit=" + ev.id; me2.hidden = !ev.is_mine; document.getElementById("mgr-bar").style.gridTemplateColumns = ev.is_mine ? "" : "repeat(3,minmax(0,1fr))";
+      document.getElementById("mb-msg").href = "gestisci.html?id=" + ev.id + "#scrivi";
+    }
+  }
 
   if (logged && document.getElementById("nav-cta")) {
     const cta = document.getElementById("nav-cta");
@@ -591,6 +619,7 @@
     renderCounts();
 
     canManage = !!(ev.is_mine || ev.can_manage);   // can_manage (0068): collaboratori e chi ha sbloccato
+    applyMgr();
     buildCalendar();
     if (ev.is_mine) {
       document.getElementById("btn-cancel").hidden = false;
@@ -770,6 +799,7 @@
     if (!ev.is_mine && meRow && meRow.role === "admin" && meRow.status === "going") canManage = true;
     // chi ha aperto il piano su un evento senza host (claimed_by, 0064) lo gestisce come un host
     if (ev.claimed_by && ev.claimed_by === me) canManage = true;
+    applyMgr();
     const lm = document.getElementById("lnk-manage-in"); lm.hidden = !(canManage && !ev.is_mine); lm.href = "gestisci.html?id=" + ev.id;
     const l2 = document.getElementById("lnk-manage-2"); if (canManage && !ev.is_mine) { l2.hidden = false; l2.href = "gestisci.html?id=" + ev.id; }
     const hr = document.getElementById("host-req");
