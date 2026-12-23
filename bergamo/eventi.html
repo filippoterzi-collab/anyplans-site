@@ -527,6 +527,27 @@
     const km = Math.max(...[b.getNorthEast(), b.getSouthWest(), b.getNorthWest(), b.getSouthEast()].map(p => distKm({ lat: c.lat, lng: c.lng }, { lat: p.lat, lng: p.lng })));
     return Math.min(3000000, Math.max(50000, Math.round(km * 1000 * 1.1)));
   }
+  // 23/12/2026: le etichette «tra 3 h» non si coprono: vince il pin con più gente, le altre si nascondono
+  var tmTimer = null;
+  function declutterTm(){
+    clearTimeout(tmTimer);
+    tmTimer = setTimeout(() => {
+      const tms = [...document.querySelectorAll(".pin .tm")];
+      tms.forEach(t => t.style.visibility = "");
+      const W = innerWidth, H = innerHeight, onScreen = r => r.width && r.right > 0 && r.left < W && r.bottom > 0 && r.top < H;
+      const ranked = tms.map(t => ({ t, pin: t.parentElement, n: Number(t.parentElement.getAttribute("data-n")) || 0, r: t.getBoundingClientRect() }))
+        .filter(x => onScreen(x.r)).sort((a, b) => b.n - a.n);
+      // i pin stessi sono ostacoli: un'etichetta non copre il pin di un altro evento
+      const pins = [...document.querySelectorAll(".pin")].map(p => ({ p, r: p.getBoundingClientRect() })).filter(x => onScreen(x.r));
+      const pad = 2, hits = (a, k) => !(a.right + pad < k.left || a.left - pad > k.right || a.bottom + pad < k.top || a.top - pad > k.bottom);
+      const kept = [];
+      for (const x of ranked) {
+        const hit = kept.some(k => hits(x.r, k)) || pins.some(q => q.p !== x.pin && hits(x.r, q.r));
+        if (hit) x.t.style.visibility = "hidden"; else kept.push(x.r);
+      }
+    }, 120);
+  }
+  map.on("zoomend", declutterTm); map.on("moveend", declutterTm);
   map.on("moveend", () => {
     if (where) return;
     clearTimeout(moveTimer);
@@ -1036,6 +1057,7 @@
     const hot = isHot(e);
     el.classList.toggle("hot", hot); el.classList.toggle("people", !hot && e.going >= 1 && lockOf(e) === "open"); el.setAttribute("data-n", e.going);
     el.innerHTML = esc(e.emoji) + `<span class="tm ${relClass(e.when, e.end)}">${esc(relTime(e.when, e.end))}</span>`;
+    declutterTm();
   }
   function stateBtn(e){
     if (e.mine) return ["ok", "Lo organizzi tu"];
