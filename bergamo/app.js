@@ -128,6 +128,39 @@ function esc(t){
 // sforato i 5 GB di egress, con periodo di grazia fino al 20/10: 20.611 chiamate a feed_activities
 // in 24 ore, quasi tutte dal sito. La pagina del singolo evento continua a chiedere tutto, lì la
 // descrizione si legge davvero.
+// Risposte alle domande (23/12/2026): se la domanda parla di Instagram, o la risposta e' un @handle,
+// la risposta diventa un link al profilo (come su Luma). Testo sempre escapato.
+function answerHtml(prompt, answer){
+  const a = String(answer || "").trim();
+  const m = a.match(/^(?:https?:\/\/(?:www\.)?instagram\.com\/)?@?([A-Za-z0-9._]{1,30})\/?(?:\?.*)?$/);
+  if (m && (/insta|\big\b/i.test(prompt || "") || a.startsWith("@") || /instagram\.com/i.test(a))) {
+    const h = m[1];
+    return '<a href="https://instagram.com/' + encodeURIComponent(h) + '" target="_blank" rel="noopener" style="color:var(--blue); font-weight:700">@' + esc(h) + "</a>";
+  }
+  // Telefono (0122): se la domanda chiede il numero e la risposta è un numero, diventa tel: da toccare
+  const digits = a.replace(/[\s().\/-]/g, "");
+  if (/telefono|cellulare|phone|numero/i.test(prompt || "") && /^\+?\d{6,15}$/.test(digits)) {
+    return '<a href="tel:' + digits + '" style="color:var(--blue); font-weight:700">' + esc(a) + "</a>";
+  }
+  return esc(a);
+}
+// Fascia d'eta' (0118, 23/12/2026): il bollino "25–40 anni" accanto a "Solo donne". "" = tutti i maggiorenni.
+function ageLabel(min, max){
+  min = Number(min) || 18;
+  if (max != null && max !== "") return min + "–" + max + " anni";
+  return min > 18 ? "Dai " + min + " anni in su" : "";
+}
+// activity_ages restituisce solo gli eventi con una fascia: Map id -> etichetta. Mai bloccante.
+async function fetchAges(ids){
+  const out = new Map();
+  ids = [...new Set(ids.filter(Boolean))].slice(0, 500);
+  if (!ids.length) return out;
+  try {
+    const r = await rpc("activity_ages", { p_ids: ids });
+    if (r && r.ok) for (const a of await r.json()) { const l = ageLabel(a.min_age, a.max_age); if (l) out.set(a.id, l); }
+  } catch (e) {}
+  return out;
+}
 const FEED_LISTA = "feed_activities?select=id,sport,emoji,title,meeting_point_text,lat,lng,start_at,end_at,going_count,max_participants,my_status,is_mine,waitlist_count,claimed_by,gender_allowed,price_cents,photo_url,source,source_url,visibility,host_name,host_avatar,club_name,community_id,community_name";
 async function rpc(name, body, retry = true){
   let r;
