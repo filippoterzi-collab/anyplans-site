@@ -264,7 +264,7 @@
       <div class="age-line">Da <input id="min-age" class="age-box" type="number" inputmode="numeric" min="18" max="99" value="18" oninput="syncAge()"> a <input id="max-age" class="age-box" type="number" inputmode="numeric" min="18" max="99" placeholder="" oninput="syncAge()"> anni</div>
       <p class="hint">Lascia vuoto il secondo per «e oltre». Minimo 18.</p>
     </div>
-    <p class="hint" id="age-prev">Sull'evento compare «18+». La fascia è un'indicazione: l'evento lo vedono tutti e ci si può iscrivere comunque.</p>
+    <p class="hint" id="age-prev">Nessuna fascia: sull'evento non compare l'età. Se ne scegli una, la fascia è un'indicazione e ci si può iscrivere comunque.</p>
   </div>
 
   <div data-step="5" class="grid2">
@@ -373,7 +373,7 @@
     const a = readAge(), el = document.getElementById("age-prev");
     if (a.err) { el.innerHTML = '<span style="color:#B3261E; font-weight:600">' + a.err + "</span>"; return; }
     const lab = ageLabel(a.min, a.max);   // app.js
-    el.innerHTML = lab ? 'Così lo vedono gli altri: <span class="age-chip">' + lab + "</span> È un'indicazione: ci si può iscrivere comunque." : "Sull'evento compare «18+». La fascia è un'indicazione: l'evento lo vedono tutti e ci si può iscrivere comunque.";
+    el.innerHTML = lab ? 'Così lo vedono gli altri: <span class="age-chip">' + lab + "</span> È un'indicazione: ci si può iscrivere comunque." : "Nessuna fascia: sull'evento non compare l'età. Se ne scegli una, la fascia è un'indicazione e ci si può iscrivere comunque.";
   }
   async function saveAge(activityId, wanted, current){
     if (wanted.min === current.min && wanted.max === current.max) return;
