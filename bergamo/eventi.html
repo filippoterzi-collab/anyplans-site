@@ -1208,8 +1208,9 @@
     if (!leaving) {
       // se l'host ha messo delle domande si risponde nella pagina dell'evento
       const rq = await rpc("get_activity_questions", { p_activity_id: id });
-      const qs = rq && rq.ok ? await rq.json().catch(() => []) : [];
-      if (qs.length) { location.href = "evento.html?id=" + id + "&join=1"; return; }
+      const qs = rq && rq.ok ? await rq.json().catch(() => null) : null;
+      // domande non caricate: si va alla pagina dell'evento, che le mostra (prima si iscriveva senza)
+      if (!qs || qs.length) { location.href = "evento.html?id=" + id + "&join=1"; return; }
     }
     let r;
     if (leaving) r = await rpc("join_activity", { p_activity_id: id, p_status: "left" });

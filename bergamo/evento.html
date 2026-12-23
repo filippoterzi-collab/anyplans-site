@@ -1000,24 +1000,35 @@
 
   // ---- unirsi ----
   let questions = null, pendingWait = false; // pendingWait: la modale delle domande chiude con la lista d'attesa
+  // true se le domande sono arrivate. Se non arrivano NON si iscrive: prima saltava le domande obbligatorie
   async function loadQuestions(){
-    if (questions !== null) return;
+    if (questions !== null) return true;
     try {
       const rq = await rpc("get_activity_questions", { p_activity_id: ev.id });
-      questions = rq && rq.ok ? await rq.json() : [];
-    } catch (_) { questions = []; }
+      if (rq && rq.ok) { questions = await rq.json(); return true; }
+    } catch (_) {}
+    return false;
   }
+  let joinBusy = false; // un tocco alla volta: prima 4 tocchi = 4 iscrizioni in parallelo
   // aprire il lucchetto = creare il proprio piano su questo evento (crea.html?from=)
   function claimEvent(){ explainLock("crea.html?from=" + ev.id); }
   async function joinEvent(){
     if (extSrc && ev.source_url) { window.open(ev.source_url, "_blank", "noopener"); track("source_open"); }
-    await loadQuestions();
+    if (joinBusy) return;
+    joinBusy = true;
+    const ok = await loadQuestions();
+    joinBusy = false;
+    if (!ok) { toast("Non riesco a caricare l'evento. Controlla la connessione e riprova."); return; }
     pendingWait = false;
     if (questions.length) { openQuestions(); return; }
     doJoin();
   }
   async function joinWaitlist(){
-    await loadQuestions();
+    if (joinBusy) return;
+    joinBusy = true;
+    const ok = await loadQuestions();
+    joinBusy = false;
+    if (!ok) { toast("Non riesco a caricare l'evento. Controlla la connessione e riprova."); return; }
     pendingWait = true;
     if (questions.length) { openQuestions(); return; }
     doJoinWaitlist();
