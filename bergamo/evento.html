@@ -195,6 +195,29 @@
   }
   .mwhen{display:none; margin:-6px 0 0; font:700 15px var(--round); color:var(--ink);}
   @media (max-width:760px){ .mwhen{display:block;} .whenrow .datebox, #when{display:none;} body.mgr #m-when{order:3;} }
+  .cover.gen{flex-direction:column; align-items:flex-start; justify-content:flex-end; gap:6px; padding:22px; background:linear-gradient(135deg,#1B4FD8 0%,#3a6cf0 60%,#7aa0ff 100%); color:#fff; text-align:left; box-sizing:border-box; position:relative; overflow:hidden;}
+  .cover.gen .ge{position:absolute; right:-6px; top:-18px; font-size:120px; opacity:.9; transform:rotate(8deg);}
+  .cover.gen .gt{font:800 30px/1.02 'Bricolage Grotesque', system-ui; letter-spacing:-.045em; max-width:78%; text-wrap:balance; position:relative;}
+  .cover.gen .gs{font:700 13px var(--round); opacity:.85; position:relative; max-width:62%;}
+  #ctabar{position:fixed; left:0; right:0; bottom:0; z-index:40; display:none; align-items:center; gap:12px; padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px)); background:rgba(251,249,245,.96); backdrop-filter:blur(8px); border-top:1px solid rgba(25,25,25,.1);}
+  #ctabar .ct{flex:1; min-width:0; font:700 13px var(--round); color:var(--ink); line-height:1.25;}
+  #ctabar .ct small{display:block; font-weight:600; color:var(--grey);}
+  #ctabar .btn{flex:none;}
+  @media (max-width:760px){
+    body.cta #ctabar{display:flex;} body.cta{padding-bottom:84px;}
+    .evgrid{display:flex !important; flex-direction:column; align-items:stretch;}
+    .col-main, .col-side{display:contents;}
+    .evgrid > * > *{align-self:stretch;}
+    .col-main > *{order:6;}
+    #cover{order:1;} .chips{order:2;} #title{order:3;} #m-when{order:3;} #mgr-bar, #mb-checkin{order:4;}
+    .col-side > *{order:5;}
+    .col-main > div:has(#map){order:7;}
+    #desc-wrap{order:8;}
+    .col-main > p:has(#lnk-report){order:9;}
+  }
+  /* 23/12/2026: chi organizza ha i comandi una volta sola, in alto (come Luma) */
+  body.mgr #box-host > h2, body.mgr #box-host > p.m:first-of-type, body.mgr #box-host .row, body.mgr #lnk-manage-2, body.mgr #btn-cancel, body.mgr #lnk-manage-in{display:none !important;}
+  body.mgr #box-host:not(:has(#host-reqs:not([hidden]))):not(:has(#host-full:not([hidden]))):not(:has(#host-req:not([hidden]))){display:none !important;}
   [hidden]{display:none !important;}
   @media (max-width:600px){ h1{font-size:28px;} .cover{height:180px; font-size:72px;} }
 
@@ -269,7 +292,6 @@
   <div>
     <div class="sec" style="margin-bottom:8px">Dove</div>
     <div id="map"></div>
-    <p class="note" style="margin-top:6px">Tocca la mappa per aprire il percorso nell'app delle mappe.</p>
     <p class="note" id="map-note" hidden>Qui vedi la zona. L'indirizzo preciso arriva quando ti iscrivi.</p>
   </div>
   <p class="note"><a id="lnk-report" href="#" style="color:var(--grey); text-decoration:underline">Segnala questo evento</a> · Se qualcosa non va, ci pensiamo noi.</p>
@@ -323,7 +345,7 @@
   <div class="box" id="box-join" hidden>
     <h2 id="join-h2">Ci sei?</h2>
     <p class="m" id="wait-one" hidden>C'è già una persona. Se ci vai anche tu, l'evento si fa.</p>
-    <p class="m" id="join-hint" hidden>Qui decide chi organizza: gli mandi una richiesta e ti risponde.</p>
+    <p class="m" id="join-hint" hidden>Chi organizza accetta le richieste.</p>
     <p class="m" id="ext-hint" hidden></p>
     <p class="m" id="full-hint" hidden></p>
     <div class="row">
@@ -485,6 +507,25 @@
   let ageTxt = "";   // bollino eta' (0118): anche nel messaggio a chi e' fuori fascia
   if (logged) mountNav("", { col: 1000, hero: true });
   let canManage = false;
+  // barra fissa in basso da telefono: ripete il bottone principale della scheda (come Luma)
+  function syncCta(){
+    const bar = document.getElementById("ctabar");
+    let btn = null;
+    if (!canManage) for (const id of ["box-guest","box-join","box-lock","box-wait"]) {
+      const b = document.getElementById(id);
+      if (!b || b.hidden || b.closest("[hidden]")) continue;
+      btn = [...b.querySelectorAll(".btn:not(.ghost)")].find(x => !x.hidden && x.offsetParent !== null);
+      if (btn) break;
+    }
+    document.body.classList.toggle("cta", !!btn);
+    if (!btn || !ev) return;
+    const cb = document.getElementById("cta-b"); cb.textContent = btn.textContent.trim();
+    cb.onclick = () => btn.click();
+    const paid = ev.price_cents != null && ev.price_cents > 0;
+    const w = new Date(ev.start_at);
+    document.getElementById("cta-t").innerHTML = esc(daySub(w) + " · " + timeStr(w)) + "<small>" + esc(paid ? fmtPrice(ev.price_cents) : "Gratis") + "</small>";
+  }
+  setInterval(syncCta, 700);
   function applyMgr(){
     document.body.classList.toggle("mgr", !!canManage);
     const b = document.getElementById("mgr-bar"); b.hidden = !canManage; const ck = document.getElementById("mb-checkin"); ck.hidden = !canManage; if (canManage && ev && ev.id) ck.href = "checkin.html?id=" + ev.id;
@@ -546,7 +587,10 @@
       // una foto piccola (es. il logo del gruppo) non si stira a tutta larghezza: si mostra intera, al centro, su fondo tinta
       const probe = new Image(); probe.onload = () => { if (probe.naturalWidth < 700) { cover.style.backgroundSize = "auto 60%"; cover.style.backgroundRepeat = "no-repeat"; } }; probe.src = ev.photo_url;
     }
-    else cover.textContent = ev.emoji || cat.e || "📍";
+    else {   // 23/12/2026: senza foto una copertina vera (come Luma), non un rettangolo vuoto
+      cover.classList.add("gen");
+      cover.innerHTML = `<span class="ge">${esc(ev.emoji || cat.e || "📍")}</span><span class="gt">${esc(ev.title)}</span><span class="gs">${esc(daySub(when))} · ${esc(timeStr(when))}</span>`;
+    }
     document.getElementById("chip-cat").textContent = (ev.emoji || cat.e || "") + " " + (cat.l || ev.sport);
     document.getElementById("chip-req").hidden = !isReq;
     const cg = document.getElementById("chip-gender"); cg.hidden = !ev.gender_allowed;
@@ -695,8 +739,8 @@
     const hint = document.getElementById("full-hint");
     document.getElementById("join-h2").textContent = full && !isReq ? "È pieno" : waiting ? "Manca una persona: ci sei?" : joinTitle();
     document.getElementById("join-hint").textContent = full && isReq
-      ? "Qui decide chi organizza. I posti sono finiti, ma puoi mandare lo stesso la richiesta: se si libera un posto, chi organizza sceglie tra chi ha chiesto."
-      : "Qui decide chi organizza: gli mandi una richiesta e ti risponde.";
+      ? "Posti finiti: puoi chiedere lo stesso, se si libera un posto sceglie chi organizza."
+      : "Chi organizza accetta le richieste.";
     hint.hidden = !(full && !isReq);
     hint.textContent = waitOn() ? "I posti sono finiti. Se ti metti in lista d'attesa e qualcuno rinuncia, entri in automatico e ti avvisiamo."
                                 : "I posti sono finiti e non c'è la lista d'attesa. Se qualcuno rinuncia, i posti tornano liberi qui.";
@@ -725,7 +769,7 @@
   function renderPay(){
     const paid = ev.price_cents != null && ev.price_cents > 0;
     const line1 = paid ? "<b>" + esc(fmtPrice(ev.price_cents)) + "</b> a persona" + (ev.price_note ? " · " + esc(ev.price_note) : "") : "";
-    const onSite = extSrc ? "Si paga su " + extSrc.name + ", non su anyplans." : "Si paga a chi organizza, non su anyplans. Iscriversi qui è gratis.";
+    const onSite = extSrc ? "Si paga su " + extSrc.name + ", non su anyplans." : "Si paga a chi organizza.";
     const second = { guest: onSite, join: onSite, req: onSite, wait: onSite,
       in: extSrc ? "Si paga su " + extSrc.name + ", non su anyplans." : "Ricordati di pagare chi organizza: sul posto, o come ti dice.",
       host: "Lo incassi tu, direttamente. anyplans mostra solo il prezzo." };
@@ -1257,5 +1301,6 @@
 
   load();
 </script>
+<div id="ctabar"><div class="ct" id="cta-t"></div><button class="btn" id="cta-b" type="button"></button></div>
 </body>
 </html>
