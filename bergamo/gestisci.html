@@ -102,6 +102,7 @@
   .msg .ask{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:14px; font-weight:700;}
   .two{display:grid; grid-template-columns:minmax(0,1fr); gap:22px; align-items:start;}
   @media (min-width:700px){ .two{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);} .side{position:sticky; top:14px;} }
+  @media (max-width:699px){ .two > div:first-child{display:contents !important;} .two > div:first-child > *{order:0;} .side{order:1;} .two > div:first-child > .rows{order:2;} .two{gap:16px;} }
   .head{display:flex; gap:14px; align-items:center;}
   .head h1{font-size:34px;}
   @media (max-width:600px){ .head h1{font-size:28px;} }
@@ -314,6 +315,7 @@
     document.getElementById("lnk-copy").href = "crea.html?copy=" + ev.id;
     document.getElementById("lnk-checkin").href = "checkin.html?id=" + ev.id;
     document.getElementById("page").hidden = false;
+    if (location.hash === "#scrivi") setTimeout(openMsg, 300);
     await Promise.all([loadGuests(), loadAnswers(), loadWaitlist(), loadMsgLeft()]);
     draw();
   }
