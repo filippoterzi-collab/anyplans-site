@@ -518,7 +518,7 @@
       cs.hidden = !lv || past; cs.classList.toggle("pick", lv === "pick");
       sw.hidden = !lv || past; if (lv) sw.innerHTML = `<span class="solo${lv === "pick" ? " pick" : ""}">Ci puoi andare da solo</span><span>${esc(soloWhy(ev))}</span>`; }
     cg.textContent = ev.gender_allowed === "donna" ? "Solo donne" : ev.gender_allowed === "uomo" ? "Solo uomini" : "";
-    fetchAges([ev.id]).then(m => { const l = m.get(ev.id) || (ev.host_name || ev.claimed_by ? "18+" : ""); ageTxt = l; const ca = document.getElementById("chip-age"); ca.textContent = l; ca.hidden = !l; });
+    fetchAges([ev.id]).then(m => { const l = m.get(ev.id) || ""; ageTxt = l; const ca = document.getElementById("chip-age"); ca.textContent = l; ca.hidden = !l; });
     document.getElementById("chip-priv").hidden = ev.visibility !== "private";
     const pz = priceLabel(ev), cpz = document.getElementById("chip-price");   // vuoto = prezzo ignoto: niente chip
     cpz.textContent = pz; cpz.hidden = !pz;
