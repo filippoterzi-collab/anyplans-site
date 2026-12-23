@@ -593,9 +593,12 @@
   if (editId) loadForEdit();
 
   // domande salvate di un evento → righe del modulo (modifica e duplica)
+  // finché le domande salvate non sono nel modulo, «Salva» non le tocca (23/12/2026: una lista vuota le cancellava)
+  var questionsReady = false;
   async function fillQuestions(actId){
     const rq = await rpc("get_activity_questions", { p_activity_id: actId });
-    const qs = rq && rq.ok ? (await rq.json().catch(() => [])).sort((a, b) => a.pos - b.pos) : [];
+    const got = rq && rq.ok ? await rq.json().catch(() => null) : null;
+    const qs = Array.isArray(got) ? got.sort((a, b) => a.pos - b.pos) : [];
     qs.forEach(q => {
       addQuestion();
       const row = document.querySelector(".qrow:last-child");
@@ -605,6 +608,7 @@
       if (q.kind === "choice") { row.querySelector(".q-opts").hidden = false; (q.options || []).forEach(o => addOpt(row, o)); }
       row.querySelector(".q-req").checked = !!q.required;
     });
+    questionsReady = Array.isArray(got);
   }
 
   // ?copy=<id> (Duplica, 23/12/2026): modulo nuovo già compilato come l'evento di partenza, data vuota.
@@ -1041,7 +1045,7 @@
           const rsp = await rpc("set_activity_sport", { p_activity_id: editId, p_sport: sel.value });
           if (!rsp || !rsp.ok) toast("Salvato, ma il tipo di evento no. Riprova.");
         }
-        const rq = await rpc("set_activity_questions", { p_activity_id: editId, p_questions: collectQuestions() });
+        const rq = questionsReady ? await rpc("set_activity_questions", { p_activity_id: editId, p_questions: collectQuestions() }) : { ok: true };
         if (!rq || !rq.ok) toast("Salvato, ma le domande no. Riprova da \"Modifica l'evento\".");
         if (repeatOn !== editRepeat) {
           const rr = await rpc("repeat_activity_weekly", { p_activity_id: editId, p_repeat: repeatOn });
