@@ -124,7 +124,7 @@
   </form>
 </main>
 
-<script src="app.js?v=1797517361"></script>
+<script src="app.js?v=1798113137"></script>
 <script>
   requireLogin();
   mountTabbar("crea");
@@ -140,11 +140,9 @@
     }
   });
 
-  // categoria: tutto il catalogo attività (come "che tipo di evento è?"), gruppi/corsi prima
-  const first = ["dinner","aperitivo","lunch","wine","festival","ceramics","cooking","painting","gardening","yoga"];
-  const order = [...first, ...Object.keys(CATALOG).filter(s => !first.includes(s))];
+  // categoria: gli stessi tipi dell'app (TYPE_GROUPS in app.js)
   const catSel = document.getElementById("cats");
-  catSel.innerHTML = '<option value="">Scegli…</option>' + order.map(s => `<option value="${s}">${CATALOG[s].e}  ${CATALOG[s].l}</option>`).join("");
+  catSel.innerHTML = '<option value="">Scegli…</option>' + typeOptions();
   let category = null;
   catSel.onchange = () => { category = catSel.value || null; };
 
