@@ -325,7 +325,7 @@
   <div class="box" id="box-guest" hidden>
     <h2 id="guest-h2">Ci sei?</h2>
     <p class="m" id="guest-m">Per iscriverti serve un account: è gratis e ci vuole un minuto. Gli altri iscritti vedranno il tuo nome.</p>
-    <p class="m" id="guest-full" hidden>È pieno, ma con un account puoi metterti in lista d'attesa.</p>
+    <p class="m" id="guest-full" hidden></p>
     <div class="row">
       <a class="btn" id="lnk-register" href="login.html" onclick="rememberNext()">Registrati (è gratis)</a>
       <a class="btn" id="lnk-ext-guest" hidden target="_blank" rel="noopener" onclick="track('source_open')">Ci sono</a>
@@ -367,11 +367,11 @@
     <p class="pay" id="pay-wait" hidden></p>
   </div>
   <div class="box" id="box-requested" hidden>
-    <h2>Richiesta mandata ⏳</h2>
-    <p class="m">Chi organizza la legge e ti risponde. Se dice sì, vedi anche l'indirizzo preciso.</p>
+    <h2 id="req-h2">Richiesta mandata ⏳</h2>
+    <p class="m" id="req-m">Chi organizza la legge e ti risponde. Se dice sì, vedi anche l'indirizzo preciso.</p>
     <div class="row">
       <button class="btn ans-btn" id="btn-ans-req" type="button" hidden onclick="answerLater()">Rispondi alle domande</button>
-      <button class="btn ghost" onclick="leaveEvent()">Annulla la richiesta</button>
+      <button id="btn-unreq" class="btn ghost" onclick="leaveEvent()">Annulla la richiesta</button>
       <span class="note" id="going-req"></span>
     </div>
     <p class="pay" id="pay-req" hidden></p>
@@ -715,12 +715,15 @@
   function isFull(){ return !!ev.max_participants && (Number(ev.going_count) || 0) >= ev.max_participants; }
   // approvazione: eventi "request", oppure privati con il flag (0069)
   const needsApproval = () => ev.visibility === "request" || (ev.visibility === "private" && !!ev.approval_required);
+  // pieno con approvazione: la richiesta resta in coda e sceglie chi organizza, quindi per chi guarda è una lista d'attesa (24/12/2026)
+  function waitPick(){ return isFull() && needsApproval() && !extSrc; }
+  const WAIT_PICK = "I posti sono finiti. Mettiti in lista d'attesa: se qualcuno rinuncia, chi organizza sceglie dalla lista e ti avvisiamo per email.";
   function waitOn(){ return ev.waitlist_enabled !== false && !needsApproval(); }
   function updateBoxes(){
     const st = ev.my_status, full = isFull(), isReq = needsApproval();
     const lock = lockState(ev), closed = lock === "closed", waiting = lock === "waiting";
     document.getElementById("box-guest").hidden = logged;
-    document.getElementById("guest-h2").textContent = closed ? "🔒 Evento da sbloccare" : joinTitle();
+    document.getElementById("guest-h2").textContent = closed ? "🔒 Evento da sbloccare" : full && (waitOn() || waitPick()) ? "È pieno, ma c'è la lista d'attesa" : joinTitle();
     document.getElementById("guest-m").textContent = extSrc ? extSrc.how + " Con \"Ci sono\" si apre " + extSrc.name + "."
       : closed ? "Non ci va ancora nessuno da qui. Con un account lo sblocchi tu: è gratis e ci vuole un minuto."
       : "Per iscriverti serve un account: è gratis e ci vuole un minuto. Gli altri iscritti vedranno il tuo nome.";
@@ -740,17 +743,22 @@
     document.getElementById("box-wait").hidden = !logged || ev.is_mine || st !== "waitlisted";
     // box "ci sei?" quando è pieno: lista d'attesa, oppure niente da fare; con approvazione resta la richiesta
     const hint = document.getElementById("full-hint");
-    document.getElementById("join-h2").textContent = full && !isReq ? "È pieno" : waiting ? "Manca una persona: ci sei?" : joinTitle();
-    document.getElementById("join-hint").textContent = full && isReq
-      ? "Posti finiti: puoi chiedere lo stesso, se si libera un posto sceglie chi organizza."
+    document.getElementById("join-h2").textContent = full && (waitOn() || waitPick()) ? "È pieno, ma c'è la lista d'attesa" : full && !isReq ? "È pieno" : waiting ? "Manca una persona: ci sei?" : joinTitle();
+    document.getElementById("join-hint").textContent = waitPick() ? WAIT_PICK
       : "Chi organizza accetta le richieste.";
     hint.hidden = !(full && !isReq);
     hint.textContent = waitOn() ? "I posti sono finiti. Se ti metti in lista d'attesa e qualcuno rinuncia, entri in automatico e ti avvisiamo."
                                 : "I posti sono finiti e non c'è la lista d'attesa. Se qualcuno rinuncia, i posti tornano liberi qui.";
     document.getElementById("btn-join").hidden = full && !isReq;
+    document.getElementById("btn-join").textContent = waitPick() ? "Mettimi in lista d'attesa" : "Ci sono";
     document.getElementById("btn-wait").hidden = !(full && !isReq && waitOn());
     document.getElementById("lnk-others").hidden = !(full && !isReq && !waitOn());
-    document.getElementById("guest-full").hidden = !(full && waitOn());
+    document.getElementById("guest-full").hidden = !(full && (waitOn() || waitPick()));
+    document.getElementById("guest-full").textContent = waitPick() ? WAIT_PICK : "I posti sono finiti. Se ti metti in lista d'attesa e qualcuno rinuncia, entri in automatico e ti avvisiamo.";
+    document.getElementById("req-h2").textContent = waitPick() ? "Sei in lista d'attesa" : "Richiesta mandata ⏳";
+    document.getElementById("btn-unreq").textContent = waitPick() ? "Esci dalla lista d'attesa" : "Annulla la richiesta";
+    document.getElementById("req-m").textContent = waitPick() ? "L'evento è pieno. Se si libera un posto sceglie chi organizza, e ti avvisiamo per email. Non devi fare niente."
+      : "Chi organizza la legge e ti risponde. Se dice sì, vedi anche l'indirizzo preciso.";
     document.getElementById("host-full").hidden = !(full && !waitOn());
     // in lista: "Sei al 3° posto in fila."
     const pos = Number(ev.my_waitlist_position) || 0;
@@ -1237,7 +1245,7 @@
           style="width:100%; background:#fff; border:1.5px solid rgba(25,25,25,.16); border-radius:12px;
                  padding:12px 15px; font-size:15px; font-family:var(--round)"></div>`;
     }).join("");
-    document.getElementById("q-send").textContent = answerOnly ? "Invia le risposte" : pendingWait ? "Conferma: mettimi in lista d'attesa" : needsApproval() ? "Manda la richiesta" : "Conferma: ci sono";
+    document.getElementById("q-send").textContent = answerOnly ? "Invia le risposte" : pendingWait || waitPick() ? "Conferma: mettimi in lista d'attesa" : needsApproval() ? "Manda la richiesta" : "Conferma: ci sono";
     document.getElementById("q-title").textContent = answerOnly ? "Chi organizza ti chiede:" : "Prima di iscriverti, chi organizza ti chiede:";
     document.getElementById("q-note").textContent = "";
     document.getElementById("q-overlay").hidden = false;
