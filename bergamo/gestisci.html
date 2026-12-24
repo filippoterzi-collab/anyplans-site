@@ -24,7 +24,7 @@
   body{font-family:var(--round); color:var(--ink); background:var(--bg); line-height:1.5; -webkit-font-smoothing:antialiased;}
   a{color:inherit; text-decoration:none;}
   .display{font-family:var(--display); font-weight:800; letter-spacing:-.045em; line-height:1.05;}
-  main{max-width:980px; margin:0 auto; padding:16px 22px 80px; display:flex; flex-direction:column; gap:20px;}
+  main{max-width:640px; margin:0 auto; padding:16px 22px 80px; display:flex; flex-direction:column; gap:20px;}
   h1{font-size:30px;}
   .btn{display:inline-flex; align-items:center; gap:6px; background:var(--blue); color:#fff; font-weight:700; padding:11px 20px; border-radius:999px; border:none; cursor:pointer; font-size:14.5px; font-family:var(--round); white-space:nowrap;}
   .btn:hover{background:var(--blue-lo);}
@@ -34,7 +34,6 @@
   .btn[disabled]{opacity:.55; cursor:default;}
   .card{background:#fff; border:1.5px solid rgba(25,25,25,.08); border-radius:18px; padding:16px 18px;}
   .ev{display:flex; gap:14px; align-items:center;}
-  .tile{width:64px; height:64px; border-radius:16px; background:var(--tint); display:flex; align-items:center; justify-content:center; font-size:30px; flex-shrink:0; background-size:cover; background-position:center;}
   .ev .t{font-weight:800; font-size:18px; line-height:1.2;}
   .ev .m{font-size:13.5px; color:var(--grey); margin-top:2px;}
   .ev .links{display:flex; gap:14px; margin-top:6px; font-size:13.5px; font-weight:700; color:var(--blue); flex-wrap:wrap;}
@@ -49,10 +48,6 @@
   .stats{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;}
   .stat{background:var(--tint); color:var(--blue); font-weight:700; font-size:13px; padding:6px 12px; border-radius:999px;}
   .tiles{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px;}
-  .tile-a{display:flex; align-items:center; gap:12px; background:#fff; border:1.5px solid rgba(25,25,25,.08); border-radius:16px; padding:14px; cursor:pointer; text-align:left; font-family:var(--round); font-size:14px; font-weight:700; color:var(--ink);}
-  .tile-a:hover{border-color:var(--blue);}
-  .tile-a .ic{width:40px; height:40px; border-radius:12px; background:var(--tint); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;}
-  .tile-a small{display:block; font-weight:500; color:var(--grey); font-size:12px;}
   @media (max-width:600px){ .tiles{grid-template-columns:1fr;} h1{font-size:26px;} }
   .tools{display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
   .tools input, .tools select{font-family:var(--round); font-size:14px; padding:10px 14px; border-radius:999px; border:1.5px solid rgba(25,25,25,.14); background:#fff; color:var(--ink);}
@@ -102,9 +97,7 @@
   .msg .to{display:inline-flex; align-items:center; gap:8px; background:var(--tint); color:var(--blue); font-weight:700; font-size:14px; padding:8px 12px; border-radius:999px;}
   .msg .to button{border:none; background:none; color:var(--blue); font-size:16px; cursor:pointer; line-height:1;}
   .msg .ask{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:14px; font-weight:700;}
-  .two{display:grid; grid-template-columns:minmax(0,1fr); gap:22px; align-items:start;}
-  @media (min-width:700px){ .two{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);} .side{position:sticky; top:14px;} }
-  @media (max-width:699px){ .two > div:first-child{display:contents !important;} .two > div:first-child > *{order:0;} .side{order:1;} .two > div:first-child > .rows{order:2;} .two{gap:16px;} }
+  .two{display:block;}
   .head{display:flex; gap:14px; align-items:center;}
   .head h1{font-size:34px;}
   @media (max-width:600px){ .head h1{font-size:28px;} }
@@ -114,6 +107,17 @@
   .kpi b{display:block; font-family:var(--display); font-weight:800; letter-spacing:-.045em; font-size:28px; line-height:1.1;}
   .kpi small{font-size:12.5px; color:var(--grey); font-weight:600;}
   .kpi.go b{color:var(--green);}
+  .sign{background:var(--sign,#55555A); color:#fff; border-radius:24px; padding:7px;}
+  .sign .in{border:2.5px solid #fff; border-radius:18px; padding:16px 18px; display:flex; gap:16px; align-items:center;}
+  .sign .em{font-size:44px; line-height:1; flex-shrink:0;}
+  .sign h1{font-size:28px; overflow-wrap:anywhere;} .sign .m{font-size:14.5px; font-weight:600; margin-top:5px;}
+  .waiting{display:flex; align-items:center; gap:12px; width:100%; background:#FFD84D; color:var(--ink); border:none; border-radius:16px; padding:13px 16px; cursor:pointer; font-family:var(--round); font-weight:700; font-size:15px; text-align:left;}
+  .waiting b{font-family:var(--display); font-size:24px; line-height:1;} .waiting .chev{margin-left:auto;}
+  .glance2{display:flex; align-items:baseline; gap:8px; font-weight:700;} .glance2 b{font-family:var(--display); font-weight:800; letter-spacing:-.045em; font-size:42px; line-height:1;}
+  .glance2 small{margin-left:auto; font-weight:500; font-size:14px; color:var(--grey);}
+  svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+  .rows > * + *{border-top:1px solid rgba(25,25,25,.07);}
+  .rows .rowl{display:flex; align-items:center; gap:14px; padding:14px 16px;} .rows .rowl:hover{background:var(--tint);}
   .rows{background:#fff; border:1.5px solid rgba(25,25,25,.08); border-radius:18px;}
   .rows > details + details{border-top:1px solid rgba(25,25,25,.07);}
   .rows summary{list-style:none; display:flex; align-items:center; gap:14px; padding:14px 16px; cursor:pointer;}
@@ -121,26 +125,26 @@
   .rows summary:hover{background:var(--tint);}
   .rows details:first-child summary{border-radius:16px 16px 0 0;}
   .rows details:last-child:not([open]) summary{border-radius:0 0 16px 16px;}
-  .rows summary .ic{width:38px; height:38px; border-radius:11px; background:var(--tint); display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0;}
-  .rows summary .tx{display:flex; flex-direction:column; min-width:0; flex:1;}
+  .rows .ic{color:#fff; width:38px; height:38px; border-radius:11px; background:var(--tint); display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0;}
+  .rows .tx small{font-size:13px; color:var(--grey);}
+  .rows .tx{display:flex; flex-direction:column; min-width:0; flex:1;}
   .rows summary b{font-size:15px;}
   .rows summary small{font-size:13px; color:var(--grey);}
-  .rows summary .n{font-weight:800; color:var(--blue); font-size:14px;}
-  .rows summary .chev{color:var(--grey); transition:transform .15s;}
+  .rows .n{font-weight:800; color:var(--blue); font-size:14px;}
+  .rows .chev{color:var(--grey); transition:transform .15s;}
   .rows details[open] > summary .chev{transform:rotate(90deg);}
   .rows .in{padding:4px 16px 18px; display:flex; flex-direction:column; gap:16px;}
-  .rows .red b{color:var(--red);} .rows .red .ic{background:#FBE9E7;}
+  
   .sub2{font-weight:800; font-size:15px; display:flex; gap:8px; align-items:baseline;}
   .sub2 small{font-weight:600; font-size:13px; color:var(--grey);}
   .side{display:flex; flex-direction:column; gap:14px;}
   .qa{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px;}
-  .qa > *{display:flex; flex-direction:column; align-items:center; gap:2px; background:#fff; border:1.5px solid rgba(25,25,25,.12); border-radius:14px; padding:10px 0; font-family:var(--round); font-size:12.5px; font-weight:700; color:var(--ink); cursor:pointer; min-height:60px; justify-content:center;}
+  .qa > *{display:flex; flex-direction:column; align-items:center; gap:5px; background:#fff; border:1.5px solid rgba(25,25,25,.12); border-radius:14px; padding:10px 0; font-family:var(--round); font-size:12.5px; font-weight:700; color:var(--ink); cursor:pointer; min-height:60px; justify-content:center;}
   .qa > *:hover{border-color:var(--blue);}
+  .qa .on{background:var(--blue) !important; border-color:var(--blue); color:#fff !important;}
   .qa span{font-size:19px; line-height:1.2;}
   .slink{display:flex; align-items:center; gap:10px; font-size:14px; font-weight:700; padding:8px 0; background:none; border:none; cursor:pointer; font-family:var(--round); color:var(--ink); text-align:left;}
   .slink small{display:block; font-weight:500; color:var(--grey); font-size:12px;}
-  .lastreq{border-top:1px solid rgba(25,25,25,.07); padding-top:12px; display:flex; flex-direction:column; gap:10px;}
-  .lastreq .btn{justify-content:center;}
   .ask2{display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-weight:700; font-size:14px;}
   [hidden]{display:none !important;}
   #toast{position:fixed; left:50%; bottom:90px; transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 16px; border-radius:999px; font-size:14px; font-weight:600; opacity:0; transition:opacity .2s; pointer-events:none; z-index:50;}
@@ -159,25 +163,31 @@
 
     <div style="display:flex; flex-direction:column; gap:18px; min-width:0">
       <a href="miei.html" class="note" style="font-weight:700">← I miei eventi</a>
-      <div class="head">
-        <div class="tile" id="ev-tile"></div>
-        <div style="min-width:0">
-          <h1 class="display" id="ev-title"></h1>
-          <div class="m"><span id="ev-when"></span><span id="ev-where-sep"> · </span><span id="ev-where"></span></div>
-        </div>
+      <!-- stesse voci, stesso ordine e stessi nomi dell'app (ManageEventView.swift; docs/UI.md §3.21) -->
+      <div class="sign" id="sign"><div class="in">
+        <span class="em" id="ev-tile"></span>
+        <div style="min-width:0"><h1 class="display" id="ev-title"></h1>
+          <div class="m"><span id="ev-when"></span><span id="ev-where-sep"> · </span><span id="ev-where"></span></div></div>
+      </div></div>
+
+      <div class="qa">
+        <button class="on" onclick="copyLink()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8.500 7.500L12 4l3.500 3.500"/><path d="M6 11H5v9h14v-9h-1"/></svg>Invita</button>
+        <button onclick="openMsg()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 6h17v12h-17z"/><path d="M4 6.500l8 6.500 8-6.500"/></svg>Messaggio</button>
+        <a id="lnk-checkin" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.700 2.700L16 9.500"/></svg>Presenze</a>
+        <a id="lnk-edit" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.500 4.500l3 3L8 19z"/></svg>Modifica</a>
       </div>
 
-      <div class="kpis">
-        <div class="kpi go"><b id="g-going">0</b><small id="g-sub">ci vanno</small></div>
-        <div class="kpi"><b id="k-wait">0</b><small id="k-wait-sub">in attesa</small></div>
-        <div class="kpi"><b id="k-free">–</b><small id="k-free-sub">posti liberi</small></div>
+      <button class="waiting" id="waiting" hidden onclick="openPeople()"><b id="k-wait"></b><span>in attesa di una tua risposta</span><span class="chev">›</span></button>
+
+      <div class="card">
+        <div class="glance2"><b id="g-going">0</b><span id="g-sub">ci vanno</span><small id="k-free"></small></div>
+        <div class="bar" id="g-bar" hidden><i></i></div>
+        <div class="note" id="g-stats" style="margin-top:8px"></div>
       </div>
-      <div class="bar" id="g-bar" hidden><i></i></div>
-      <div class="stats" id="g-stats" style="margin-top:0"></div>
 
       <div class="rows">
-        <details id="d-people" open>
-          <summary><span class="ic">👥</span><span class="tx"><b>Partecipanti</b><small>Approva, rifiuta, segna chi entra, vedi le risposte</small></span><span class="n" id="n-people"></span><span class="chev">›</span></summary>
+        <details id="d-people">
+          <summary><span class="ic" style="background:#B4512F"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6"/><path d="M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.300.8 3.500 2.700 3.500 5.500"/></svg></span><span class="tx"><b>Ospiti</b><small>Chi viene, le risposte, le richieste</small></span><span class="n" id="n-people"></span><span class="chev">›</span></summary>
           <div class="in">
             <div id="req-wrap" hidden>
               <div class="sub2">Richieste <small id="req-n"></small></div>
@@ -200,7 +210,7 @@
               </div>
               <div class="plist" id="list" style="margin-top:10px"></div>
               <div class="tbl" id="table" hidden style="margin-top:10px"></div>
-              <p class="note" style="margin-top:8px">Nomi, presenze e risposte li vedi solo tu. Il file scaricato si apre con Excel e Numeri.</p>
+              <p class="note" style="margin-top:8px"><button class="act" type="button" onclick="addGuest()" style="margin-bottom:10px">+ Aggiungi una persona senza account</button><br>Nomi, presenze e risposte li vedi solo tu. Il file scaricato si apre con Excel e Numeri.</p>
             </div>
             <div id="wait-wrap" hidden>
               <div class="sub2">In lista d'attesa <small id="wait-n"></small></div>
@@ -209,9 +219,20 @@
             </div>
           </div>
         </details>
-
+        <a class="rowl" id="lnk-checkin2" href="#"><span class="ic" style="background:#1F7A50"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.700 2.700L16 9.500"/></svg></span><span class="tx"><b>Presenze</b><small>Segna chi è arrivato</small></span><span class="n" id="n-in"></span><span class="chev">›</span></a>
+        <details id="d-adm">
+          <summary><span class="ic" style="background:#8F5812"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/></svg></span><span class="tx"><b>Co-organizzatori</b><small>Chi organizza con te</small></span><span class="n" id="n-adm"></span><span class="chev">›</span></summary>
+          <div class="in"><div id="adm-list" class="note"></div><p class="note">Per aggiungere qualcuno: in Ospiti, tocca ··· accanto al nome e scegli «Rendi collaboratore». Può dire sì alle richieste e segnare le presenze.</p></div>
+        </details>
+      </div>
+      <div class="rows">
+        <details id="d-q">
+          <summary><span class="ic" style="background:#1B4FD8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12h-8l-4 3.500V17H4z"/><path d="M10 9.500a2 2 0 1 1 2.600 1.900c-.5.200-.6.500-.6 1"/><path d="M12 14.300v.1"/></svg></span><span class="tx"><b>Domande</b><small>Cosa chiedi a chi si iscrive</small></span><span class="n" id="n-q"></span><span class="chev">›</span></summary>
+          <div class="in"><div id="q-list" class="note"></div><a class="btn ghost sm" id="lnk-q" href="#" style="align-self:flex-start">Cambia le domande</a></div>
+        </details>
+        <a class="rowl" id="lnk-access" href="#"><span class="ic" style="background:#7B4FD8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 7h17v3.500a1.500 1.500 0 0 0 0 3V17h-17v-3.500a1.500 1.500 0 0 0 0-3z"/><path d="M14 7v10"/></svg></span><span class="tx"><b>Posti e accesso</b><small>Posti, età, approvazione, lista d'attesa</small></span><span class="n"></span><span class="chev">›</span></a>
         <details id="d-msg">
-          <summary><span class="ic">✉️</span><span class="tx"><b>Scrivi a chi partecipa</b><small>A tutti, a un gruppo o a una persona sola</small></span><span class="n" id="msg-left"></span><span class="chev">›</span></summary>
+          <summary><span class="ic" style="background:#A8326F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 6h17v12h-17z"/><path d="M4 6.500l8 6.500 8-6.500"/></svg></span><span class="tx"><b>Messaggi</b><small>Scrivi a tutti o a una persona</small></span><span class="n" id="msg-left"></span><span class="chev">›</span></summary>
           <div class="in" id="msg-wrap">
             <div class="msg">
               <div class="row">
@@ -231,56 +252,27 @@
             </div>
           </div>
         </details>
-
-        <details id="d-q">
-          <summary><span class="ic">❓</span><span class="tx"><b>Domande</b><small>Cosa chiedi a chi si iscrive</small></span><span class="n" id="n-q"></span><span class="chev">›</span></summary>
-          <div class="in"><div id="q-list" class="note"></div><a class="btn ghost sm" id="lnk-q" href="#" style="align-self:flex-start">Cambia le domande</a></div>
-        </details>
-
-        <details id="d-rem">
-          <summary><span class="ic">🔔</span><span class="tx"><b>Promemoria</b><small>Il giorno prima alle 18 e un'ora prima</small></span><span class="chev">›</span></summary>
-          <div class="in"><p class="note">Partono da soli per email a chi ci va: «Domani: titolo» il giorno prima alle 18, e un altro un'ora prima dell'inizio. Se cambi ora o posto, o annulli, avvisiamo noi chi partecipa.</p></div>
-        </details>
-
-        <details id="d-adm">
-          <summary><span class="ic">⭐</span><span class="tx"><b>Co-organizzatori</b><small>Chi gestisce l'evento con te</small></span><span class="n" id="n-adm"></span><span class="chev">›</span></summary>
-          <div class="in"><div id="adm-list" class="note"></div><p class="note">Per aggiungere qualcuno: in Partecipanti, tocca ··· accanto al nome e scegli «Rendi collaboratore». Può dire sì alle richieste e segnare le presenze.</p></div>
-        </details>
-
+      </div>
+      <div class="rows">
         <details id="d-copy">
-          <summary><span class="ic">📋</span><span class="tx"><b>Duplica evento</b><small>Tutto uguale, scegli solo la data nuova</small></span><span class="chev">›</span></summary>
-          <div class="in"><a class="btn sm" id="lnk-copy" href="#" style="align-self:flex-start">Duplica</a></div>
+          <summary><span class="ic" style="background:#55555A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v12H8z"/><path d="M16 8V4H4v12h4M14 11v6M11 14h6"/></svg></span><span class="tx"><b>Rifallo</b><small>Stesso evento, nuova data</small></span><span class="chev">›</span></summary>
+          <div class="in"><a class="btn sm" id="lnk-copy" href="#" style="align-self:flex-start">Rifallo con una data nuova</a></div>
         </details>
-
         <details id="d-cancel" hidden>
-          <summary class="red"><span class="ic">✕</span><span class="tx"><b>Annulla evento</b><small>Avvisiamo noi chi partecipa</small></span><span class="chev">›</span></summary>
+          <summary class="red"><span class="ic" style="background:#B3261E"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></span><span class="tx"><b>Annulla l'evento</b><small>Avvisiamo chi si è iscritto</small></span><span class="chev">›</span></summary>
           <div class="in"><p class="note">L'evento sparisce dalla mappa e chi si era iscritto riceve un'email. Non si può tornare indietro.</p><span id="cancel-actions"><button class="btn sm" style="background:var(--red)" onclick="cancelAsk()">Annulla l'evento</button></span></div>
         </details>
       </div>
+
+      <p class="note" style="text-align:center">Chi ci va riceve un promemoria il giorno prima alle 18 e un'ora prima dell'inizio.<br><a id="lnk-event" href="#" style="color:var(--blue); font-weight:700">Vedi la pagina dell'evento</a></p>
     </div>
-
-    <aside class="side card">
-      <div class="sub2">Azioni veloci</div>
-      <div class="qa">
-        <button onclick="copyLink()"><span>🔗</span>Invita</button>
-        <button onclick="openMsg()"><span>✉️</span>Scrivi</button>
-        <a id="lnk-edit" href="#"><span>✏️</span>Modifica</a>
-        <a id="lnk-event" href="#"><span>👁</span>Vedi</a>
-      </div>
-      <div>
-        <a class="slink" id="lnk-checkin" href="#">✅<span>Segna le presenze<small>con il telefono, all'ingresso</small></span></a>
-        <button class="slink" onclick="addGuest()">➕<span>Aggiungi un ospite<small>chi non ha l'account</small></span></button>
-      </div>
-      <div class="lastreq" id="lastreq" hidden></div>
-    </aside>
-
   </div>
 </main>
 <div id="toast"></div>
-<script src="app.js?v=1798033711"></script>
+<script src="app.js?v=1798113137"></script>
 <script>
   requireLogin();
-  mountNav("i miei eventi", { col: 980 });
+  mountNav("i miei eventi", { col: 640 });
   mountTabbar("i miei eventi");
   const id = new URLSearchParams(location.search).get("id");
   let ev = null, going = [], reqs = [], guests = [], waits = [], answers = {}, questions = [], ages = {}, canManage = false, tableMode = false;
@@ -288,6 +280,14 @@
   const avatarOf = (url, name) => `<div class="avatar"${avatarStyle(url)}>${url ? "" : esc((name || "?")[0].toUpperCase())}</div>`;
   const roleOf = p => p.user_id === ev.host_id ? "host" : (!ev.host_id && p.user_id === ev.claimed_by) ? "opened" : p.role === "admin" ? "admin" : "";
   const roleTxt = p => ({ host: "organizza", opened: "ha aperto l'evento", admin: "collaboratore" })[roleOf(p)] || "";
+
+  // colore del cartello per tipo di evento: copia di EventCategory.signColor dell'app
+  const SIGNS = { "#8A5A0B":"festival fair", "#13766C":"padel", "#2F7A2F":"running trail walking", "#B4512F":"cooking dinner aperitivo lunch wine",
+    "#7B4FD8":"karaoke nightlife dancing", "#A8326F":"concert", "#1B4FD8":"culture tour exhibition show cinema games networking",
+    "#8F5812":"ceramics painting", "#3F7676":"yoga", "#56721A":"gardening", "#806400":"estivo", "#B8412B":"market", "#55555A":"match singles online other",
+    "#1F7A50":"hyrox cycling mtb hiking climbing skitouring gym football basketball volleyball tennis swimming surf paddling skiing snowboard skating golf bowling moto" };
+  const signColor = sport => Object.keys(SIGNS).find(c => SIGNS[c].split(" ").includes(sport)) || "#55555A";
+  function openPeople(){ const d = document.getElementById("d-people"); d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); }
 
   async function load(){
     if (!id) { location.href = "miei.html"; return; }
@@ -303,18 +303,20 @@
     document.getElementById("loading").hidden = true;
     if (!canManage) { document.getElementById("denied").hidden = false; return; }
     document.title = "Gestisci: " + ev.title + " · anyplans";
-    const tile = document.getElementById("ev-tile");
-    if (ev.photo_url) tile.style.backgroundImage = "url('" + String(ev.photo_url).replace(/'/g, "") + "')"; else tile.textContent = ev.emoji || "📍";
+    document.getElementById("sign").style.setProperty("--sign", signColor(ev.sport));
+    document.getElementById("ev-tile").textContent = ev.emoji || "📍";
     document.getElementById("ev-title").textContent = ev.title;
     const d = new Date(ev.start_at);
     document.getElementById("ev-when").textContent = (["Oggi","Domani"].includes(dayLabel(d)) ? dayLabel(d) + " · " : "") + daySub(d) + " · " + timeStr(d);
     document.getElementById("ev-where").textContent = ev.meeting_point_text || "";
     document.getElementById("ev-where-sep").hidden = !ev.meeting_point_text;
-    document.getElementById("lnk-q").href = "crea.html?edit=" + ev.id;
+    document.getElementById("lnk-q").href = "crea.html?edit=" + ev.id + "#accesso";
     document.getElementById("d-cancel").hidden = !ev.is_mine;
     document.getElementById("lnk-event").href = "evento.html?id=" + ev.id;
     document.getElementById("lnk-edit").href = "crea.html?edit=" + ev.id;
     document.getElementById("lnk-copy").href = "crea.html?copy=" + ev.id;
+    document.getElementById("lnk-access").href = "crea.html?edit=" + ev.id + "#accesso";
+    document.getElementById("lnk-checkin2").href = "checkin.html?id=" + ev.id;
     document.getElementById("lnk-checkin").href = "checkin.html?id=" + ev.id;
     document.getElementById("page").hidden = false;
     if (location.hash === "#scrivi") setTimeout(openMsg, 300);
@@ -359,27 +361,24 @@
     const max = Number(ev.max_participants) || 0, bar = document.getElementById("g-bar");
     bar.hidden = !max;
     if (max) { bar.querySelector("i").style.width = Math.min(100, Math.round(total / max * 100)) + "%"; bar.classList.toggle("full", total >= max); }
-    const pend = reqs.length + waits.length, free = max ? Math.max(0, max - total) : null;
-    document.getElementById("k-wait").textContent = pend;
-    document.getElementById("k-wait-sub").textContent = reqs.length && waits.length ? "richieste e lista d'attesa" : waits.length ? "in lista d'attesa" : "in attesa";
-    document.getElementById("k-free").textContent = max ? free : "∞";
-    document.getElementById("k-free-sub").textContent = !max ? "senza limite" : free === 0 ? "pieno, " + max + " posti" : (free === 1 ? "posto libero" : "posti liberi") + " su " + max;
-    document.getElementById("n-people").textContent = total + pend || "";
+    const free = max ? Math.max(0, max - total) : null;
+    document.getElementById("waiting").hidden = !reqs.length;
+    document.getElementById("k-wait").textContent = reqs.length;
+    document.getElementById("k-free").textContent = max ? "Posti liberi: " + free + " su " + max : "";
+    document.getElementById("n-people").textContent = total || "";
+    document.getElementById("n-in").textContent = entered;
     const stats = [];
-    if (entered) stats.push(entered + (entered === 1 ? " entrato" : " entrati"));
+    if (waits.length) stats.push(waits.length + " in lista d'attesa");
     if (guests.length) stats.push(guests.length + (guests.length === 1 ? " ospite" : " ospiti") + " senza account");
     const goingAges = going.map(p => ages[p.user_id]).filter(Boolean);
     if (goingAges.length > 1) stats.push("età media " + Math.round(goingAges.reduce((a, b) => a + b, 0) / goingAges.length) + " (da " + Math.min(...goingAges) + " a " + Math.max(...goingAges) + ")");
-    document.getElementById("g-stats").innerHTML = stats.map(s => `<span class="stat">${esc(s)}</span>`).join("");
-    // domande, collaboratori, ultima richiesta
+    document.getElementById("g-stats").innerHTML = stats.map(s => esc(s)).join(" · ");
+    // domande, collaboratori
     document.getElementById("n-q").textContent = questions.length || "";
     document.getElementById("q-list").innerHTML = questions.length ? questions.map((qq, i) => (i + 1) + ". " + esc(qq.prompt)).join("<br>") : "Nessuna domanda: chi si iscrive non deve scrivere niente.";
     const adms = going.filter(p => roleOf(p) === "admin");
     document.getElementById("n-adm").textContent = adms.length || "";
     document.getElementById("adm-list").textContent = adms.length ? adms.map(p => p.display_name || "Qualcuno").join(", ") : "Per ora gestisci da solo.";
-    const last = reqs[reqs.length - 1], lr = document.getElementById("lastreq");
-    lr.hidden = !last;
-    if (last) { const nm = esc(last.display_name || "Qualcuno"); lr.innerHTML = `<div class="sub2">${reqs.length === 1 ? "Una richiesta" : reqs.length + " richieste"} <small>da rispondere</small></div><div class="person" style="padding:0">${avatarOf(last.avatar_url, last.display_name)}<span class="col"><span class="n">${nm}${ageTxt(last.user_id)}</span>${reqAnsHtml(last.user_id)}</span></div><button class="btn" onclick="respond('${last.user_id}', true)">Approva ${nm}</button>`; }
     // richieste
     document.getElementById("req-wrap").hidden = !reqs.length;
     document.getElementById("req-n").textContent = reqs.length ? "(" + reqs.length + ")" : "";
@@ -521,7 +520,7 @@
   }
   function msgSync(){
     const len = document.getElementById("msg-text").value.trim().length;
-    document.getElementById("msg-left").textContent = msgLeft === 1 ? "ti resta 1 messaggio oggi" : "ne puoi mandare " + msgLeft + " oggi";
+    document.getElementById("msg-left").textContent = msgLeft === 1 ? "1 oggi" : msgLeft + " oggi";
     const btn = document.getElementById("msg-send");
     if (btn) btn.disabled = !len || !msgLeft;
     document.getElementById("msg-note").textContent = !msgLeft ? "Hai già mandato 3 messaggi nelle ultime 24 ore. Riprova domani."
