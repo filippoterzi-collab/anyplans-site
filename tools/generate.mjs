@@ -1783,14 +1783,19 @@ function eventPage(p) {
       pastDates: "Date già passate", where: "Dove", area: `Zona indicativa: ${esc(CITY_NAME)} e dintorni, luogo esatto dopo l'approvazione.`, about: "Di cosa si tratta", price: "Prezzo",
       who: "Chi ci va", of: "su", whoSee: "Chi ci va lo vedi quando ti iscrivi.", org: "Chi organizza", groupOn: "Gruppo su anyplans", council: "Comune o associazione", organises: "Organizza",
       collab: "Collaboratore", with: "Insieme a", allEvents: "Vedi tutti gli eventi", official: "Dettagli sul sito ufficiale", similar: "Eventi simili", until: "fino alle", openMaps: "apri nelle mappe →", zone: "Zona indicativa" };
-  const joinTitle = E ? (p.going >= 2 ? `Join ${p.going} people` : p.going === 1 ? "Join 1 person" : org.kind === "gruppo" ? "Join: the event is already on" : "Are you in?")
+  // full (24/12/2026): never "Join 15 people". With approval the request queues and the host picks, so it is a waitlist;
+  // for the others the live page says whether the waitlist is on
+  const isFull = !!p.max && p.going >= p.max && !(p.source_url && p.source !== "ugc"), pick = p.visibility === "request";
+  const joinTitle = isFull ? (pick ? (E ? "It's full, but there's a waitlist" : "È pieno, ma c'è la lista d'attesa") : (E ? "It's full" : "È pieno"))
+    : E ? (p.going >= 2 ? `Join ${p.going} people` : p.going === 1 ? "Join 1 person" : org.kind === "gruppo" ? "Join: the event is already on" : "Are you in?")
     : (p.going >= 2 ? `Aggiungiti a ${p.going} persone` : p.going === 1 ? "Aggiungiti a 1 persona" : org.kind === "gruppo" ? "Aggiungiti: l'evento c'è già" : "Ci sei?");
   const spots = p.max ? ` · ${p.going >= p.max ? S.full : `${p.max - p.going} ${p.max - p.going === 1 ? S.free1 : S.freeN}`}` : "";
   // aggregated events (15/09/2026): "Ci vado" goes straight to the source site, where the sign-up is; logged-in visitors
   // are sent to the app page anyway (appScript below), where the same button also marks them as going here
   const external = !!(p.source_url && p.source !== "ugc");
   const joinBtn = external ? `<a class="btn" href="${esc(p.source_url)}" rel="noopener nofollow">${S.join}</a>`
-                           : `<a class="btn" href="${APP}/evento.html?id=${esc(p.id)}&amp;join=1">${S.join}</a>`;
+    : isFull && !pick ? `<a class="btn" href="${APP}/evento.html?id=${esc(p.id)}">${E ? "Open the event" : "Apri l'evento"}</a>`
+    : `<a class="btn" href="${APP}/evento.html?id=${esc(p.id)}&amp;join=1">${isFull ? (E ? "Join the waitlist" : "Mettimi in lista d'attesa") : S.join}</a>`;
 
   const body = `
 ${crumbs(crumbItems)}
