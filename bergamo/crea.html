@@ -90,6 +90,12 @@
   .step-q h2{font-size:28px;}
   .title-ico{width:60px; height:60px; border-radius:18px; background:var(--tint); display:flex; align-items:center; justify-content:center; font-size:32px; flex-shrink:0;}
   .cat-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px;}
+  .ty-list{background:#fff; border:1.5px solid rgba(25,25,25,.08); border-radius:18px; overflow:hidden;}
+  .ty{display:flex; align-items:center; gap:14px; width:100%; background:none; border:none; padding:12px 14px; text-align:left; cursor:pointer; font-family:var(--round); font-size:16px; color:var(--ink);}
+  .ty + .ty{border-top:1px solid rgba(25,25,25,.07);} .ty:hover, .ty.on{background:var(--tint);} .ty.on b{color:var(--blue);} .ty[disabled]{opacity:.55; cursor:default;}
+  .ty .e{font-size:22px; width:42px; text-align:center; flex-shrink:0;} .ty .sq{height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center;}
+  .ty .tx{min-width:0; flex:1;} .ty small{display:block; font-size:13px; color:var(--grey); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .ty .ck{margin-left:auto; font-weight:800; color:var(--blue);} .ty-back{background:none; border:none; color:var(--blue); font-weight:700; font-size:15px; font-family:var(--round); cursor:pointer; padding:6px 0;}
   .cat-t{font-family:var(--round); font-weight:700; font-size:14px; color:var(--grey); margin:20px 0 8px;}
   .cat-t:first-child{margin-top:0;}
   .cat-card{background:#fff; border:1.5px solid rgba(25,25,25,.12); border-radius:14px; padding:14px; text-align:left; cursor:pointer;
@@ -153,11 +159,6 @@
     </div>
   </div>
 
-  <div data-step="1">
-    <label for="desc">Descrizione <span style="color:var(--grey); font-weight:600">(se vuoi)</span></label>
-    <textarea id="desc" placeholder="Due righe per chi non ti conosce: cosa si fa, cosa portare…"></textarea>
-  </div>
-
   <!-- chi organizza ha spesso gia' una pagina sua (biglietti, programma, iscrizione): dal 04/10/2026 la puo' mettere qui.
        E' un link in piu' dentro l'evento: l'iscrizione su anyplans e il bottone "Ci sono" non cambiano. -->
   <div data-step="1">
@@ -168,6 +169,7 @@
 
   <div data-step="2">
     <div class="step-q"><h2 class="display">Che tipo di evento?</h2></div>
+    <input id="type-q" type="search" autocomplete="off" placeholder="Cerca" aria-label="Cerca il tipo di evento" style="margin-bottom:16px">
     <div id="cat-cards"></div>
     <select id="sport" hidden aria-hidden="true" tabindex="-1"></select>
   </div>
@@ -312,12 +314,20 @@
     <p class="hint" style="grid-column:1/-1; margin-top:-4px">Su anyplans non si paga niente. Chi partecipa vede il prezzo e paga direttamente a te, sul posto o come preferisci.</p>
   </div>
 
-  <div data-step="5" class="toggle-row" id="vis" onclick="this.classList.toggle('on'); syncWaitlistRow()">
+  <div data-step="5" class="toggle-row" id="vis" hidden onclick="this.classList.toggle('on'); syncWaitlistRow()">
     <div>
       <div class="t">Decidi tu chi partecipa</div>
       <div class="s">Ogni persona ti manda una richiesta. L'indirizzo preciso lo vede solo chi accetti.</div>
     </div>
     <div class="sw"><div class="k"></div></div>
+  </div>
+
+  <!-- sta all'ultimo passo, come nell'app: «Scrivila per me» usa nome, tipo, età e accesso -->
+  <div data-step="5">
+    <label for="desc">Descrizione <span style="color:var(--grey); font-weight:600">(se vuoi)</span></label>
+    <textarea id="desc" placeholder="Due righe per chi non ti conosce: cosa si fa, cosa portare…"></textarea>
+    <button type="button" id="desc-write" style="margin-top:8px; background:var(--tint); color:var(--blue); font-weight:700; font-size:14px; padding:11px 18px; border-radius:999px; border:none; cursor:pointer; font-family:var(--round)">Scrivila per me</button>
+    <p class="hint" id="desc-hint" hidden>Composta con quello che hai scritto. Cambiala come vuoi.</p>
   </div>
 
   <p class="note err" id="step-err" hidden></p>
@@ -332,7 +342,7 @@
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
-<script src="app.js?v=1798113137"></script>
+<script src="app.js?v=1798114294"></script>
 <script>
   requireLogin();
   mountNav("", { col: 760 });
@@ -1186,6 +1196,7 @@
     // il bottone che salva: all'ultimo passo, oppure sempre quando si modifica o si sblocca
     document.getElementById("btn").classList.toggle("step-off", n !== 5 && !freeJump());
     if (n === 2) syncCatCards();
+    if (n === 5) syncDesc();
     if (n === 3) setTimeout(() => map.resize(), 0);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -1199,22 +1210,64 @@
     if (b && freeJump()) goStep(+b.dataset.go);
   });
   // TYPE_GROUPS (i tipi, gli stessi dell'app) sta in app.js
-  function syncCatCards(){
-    const card = (slug, name) => '<button type="button" class="cat-card' + (slug === sel.value ? " on" : "") + '" data-slug="' + slug + '"' +
-      ' aria-pressed="' + (slug === sel.value) + '"' + (sel.disabled ? " disabled" : "") + '><span class="e">' + CATALOG[slug].e + "</span>" + name + "</button>";
-    const names = Object.assign({}, ...TYPE_GROUPS.map(g => g[1]));
-    document.getElementById("cat-cards").innerHTML =
-      (sel.value && names[sel.value] ? '<p class="cat-t">Il tuo evento</p><div class="cat-cards">' + card(sel.value, names[sel.value]) + "</div>" : "") +
-      TYPE_GROUPS.map(([t, items]) => '<p class="cat-t">' + t + '</p><div class="cat-cards">' + Object.entries(items).map(([k, n]) => card(k, n)).join("") + "</div>").join("");
+  // cerca, poi categorie: toccandone una si aprono i suoi tipi (come Garmin; Filippo, 24/12/2026). Uguale all'app.
+  let openGroup = null;
+  const typeNorm = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+  function searchTypes(text){
+    const q = typeNorm(text), all = TYPE_GROUPS.flatMap(g => Object.entries(g[1]));
+    const out = [...all.filter(([, n]) => typeNorm(n).startsWith(q)), ...all.filter(([, n]) => typeNorm(n).includes(q))].map(x => x[0]);
+    const hint = q.length >= 3 && guessSlug(q); if (hint) out.push(hint);
+    TYPE_GROUPS.filter(g => typeNorm(g[0]).startsWith(q)).forEach(g => out.push(...Object.keys(g[1])));
+    return [...new Set(out)];
   }
+  function syncCatCards(){
+    const names = Object.assign({}, ...TYPE_GROUPS.map(g => g[1])), off = sel.disabled ? " disabled" : "";
+    const row = slug => '<button type="button" class="ty' + (slug === sel.value ? " on" : "") + '" data-slug="' + slug + '" aria-pressed="' + (slug === sel.value) + '"' + off +
+      '><span class="e">' + CATALOG[slug].e + "</span><b>" + names[slug] + "</b>" + (slug === sel.value ? '<span class="ck">✓</span>' : "") + "</button>";
+    const list = slugs => '<div class="ty-list">' + slugs.map(row).join("") + "</div>";
+    const q = document.getElementById("type-q").value.trim(), box = document.getElementById("cat-cards"), g = TYPE_GROUPS[openGroup];
+    if (q) {
+      const found = searchTypes(q);
+      box.innerHTML = found.length ? list(found) : '<p class="cat-t">Niente con questo nome: scegli questo</p>' + list(["other"]);
+    } else if (g) {
+      box.innerHTML = '<button type="button" class="ty-back" data-group="">‹ Categorie</button><p class="cat-t">' + g[0] + "</p>" + list(Object.keys(g[1]));
+    } else {
+      box.innerHTML = (names[sel.value] ? '<p class="cat-t">Il tuo evento</p>' + list([sel.value]) : "") + '<p class="cat-t">Categorie</p><div class="ty-list">' +
+        TYPE_GROUPS.map(([t, items, e, c], i) => { const k = Object.keys(items), one = k.length === 1;
+          return '<button type="button" class="ty"' + off + (one ? ' data-slug="' + k[0] + '"' : ' data-group="' + i + '"') + '><span class="e sq" style="background:' + c + '">' + e +
+            '</span><span class="tx"><b>' + t + "</b><small>" + Object.values(items).join(", ") + "</small></span>" + (one ? "" : '<span class="ck">›</span>') + "</button>"; }).join("") + "</div>";
+    }
+  }
+  document.getElementById("type-q").addEventListener("input", syncCatCards);
+  document.getElementById("type-q").addEventListener("keydown", e => { if (e.key === "Enter") e.preventDefault(); });
   document.getElementById("cat-cards").addEventListener("click", e => {
+    const g = e.target.closest("[data-group]");
+    if (g) { openGroup = g.dataset.group === "" ? null : +g.dataset.group; syncCatCards(); return; }
     const b = e.target.closest("[data-slug]");
     if (!b || sel.disabled) return;
-    catTouched = true;
+    catTouched = true; openGroup = null; document.getElementById("type-q").value = "";   // scelto: si torna in cima, con il tipo segnato
     sel.value = b.dataset.slug;
     sel.dispatchEvent(new Event("change"));
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
   sel.addEventListener("change", () => { catTouched = true; syncCatCards(); syncTitleIcon(); });
+  // «Scrivila per me»: mai sopra un testo scritto a mano; finché è il nostro segue nome, tipo, età e accesso
+  let descOurs = "", descV = 0;
+  const descBox = document.getElementById("desc"), descBtn = document.getElementById("desc-write");
+  function composeDesc(){
+    const a = readAge(), ages = a.err || (a.min === 18 && a.max == null) ? null : a.max == null ? a.min + "+" : a.min + "–" + a.max;
+    descBox.value = descOurs = writeDescription({ title: document.getElementById("title").value, slug: sel.value, ages, asksFirst: chosenVisibility() === "request", version: descV });
+  }
+  function syncDesc(){
+    const ours = !!descOurs && descBox.value === descOurs;
+    descBtn.hidden = !!descBox.value.trim() && !ours;
+    descBtn.textContent = ours ? "Prova un'altra versione" : "Scrivila per me";
+    document.getElementById("desc-hint").hidden = !ours;
+  }
+  descBtn.addEventListener("click", () => { if (descOurs && descBox.value === descOurs) descV++; composeDesc(); syncDesc(); });
+  descBox.addEventListener("input", syncDesc);
+  ["seg-age", "min-age", "max-age", "vis", "seg-vis", "title", "sport"].forEach(id => ["click", "input", "change"].forEach(ev =>
+    document.getElementById(id).addEventListener(ev, () => { if (descOurs && descBox.value === descOurs) composeDesc(); })));
   // icona automatica dal nome: parole -> categoria del catalogo (stesso vocabolario della mappa)
   const ICON_WORDS = [
     [/pizz|cena|cenett|tavolat/, "dinner"], [/aperitiv|spritz|apericena/, "aperitivo"], [/pranz|brunch/, "lunch"],
