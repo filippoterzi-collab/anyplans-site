@@ -249,8 +249,32 @@ const CATALOG = {
   singles:   { e:"💘", l:"Serate per single",         c:"cultura" },
   networking:{ e:"🤝", l:"Networking",                c:"cultura" },
   // 22/12/2026 (migrazione 0117): eventi online, pin nella città di chi organizza e «Online» al posto del posto
-  online:    { e:"💻", l:"Online",                    c:"cultura" }
+  online:    { e:"💻", l:"Online",                    c:"cultura" },
+  // 24/12/2026: c'era nel database e nell'app, qui no: un evento "altro" in modifica perdeva il tipo
+  other:     { e:"✨", l:"Altro",                     c:"cultura" }
 };
+
+// gli stessi tipi dell'app, stesso ordine e stessi nomi (Filippo, 24/12/2026). Copia di SportCatalog.swift
+// e EventCategory: se cambia l'app cambia qui. Il test CatalogMirrorTests lo controlla.
+const TYPE_GROUPS = [
+  ["Sagre", {festival:"Sagra / festa di paese", fair:"Fiera"}],
+  ["Sport", {hyrox:"Hyrox", cycling:"Bici da strada", mtb:"Mountain bike / gravel", hiking:"Escursionismo", climbing:"Arrampicata", skitouring:"Scialpinismo", gym:"Palestra / crossfit", football:"Calcio", basketball:"Basket", volleyball:"Pallavolo", tennis:"Tennis", swimming:"Nuoto", surf:"Surf / sup", paddling:"Canoa / kayak", skiing:"Sci", snowboard:"Snowboard", skating:"Pattinaggio", golf:"Golf", bowling:"Bowling", moto:"Moto"}],
+  ["Padel", {padel:"Padel"}],
+  ["Corsa", {running:"Corsa", trail:"Corsa in montagna", walking:"Camminata"}],
+  ["Cucina e cene", {dinner:"Cena", aperitivo:"Aperitivo", lunch:"Pranzo / brunch", wine:"Degustazione di vini", cooking:"Cucina"}],
+  ["Serate", {nightlife:"Serata in discoteca / DJ set", karaoke:"Karaoke", dancing:"Ballo (tango, salsa, swing)"}],
+  ["Concerti", {concert:"Concerto / musica dal vivo"}],
+  ["Cultura", {culture:"Incontro / talk", tour:"Visita guidata", exhibition:"Mostra", show:"Spettacolo / teatro", cinema:"Cinema", games:"Giochi da tavolo", networking:"Networking"}],
+  ["Creatività", {ceramics:"Ceramica", painting:"Pittura / arte"}],
+  ["Benessere", {yoga:"Yoga / pilates"}],
+  ["Volontariato", {gardening:"Giardinaggio / volontariato"}],
+  ["Estivi", {estivo:"Estivo"}],
+  ["Mercati", {market:"Mercatino"}],
+  ["Altro", {match:"Partita da vedere", singles:"Serata per single", online:"Online", other:"Altro"}]
+];
+// le stesse voci per i menu a tendina (pagine dei gruppi)
+const typeOptions = () => TYPE_GROUPS.map(([t, items]) => `<optgroup label="${t}">` +
+  Object.entries(items).map(([s, n]) => `<option value="${s}">${CATALOG[s].e}  ${n}</option>`).join("") + "</optgroup>").join("");
 
 // categoria del sito per ogni slug non sportivo; tutto il resto è "sport"
 const CAT_BY_SLUG = { cooking:"cucina", dinner:"cucina", aperitivo:"cucina", lunch:"cucina", wine:"cucina", ceramics:"creatività", painting:"creatività",
