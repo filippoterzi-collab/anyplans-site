@@ -156,7 +156,7 @@
     } catch (_) { return "Non riesco a collegarmi. Controlla internet e riprova."; }
     if (r.ok) return null;
     const body = await r.json().catch(() => ({}));
-    if (r.status === 429) return "Troppi tentativi, aspetta qualche minuto e riprova.";
+    if (r.status === 429) return "Aspetta un minuto e richiedi il codice di nuovo.";
     return body.msg || body.error_description || "Non riesco a mandare il codice, riprova.";
   }
 
@@ -187,7 +187,7 @@
   }
 
   function startCooldown(){
-    resendCooldown = 30;
+    resendCooldown = 60;
     const b = document.getElementById("btn-resend");
     const t = setInterval(() => {
       resendCooldown--;
