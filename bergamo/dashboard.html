@@ -356,7 +356,7 @@
   <div class="sk" style="height:90px"></div>
 </div>
 
-<script src="app.js?v=1797517361"></script>
+<script src="app.js?v=1798113137"></script>
 <script>
   requireLogin();
   mountNav("gruppi", { col: 1000 });
@@ -366,11 +366,9 @@
   // admin nominati in questa sessione: il contratto 0047 non espone la lista admin (vedi TODO nel report)
   const adminsLocal = [];
 
-  // categoria: tutto il catalogo attività (come "che tipo di evento è?"), gruppi/corsi prima
-  const first = ["dinner","aperitivo","lunch","wine","festival","ceramics","cooking","painting","gardening","yoga"];
-  const order = [...first, ...Object.keys(CATALOG).filter(s => !first.includes(s))];
+  // categoria: gli stessi tipi dell'app (TYPE_GROUPS in app.js)
   const catSel = document.getElementById("cats");
-  catSel.innerHTML = '<option value="">Scegli…</option>' + order.map(s => `<option value="${s}">${CATALOG[s].e}  ${CATALOG[s].l}</option>`).join("");
+  catSel.innerHTML = '<option value="">Scegli…</option>' + typeOptions();
   let category = null;
   catSel.onchange = () => { category = catSel.value || null; };
 
@@ -624,10 +622,12 @@
   }
   // ── ritrovi fissi (community_schedule, 0070/0080) ──
   const SCH_DAYS = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"];
-  let schRows = [];
+  let schRows = [], schReady = false;   // finché i ritrovi salvati non sono caricati, «Salva» non li tocca
   async function loadSch(){
     const r = await rpc("list_community_schedules", { p_community_id: c.id });
-    schRows = r && r.ok ? (await r.json().catch(() => [])).map(x => ({ id: x.id, weekday: x.weekday, start_time: String(x.start_time).slice(0, 5), place: x.meeting_point_text || "", lat: x.lat, lng: x.lng, note: x.note || "", starts_on: x.starts_on || "" })) : [];
+    const got = r && r.ok ? await r.json().catch(() => null) : null;
+    schReady = Array.isArray(got);
+    schRows = schReady ? got.map(x => ({ id: x.id, weekday: x.weekday, start_time: String(x.start_time).slice(0, 5), place: x.meeting_point_text || "", lat: x.lat, lng: x.lng, note: x.note || "", starts_on: x.starts_on || "" })) : [];
     document.getElementById("f-wa").value = c.whatsapp_url || "";
     renderSch();
   }
@@ -657,8 +657,11 @@
   }
   async function saveSch(){
     const rows = schRows.filter(s => s.start_time).map(s => ({ id: s.id, weekday: s.weekday, start_time: s.start_time, meeting_point_text: s.place.trim() || null, lat: s.lat, lng: s.lng, note: s.note.trim() || null, starts_on: s.starts_on || null }));
-    const r = await rpc("set_community_schedules", { p_community_id: c.id, p_rows: rows });
-    if (!r || !r.ok) { toast("Salvato, ma i ritrovi no. Riprova."); return; }
+    if (!schReady) toast("Non ho caricato i ritrovi, quindi non li ho toccati. Ricarica la pagina per cambiarli.");
+    else {
+      const r = await rpc("set_community_schedules", { p_community_id: c.id, p_rows: rows });
+      if (!r || !r.ok) { toast("Salvato, ma i ritrovi no. Riprova."); return; }
+    }
     const wa = document.getElementById("f-wa").value.trim();
     if ((wa || null) !== (c.whatsapp_url || null)) {
       const w = await rpc("set_community_whatsapp", { p_id: c.id, p_url: wa || null });
