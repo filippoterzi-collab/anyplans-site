@@ -254,24 +254,52 @@ const CATALOG = {
   other:     { e:"✨", l:"Altro",                     c:"cultura" }
 };
 
-// gli stessi tipi dell'app, stesso ordine e stessi nomi (Filippo, 24/12/2026). Copia di SportCatalog.swift
+// [categoria, tipi, emoji, colore del cartello]: gli stessi tipi dell'app, stesso ordine e stessi nomi (Filippo, 24/12/2026). Copia di SportCatalog.swift
 // e EventCategory: se cambia l'app cambia qui. Il test CatalogMirrorTests lo controlla.
 const TYPE_GROUPS = [
-  ["Sagre", {festival:"Sagra / festa di paese", fair:"Fiera"}],
-  ["Sport", {hyrox:"Hyrox", cycling:"Bici da strada", mtb:"Mountain bike / gravel", hiking:"Escursionismo", climbing:"Arrampicata", skitouring:"Scialpinismo", gym:"Palestra / crossfit", football:"Calcio", basketball:"Basket", volleyball:"Pallavolo", tennis:"Tennis", swimming:"Nuoto", surf:"Surf / sup", paddling:"Canoa / kayak", skiing:"Sci", snowboard:"Snowboard", skating:"Pattinaggio", golf:"Golf", bowling:"Bowling", moto:"Moto"}],
-  ["Padel", {padel:"Padel"}],
-  ["Corsa", {running:"Corsa", trail:"Corsa in montagna", walking:"Camminata"}],
-  ["Cucina e cene", {dinner:"Cena", aperitivo:"Aperitivo", lunch:"Pranzo / brunch", wine:"Degustazione di vini", cooking:"Cucina"}],
-  ["Serate", {nightlife:"Serata in discoteca / DJ set", karaoke:"Karaoke", dancing:"Ballo (tango, salsa, swing)"}],
-  ["Concerti", {concert:"Concerto / musica dal vivo"}],
-  ["Cultura", {culture:"Incontro / talk", tour:"Visita guidata", exhibition:"Mostra", show:"Spettacolo / teatro", cinema:"Cinema", games:"Giochi da tavolo", networking:"Networking"}],
-  ["Creatività", {ceramics:"Ceramica", painting:"Pittura / arte"}],
-  ["Benessere", {yoga:"Yoga / pilates"}],
-  ["Volontariato", {gardening:"Giardinaggio / volontariato"}],
-  ["Estivi", {estivo:"Estivo"}],
-  ["Mercati", {market:"Mercatino"}],
-  ["Altro", {match:"Partita da vedere", singles:"Serata per single", online:"Online", other:"Altro"}]
+  ["Sagre", {festival:"Sagra / festa di paese", fair:"Fiera"}, "🎪", "#8A5A0B"],
+  ["Sport", {hyrox:"Hyrox", cycling:"Bici da strada", mtb:"Mountain bike / gravel", hiking:"Escursionismo", climbing:"Arrampicata", skitouring:"Scialpinismo", gym:"Palestra / crossfit", football:"Calcio", basketball:"Basket", volleyball:"Pallavolo", tennis:"Tennis", swimming:"Nuoto", surf:"Surf / sup", paddling:"Canoa / kayak", skiing:"Sci", snowboard:"Snowboard", skating:"Pattinaggio", golf:"Golf", bowling:"Bowling", moto:"Moto"}, "🏃", "#1F7A50"],
+  ["Padel", {padel:"Padel"}, "🏸", "#13766C"],
+  ["Corsa", {running:"Corsa", trail:"Corsa in montagna", walking:"Camminata"}, "👟", "#2F7A2F"],
+  ["Cucina e cene", {dinner:"Cena", aperitivo:"Aperitivo", lunch:"Pranzo / brunch", wine:"Degustazione di vini", cooking:"Cucina"}, "🍳", "#B4512F"],
+  ["Serate", {nightlife:"Serata in discoteca / DJ set", karaoke:"Karaoke", dancing:"Ballo (tango, salsa, swing)"}, "🎤", "#7B4FD8"],
+  ["Concerti", {concert:"Concerto / musica dal vivo"}, "🎸", "#A8326F"],
+  ["Cultura", {culture:"Incontro / talk", tour:"Visita guidata", exhibition:"Mostra", show:"Spettacolo / teatro", cinema:"Cinema", games:"Giochi da tavolo", networking:"Networking"}, "📚", "#1B4FD8"],
+  ["Creatività", {ceramics:"Ceramica", painting:"Pittura / arte"}, "🏺", "#8F5812"],
+  ["Benessere", {yoga:"Yoga / pilates"}, "🧘", "#3F7676"],
+  ["Volontariato", {gardening:"Giardinaggio / volontariato"}, "🌱", "#56721A"],
+  ["Estivi", {estivo:"Estivo"}, "☀️", "#806400"],
+  ["Mercati", {market:"Mercatino"}, "🛍️", "#B8412B"],
+  ["Altro", {match:"Partita da vedere", singles:"Serata per single", online:"Online", other:"Altro"}, "✨", "#55555A"]
 ];
+
+// "Scrivila per me" in crea.html: frasi pronte, niente AI. Uguali all'app (DescriptionWriter.swift).
+const DESC_KINDS = [
+  ["dinner lunch", "Ci si siede, si ordina e si chiacchiera."],
+  ["aperitivo wine", "Un bicchiere in mano e un tavolo da condividere."],
+  ["cooking", "Si cucina insieme, un passo alla volta."],
+  ["running trail", "Bastano scarpe comode e un po' di fiato."],
+  ["walking hiking", "Scarpe comode, e strada facendo si chiacchiera."],
+  ["cycling mtb moto", "Si parte insieme e non si lascia indietro nessuno."],
+  ["football basketball volleyball tennis padel golf bowling", "Si gioca per divertirsi, e poi due chiacchiere."],
+  ["skiing snowboard skitouring skating", "Vestiti caldi, e ognuno va al suo ritmo."],
+  ["hyrox gym yoga climbing swimming surf paddling", "Ognuno va al suo ritmo."],
+  ["games", "Un tavolo, un gioco, e si impara giocando."],
+  ["tour exhibition show cinema", "Si guarda insieme e dopo se ne parla."],
+  ["culture networking", "Si ascolta, si fanno domande e ci si scambia idee."],
+  ["ceramics painting", "Si crea qualcosa con le mani, senza fretta."],
+  ["gardening", "Con qualche mano in più è tutto più facile."],
+  ["concert nightlife karaoke dancing festival fair market estivo match", "Ci si va insieme, così all'ingresso non c'è nessuno da solo."],
+  ["online", "Si partecipa da casa, basta un link."],
+];
+const DESC_CLOSERS = ["Vieni anche se non conosci nessuno.", "Se vieni per conto tuo va benissimo.", "Quando arrivi cercami, ti presento agli altri."];
+function writeDescription({ title, slug, ages, asksFirst, version }){
+  const name = title.replace(/^[\s.!?,;:]+|[\s.!?,;:]+$/g, ""), v = version % 3;
+  const kind = DESC_KINDS.find(k => k[0].split(" ").includes(slug));
+  return [[name + ". Ci stai?", "Ti va? " + name + ".", "L'idea: " + name + "."][v], kind ? kind[1] : "Più siamo, meglio è.",
+    DESC_CLOSERS[slug === "online" ? 0 : v], ages && "L'ho pensato per la fascia " + ages + " anni.",
+    asksFirst && "Mandami la richiesta e ti rispondo."].filter(Boolean).join(" ");
+}
 // le stesse voci per i menu a tendina (pagine dei gruppi)
 const typeOptions = () => TYPE_GROUPS.map(([t, items]) => `<optgroup label="${t}">` +
   Object.entries(items).map(([s, n]) => `<option value="${s}">${CATALOG[s].e}  ${n}</option>`).join("") + "</optgroup>").join("");
@@ -697,7 +725,7 @@ function mountNav(active, opts){
     @media (max-width:700px){ .sn .lnk, .sn .cta{display:none;} header.sn{padding:0 18px;} }`;
   document.head.appendChild(st);
   // "Viaggi" al posto di "Chiedi" (15/09/2026: chiedi va rifatto; i viaggi di gruppo sono online)
-  const links = [["eventi","Eventi","/"],["viaggi","Viaggi di gruppo","/viaggi-di-gruppo/"],["i miei eventi","I miei eventi","miei.html"],["gruppi","Gruppi","gruppi.html"]];
+  const links = [["eventi","Eventi","/"],["i miei eventi","I miei eventi","miei.html"],["viaggi","Viaggi di gruppo","/viaggi-di-gruppo/"],["gruppi","Gruppi","gruppi.html"]];
   const initial = ((session && session.email) || "?")[0].toUpperCase();
   const h = document.createElement("header"); h.className = "sn";
   h.innerHTML = `<div class="nav">
