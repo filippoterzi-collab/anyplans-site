@@ -54,6 +54,17 @@
         font-family:var(--round); flex-shrink:0; white-space:nowrap; display:inline-flex; align-items:center;}
   .chip.on{background:var(--blue); border-color:var(--blue); color:#fff; font-weight:700;}
 
+  .chips[hidden], .back[hidden]{display:none;}
+  .back{width:100%; color:var(--blue); font-weight:700; font-size:14.5px; padding:6px 0;}
+  /* le categorie: un cartello colorato e quanti gruppi ci sono dentro */
+  .f{display:grid; grid-template-columns:56px 1fr auto; gap:14px; align-items:center; background:#fff;
+     border:1.5px solid rgba(25,25,25,.10); border-radius:16px; padding:14px 16px; min-width:0;}
+  .f:hover{border-color:var(--blue); box-shadow:0 4px 16px rgba(25,25,25,.07);}
+  .f .e{width:56px; height:56px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:28px;}
+  .f b{display:block; font-size:16.5px;}
+  .f .w{display:block; min-width:0;}
+  .f small{display:block; color:var(--grey); font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .f .n{color:var(--grey); font-weight:700; font-size:15px;}
   .sec{font-size:17px; font-weight:800; margin-top:8px;}
   .grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
   .g:active{transform:scale(.985); background:var(--tint); transition:transform .08s ease, background .08s ease;}
@@ -124,31 +135,22 @@
 
 <main>
   <div class="titlerow">
-    <h1 class="display">Gruppi a <span>Bergamo</span></h1>
+    <a class="back" id="back" href="gruppi.html" hidden>← Categorie</a>
+    <h1 class="display" id="title">Gruppi a <span>Bergamo</span></h1>
     <span class="count" id="count"></span>
   </div>
   <div class="search">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#66666B" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
     <input id="q" placeholder="Cerca un gruppo: pro loco, ceramica, corsa…" oninput="render()" aria-label="Cerca un gruppo">
   </div>
-  <div class="chips" id="chips">
-    <button class="chip on" data-cat="" aria-pressed="true" onclick="setCat(this)">Tutti</button>
-    <button class="chip" data-cat="runclub" aria-pressed="false" onclick="setCat(this)">🏃 Run club</button>
-    <button class="chip" data-cat="estivo" aria-pressed="false" onclick="setCat(this)">☀️ Estivi</button>
-    <button class="chip" data-cat="sport" aria-pressed="false" onclick="setCat(this)">⚽ Sport</button>
-    <button class="chip" data-cat="cucina" aria-pressed="false" onclick="setCat(this)">🍳 Cucina</button>
-    <button class="chip" data-cat="creatività" aria-pressed="false" onclick="setCat(this)">🏺 Creatività</button>
-    <button class="chip" data-cat="giardinaggio" aria-pressed="false" onclick="setCat(this)">🌱 Giardinaggio</button>
-    <button class="chip" data-cat="cultura" aria-pressed="false" onclick="setCat(this)">🎪 Cultura</button>
-    <button class="chip" data-cat="benessere" aria-pressed="false" onclick="setCat(this)">🧘 Benessere</button>
-  </div>
+  <div class="chips" id="chips" hidden></div>
   <div id="sections">
     <div class="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
   </div>
   <a class="invite" id="invite" href="crea-community.html" hidden>Organizzi eventi? Crea il tuo gruppo →</a>
 </main>
 
-<script src="app.js?v=1797517361"></script>
+<script src="app.js?v=1798116241"></script>
 <script>
   requireLogin();
   mountNav("gruppi", { col: 860 });
@@ -159,13 +161,15 @@
   let GROUPS = [];          // gruppi uniti da list_communities + my_communities
   let loaded = false;       // false finché non arriva la lista (o l'errore)
   let failed = false;
-  let cat = "";
+  // ?cat=sport apre una categoria: così funziona anche il tasto indietro
+  const cat = new URLSearchParams(location.search).get("cat") || "";
+  const family = GROUP_FAMILIES.find(f => f[0] === cat);
+  let kind = "";
   const pending = new Set(); // id con un segui in corso
 
   const managed = g => g.my_role === "owner" || g.my_role === "admin";
   const emojiOf = g => g.emoji || CAT_EMOJI[g.category] || (CATALOG[g.category] || {}).e || "📍";
   const catLabel = g => (CATALOG[g.category] || {}).l || g.category || "";
-  const catFamily = g => (CATALOG[g.category] || {}).c || g.category;
   const followersTxt = n => { n = Number(n) || 0; return n < 5 ? "" : n + " persone lo seguono"; };   // sotto i 5 niente numero (audit 17/09/2026, #14)
   const upcomingTxt = n => { n = Number(n) || 0; return n === 0 ? "Nessun evento in programma" : n === 1 ? "1 evento in programma" : n + " eventi in programma"; };
 
@@ -196,12 +200,8 @@
     render();
   }
 
-  function setCat(btn){
-    cat = btn.dataset.cat;
-    document.querySelectorAll(".chip[data-cat]").forEach(c => { const on = c === btn; c.classList.toggle("on", on); c.setAttribute("aria-pressed", String(on)); });
-    render();
-  }
-  function clearCat(){ setCat(document.querySelector('.chip[data-cat=""]')); }
+  function setKind(k){ kind = k === kind ? "" : k; render(); }
+  const kindName = k => { const l = (CATALOG[k] || {}).l || k; return l[0].toUpperCase() + l.slice(1); };
 
   function sortGroups(a, b){
     if (!!a.is_verified !== !!b.is_verified) return a.is_verified ? -1 : 1;
@@ -264,30 +264,38 @@
 
     const q = norm(document.getElementById("q").value.trim());
     const words = q ? q.split(/\s+/) : [];
-    const all = GROUPS
-      .filter(g => !cat || (cat === "runclub" ? (g.sport === "running" || g.sport === "walking") : (g.category === cat || catFamily(g) === cat)))
-      .filter(g => !words.length || words.every(w => norm([g.name, g.category, catLabel(g), catFamily(g), g.description].join(" ")).includes(w)))
+    const found = GROUPS
+      .filter(g => !words.length || words.every(w => norm([g.name, g.category, catLabel(g), kindName(groupKind(g)), GROUP_FAMILIES.find(f => f[0] === groupFamily(g))[2], g.description].join(" ")).includes(w)))
       .sort(sortGroups);
-    const listed = all.filter(g => g.listed); // solo i gruppi della città
-    const mine = all.filter(managed);
-    const following = all.filter(g => g.is_following && !managed(g));
-    const manageAny = GROUPS.some(managed);
+    const inside = family && !q ? found.filter(g => groupFamily(g) === cat) : found;
+    const kinds = {};
+    inside.forEach(g => { const k = groupKind(g); if (k !== "sport") kinds[k] = (kinds[k] || 0) + 1; });
+    const kindList = family && !q ? Object.keys(kinds).sort((a, b) => kinds[b] - kinds[a] || a.localeCompare(b)) : [];
+    const chips = document.getElementById("chips");
+    chips.hidden = kindList.length < 2;
+    chips.innerHTML = [["", "Tutti"], ...kindList.map(k => [k, kindName(k)])].map(([k, n]) =>
+      `<button class="chip${k === kind ? " on" : ""}" aria-pressed="${k === kind}" onclick="setKind('${esc(k)}')">${esc(n)}</button>`).join("");
+    const shown = kind && kindList.includes(kind) ? inside.filter(g => groupKind(g) === kind) : inside;
+    const mine = found.filter(managed), following = found.filter(g => g.is_following && !managed(g));
 
-    count.textContent = listed.length + (listed.length === 1 ? " gruppo" : " gruppi");
-    invite.hidden = manageAny || !GROUPS.length;
+    count.textContent = shown.length + (shown.length === 1 ? " gruppo" : " gruppi");
+    invite.hidden = GROUPS.some(managed) || !GROUPS.length;
 
-    if (!all.length) {
-      let msg;
-      if (cat) msg = "Nessun gruppo di " + esc(cat) + '. <a href="#" onclick="clearCat(); return false">Togli il filtro</a>.';
-      else if (q) msg = 'Nessun gruppo per "' + esc(document.getElementById("q").value.trim()) + '". Prova un\'altra parola.';
-      else msg = 'A Bergamo non c\'è ancora nessun gruppo. Organizzi eventi? <a href="crea-community.html">Crea il tuo gruppo →</a>';
+    if (!shown.length) {
+      const msg = q ? 'Nessun gruppo per "' + esc(document.getElementById("q").value.trim()) + '". Prova un\'altra parola.'
+        : family ? "Qui non c'è ancora nessun gruppo."
+        : 'A Bergamo non c\'è ancora nessun gruppo. Organizzi eventi? <a href="crea-community.html">Crea il tuo gruppo →</a>';
       box.innerHTML = '<div class="empty">' + msg + "</div>";
       return;
     }
-    box.innerHTML =
-      section(mine.length > 1 ? "I miei gruppi" : "Il mio gruppo", mine) +
-      section("I gruppi che seguo", following) +
-      section("Tutti i gruppi a Bergamo", listed);
+    if (q || family) { box.innerHTML = '<div class="grid">' + shown.map(card).join("") + "</div>"; return; }
+    const tiles = GROUP_FAMILIES.map(([id, e, name, color]) => {
+      const list = found.filter(g => groupFamily(g) === id);
+      return !list.length ? "" : `<a class="f" href="gruppi.html?cat=${id}"><span class="e" style="background:${color}">${e}</span>
+        <span class="w"><b>${name}</b><small>${esc(list.slice(0, 3).map(g => g.name).join(", "))}</small></span><span class="n">${list.length}</span></a>`;
+    }).join("");
+    box.innerHTML = section(mine.length > 1 ? "I miei gruppi" : "Il mio gruppo", mine) + section("I gruppi che seguo", following) +
+      (mine.length + following.length ? '<div class="sec">Categorie</div>' : "") + '<div class="grid">' + tiles + "</div>";
   }
 
   async function toggleFollow(id){
@@ -314,6 +322,11 @@
     toast(next ? "Ora segui " + g.name + ": ti avvisiamo a ogni nuovo evento." : "Non segui più " + g.name + ".");
   }
 
+  if (family) {
+    document.getElementById("title").textContent = family[2];
+    document.title = family[2] + " · gruppi · anyplans";
+    document.getElementById("back").hidden = false;
+  }
   load();
 </script>
 </body>
