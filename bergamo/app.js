@@ -304,6 +304,25 @@ function writeDescription({ title, slug, ages, asksFirst, version }){
 const typeOptions = () => TYPE_GROUPS.map(([t, items]) => `<optgroup label="${t}">` +
   Object.entries(items).map(([s, n]) => `<option value="${s}">${CATALOG[s].e}  ${n}</option>`).join("") + "</optgroup>").join("");
 
+// le categorie dei gruppi (Filippo, 24/12/2026: «dentro sport i vari gruppi»). Copia di GroupFamily.swift
+const GROUP_FAMILIES = [
+  ["sport", "🏃", "Sport", "#1F7A4D", "sport running trail hyrox walking cycling mtb hiking climbing skitouring gym football basketball volleyball tennis padel swimming surf paddling skiing snowboard skating golf bowling moto"],
+  ["people", "👋", "Conoscere persone", "#1B4FD8", "networking singles aperitivo"],
+  ["university", "🎓", "Università", "#2B4A6F", "università"],
+  ["craft", "🏺", "Ceramica e arte", "#9A4A7C", "ceramics painting"],
+  ["food", "🍝", "Cene e cucina", "#B4502D", "dinner lunch cooking wine"],
+  ["night", "🪩", "Serate e locali", "#6B4BC8", "nightlife karaoke dancing estivo"],
+  ["games", "🎲", "Giochi", "#8A5A0B", "games"],
+  ["culture", "🎭", "Cultura e spettacoli", "#A8326B", "culture tour exhibition show cinema concert"],
+  ["wellbeing", "🧘", "Benessere", "#13766C", "yoga"],
+  ["fairs", "🎪", "Sagre e mercati", "#7A5C1E", "festival fair market"],
+  ["volunteering", "🌱", "Volontariato", "#3F7A2F", "gardening"],
+  ["other", "✨", "Altro", "#5A5F6B", ""]
+];
+const GROUP_ALIAS = { cucina:"cooking", "creatività":"painting", giardinaggio:"gardening", cultura:"culture", benessere:"yoga" };
+const groupKind = g => { const k = g.sport || g.category; return GROUP_ALIAS[k] || k; };
+const groupFamily = g => (GROUP_FAMILIES.find(f => f[4].split(" ").includes(groupKind(g))) || GROUP_FAMILIES[GROUP_FAMILIES.length - 1])[0];
+
 // categoria del sito per ogni slug non sportivo; tutto il resto è "sport"
 const CAT_BY_SLUG = { cooking:"cucina", dinner:"cucina", aperitivo:"cucina", lunch:"cucina", wine:"cucina", ceramics:"creatività", painting:"creatività",
                       gardening:"giardinaggio", festival:"cultura", estivo:"cultura", yoga:"benessere",
