@@ -124,7 +124,7 @@
   </form>
 </main>
 
-<script src="app.js?v=1798113137"></script>
+<script src="app.js?v=1798116241"></script>
 <script>
   requireLogin();
   mountTabbar("crea");
@@ -142,7 +142,7 @@
 
   // categoria: gli stessi tipi dell'app (TYPE_GROUPS in app.js)
   const catSel = document.getElementById("cats");
-  catSel.innerHTML = '<option value="">Scegli…</option>' + typeOptions();
+  catSel.innerHTML = '<option value="">Scegli…</option><option value="università">🎓  Università</option>' + typeOptions();
   let category = null;
   catSel.onchange = () => { category = catSel.value || null; };
 
