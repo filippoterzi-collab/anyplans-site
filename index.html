@@ -892,6 +892,7 @@ body.mapgate.mapmode .map .lock{position:fixed;inset:60px 0 0}
     <a class="btn navbtn" href="/bergamo/crea.html" data-gate="crea">Crea un evento</a>
     <a class="plus" href="/bergamo/crea.html" data-gate="crea" aria-label="Crea un evento">+</a>
     <a class="viaggibtn" href="/viaggi-di-gruppo/" data-gate="viaggi">✈️ Cerca i viaggi</a>
+    <a class="ghost" id="navmiei" href="/bergamo/miei.html" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16.5l-7-4.2-7 4.2z"/></svg>I miei eventi</a>
     <a class="btn navbtn" id="navreg" href="/bergamo/login.html" hidden>Registrati</a>
     <button class="avatar" id="avatar" aria-haspopup="menu" aria-expanded="false" hidden>?</button>
     <nav class="umenu" id="umenu" hidden role="menu">
@@ -1141,7 +1142,7 @@ body.mapgate.mapmode .map .lock{position:fixed;inset:60px 0 0}
   <p class="copy">© 2026 anyplans · solo maggiorenni</p>
 </div></footer>
 
-<script src="/bergamo/app.js?v=1797517361"></script>
+<script src="/bergamo/app.js?v=1798114294"></script>
 <script src="/bergamo/iab.js" defer></script>
 <script>
 // ---------- il muro (deciso 15/09/2026 sera): senza account si vede l'assaggio, ogni tocco porta alla registrazione ----------
@@ -1199,6 +1200,7 @@ document.addEventListener("focusin", e => { if (LOCKED && e.target.closest("#tse
 
 // ---------- nav: avatar e menu da loggati, "Registrati" da non loggati ----------
 if (logged) {
+  document.getElementById("navmiei").hidden = false;   // sul computer stava solo nel menu del cerchietto (24/12/2026)
   const av = document.getElementById("avatar"), um = document.getElementById("umenu");
   av.hidden = false; av.textContent = (session.email || "?")[0].toUpperCase();
   av.addEventListener("click", e => { e.stopPropagation(); um.hidden = !um.hidden; av.setAttribute("aria-expanded", String(!um.hidden)); });
