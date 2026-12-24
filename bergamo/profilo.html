@@ -66,38 +66,57 @@
   .place-item .p{font-weight:700; font-size:14.5px;}
   .place-item .s{font-size:12.5px; color:var(--grey);}
 
-  /* vista profilo */
-  #view{width:100%; max-width:440px; display:flex; flex-direction:column; gap:16px;}
-  .head{display:flex; align-items:center; gap:16px; margin-top:6px;}
-  .avatar{width:84px; height:84px; border-radius:999px; background:var(--blue); color:#fff; font-weight:800;
-          font-size:34px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  /* vista profilo: specchio dell'app (docs/UI.md §3.25) */
+  main #view#view{width:100%; max-width:760px; display:flex; flex-direction:column; gap:22px;}
+  .head{display:flex; align-items:center; gap:22px; margin-top:6px; flex-wrap:wrap;}
+  .avatar{width:112px; height:112px; border-radius:999px; background:var(--blue); color:#fff; font-family:var(--display); font-weight:800;
+          font-size:50px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
           background-size:cover; background-position:center; overflow:hidden;}
-  .head .n{font-size:28px;}
-  .head .s{font-size:13.5px; color:var(--grey);}
-  .nums{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px;}
-  .num{background:#fff; border:1.5px solid rgba(25,25,25,.10); border-radius:14px; padding:13px; text-align:center;}
-  .num .v{font-size:22px; color:var(--blue);}
-  .num .l{font-weight:600; font-size:11.5px; color:var(--grey);}
-  .menu{background:#fff; border:1.5px solid rgba(25,25,25,.10); border-radius:16px; display:flex; flex-direction:column;}
-  .row{display:flex; align-items:center; gap:12px; padding:15px 16px; border-bottom:1px solid rgba(25,25,25,.07);
-       font-weight:600; font-size:15px; cursor:pointer; background:none; border-left:none; border-right:none; border-top:none;
-       width:100%; text-align:left; font-family:var(--round); color:var(--ink);}
-  .row:last-child{border-bottom:none;}
-  .row svg{width:19px; height:19px; flex-shrink:0;}
-  .row .lbl{flex:1;}
-  .row .chev{color:var(--grey);}
-  .row .cnt{background:var(--tint); color:var(--blue); font-weight:700; font-size:11.5px; padding:3px 9px; border-radius:999px;}
-  .row.out{color:var(--grey);}
-  .fw-numlink{display:block; color:inherit;} .fw-numlink:hover{border-color:var(--blue);}
+  .who{flex:1; min-width:180px;}
+  .head .n{font-size:44px; line-height:1; overflow-wrap:anywhere;}
+  .head .s{font-size:15px; color:var(--grey); margin-top:6px;}
+  .head .ig{color:var(--blue); font-weight:700; font-size:15px; display:inline-block; padding:6px 0;}
+  .bio{font-size:17px; max-width:60ch; overflow-wrap:anywhere; white-space:pre-line;}
+  .nums{display:flex; gap:34px;}
+  .num .v{font-size:28px;} .num .l{font-size:14px; color:var(--grey);}
+  .acts{display:flex; gap:10px;}
+  .pill{border-radius:999px; border:1.5px solid rgba(25,25,25,.16); background:#fff; font-weight:700; font-size:15px;
+        padding:12px 20px; min-height:46px; text-align:center; white-space:nowrap;}
+  .pill.full{background:var(--blue); border-color:var(--blue); color:#fff;}
+  .tabs{display:flex; gap:24px; border-bottom:1px solid rgba(25,25,25,.14);}
+  .tabs button{background:none; border:none; cursor:pointer; font-family:var(--round); font-weight:700; font-size:16px; color:var(--grey);
+        padding:12px 0; min-height:46px; margin-bottom:-1px; border-bottom:2.5px solid transparent;}
+  .tabs button[aria-selected=true]{color:var(--ink); border-color:var(--ink);}
+  #evs{display:flex; flex-direction:column; gap:10px;}
+  .ev{display:flex; align-items:center; gap:14px; background:#fff; border:1px solid rgba(25,25,25,.12); border-radius:18px; padding:12px;}
+  .ev:hover{border-color:var(--blue);}
+  .sg{width:62px; height:62px; flex-shrink:0; border-radius:15px; padding:4px; background:var(--sign, #55555A);}
+  .sg i{display:flex; width:100%; height:100%; align-items:center; justify-content:center; border:2px solid #fff; border-radius:11px; font-style:normal; font-size:27px;}
+  .ev .tx{flex:1; min-width:0;} .ev .d,.ev .p{font-size:13.5px; color:var(--grey); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .ev .t{font-weight:700; font-size:17px; line-height:1.3; overflow-wrap:anywhere;}
+  .tag{font-weight:700; font-size:13px; padding:7px 12px; border-radius:999px; background:var(--tint); color:var(--blue); white-space:nowrap;}
+  .tag.wait{background:#FFF0C2; color:#7A5600;} .tag.host{background:var(--blue); color:#fff;}
+  .empty{color:var(--grey); font-size:15px;}
+  #view h2{font-family:var(--display); font-weight:800; letter-spacing:-.04em; font-size:22px; margin-bottom:12px;}
+  #groups{display:flex; gap:16px; flex-wrap:wrap;}
+  .gr{width:88px; text-align:center; font-size:13px; line-height:1.3; overflow-wrap:anywhere;}
+  .gr span{width:66px; height:66px; margin:0 auto 6px; border-radius:999px; background:var(--tint); display:flex; align-items:center; justify-content:center; font-size:29px;}
+  .more{display:flex; flex-wrap:wrap; gap:4px 20px; border-top:1px solid rgba(25,25,25,.12); padding-top:14px;}
+  .more a,.more button{background:none; border:none; cursor:pointer; font-family:var(--round); font-weight:600; font-size:14.5px; color:var(--grey); min-height:44px; display:flex; align-items:center;}
+  .more a:hover,.more button:hover{color:var(--blue);}
+  @media (max-width:640px){
+    .avatar{width:88px; height:88px; font-size:40px;} .head{gap:16px;} .head .n{font-size:36px;}
+    .acts{width:100%;} .acts .pill{flex:1; padding:12px 10px;}
+    .tabs{gap:18px;} .tabs button{font-size:15px;}
+  }
   .foot{font-size:11.5px; color:#66666B; text-align:center;}
   .foot a:hover{color:var(--blue);}
   main.viewing{align-items:flex-start;}
   [hidden]{display:none !important;}
 
   /* ux: transizioni e feedback al tocco */
-  .btn, .textbtn, .row, .place-item{transition: transform .12s ease, background .15s ease, color .15s ease;}
+  .btn, .textbtn, .place-item{transition: transform .12s ease, background .15s ease, color .15s ease;}
   .btn:active, .textbtn:active{transform:scale(.96);}
-  .row:hover{background:var(--tint);}
   a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
     outline:2px solid var(--blue); outline-offset:2px;}
   .igrow{display:flex; align-items:center; gap:8px;}
@@ -181,47 +200,39 @@
   <div id="view" hidden>
     <div class="head">
       <div class="avatar" id="v-avatar"></div>
-      <div>
-        <div class="display n" id="v-name"></div>
+      <div class="who">
+        <h1 class="display n" id="v-name"></h1>
         <div class="s" id="v-sub"></div>
+        <a class="ig" id="v-ig" target="_blank" rel="noopener"></a>
       </div>
+      <div class="acts"><a class="pill" href="profilo.html?edit=1">Modifica</a><a class="pill full" href="crea.html">Crea evento</a></div>
     </div>
+    <p class="bio" id="v-bio" hidden></p>
     <div class="nums">
-      <div class="num"><div class="display v" id="n-done">…</div><div class="l">Eventi fatti</div></div>
-      <div class="num"><div class="display v" id="n-next">…</div><div class="l">In programma</div></div>
-      <a class="num fw-numlink" href="seguo.html"><div class="display v" id="n-comm">…</div><div class="l">Gruppi che seguo ›</div></a>
+      <div class="num"><div class="display v" id="n-done">–</div><div class="l">partecipati</div></div>
+      <div class="num"><div class="display v" id="n-host">–</div><div class="l">organizzati</div></div>
+      <a class="num" href="#groups"><div class="display v" id="n-comm">–</div><div class="l">gruppi</div></a>
     </div>
-    <div class="menu">
-      <a class="row" href="profilo.html?edit=1">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#1B4FD8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5 C 4.5 16, 7.8 13.8, 12 13.8 C 16.2 13.8, 19.5 16, 19.5 20.5"/></svg>
-        <span class="lbl">Modifica il profilo</span><span class="chev">›</span>
-      </a>
-      <a class="row" href="seguo.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#1B4FD8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5 C 6 16, 3 12.5, 3 9 a4.5 4.5 0 0 1 9 -2 a4.5 4.5 0 0 1 9 2 c0 3.5 -3 7 -9 11.5 Z"/></svg>
-        <span class="lbl">I gruppi che seguo</span><span class="cnt" id="v-comm-n" hidden></span><span class="chev">›</span>
-      </a>
-      <a class="row" href="impostazioni.html#gruppo">
-        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="82" height="82" rx="13" fill="none" stroke="#1B4FD8" stroke-width="8.5"/><g fill="none" stroke="#1B4FD8" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"><path d="M38 51 L38 65"/><path d="M38 65 L32 79"/><path d="M38 65 L45 78"/><path d="M29 56 L38 53 L48 46"/><path d="M63 51 L63 65"/><path d="M63 65 L57 79"/><path d="M63 65 L70 78"/><path d="M54 56 L63 53 L73 46"/></g><circle cx="38" cy="40" r="7.5" fill="#1B4FD8"/><circle cx="63" cy="40" r="7.5" fill="#1B4FD8"/></svg>
-        <span class="lbl">I miei gruppi</span><span class="chev">›</span>
-      </a>
-      <a class="row" href="notifiche.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#1B4FD8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10 C 6 6.7, 8.7 4, 12 4 C 15.3 4, 18 6.7, 18 10 L18 15 L20 17.5 L4 17.5 L6 15 Z"/><path d="M10 20.5 C 10.5 21.3, 13.5 21.3, 14 20.5"/></svg>
-        <span class="lbl">Avvisi</span><span class="chev">›</span>
-      </a>
-      <a class="row" href="impostazioni.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#1B4FD8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12 a7 7 0 0 0 -.1 -1.2 l2 -1.5 -2 -3.4 -2.3 .9 a7 7 0 0 0 -2 -1.2 L14.2 3 h-4.4 l-.4 2.6 a7 7 0 0 0 -2 1.2 l-2.3 -.9 -2 3.4 2 1.5 a7 7 0 0 0 0 2.4 l-2 1.5 2 3.4 2.3 -.9 a7 7 0 0 0 2 1.2 l.4 2.6 h4.4 l.4 -2.6 a7 7 0 0 0 2 -1.2 l2.3 .9 2 -3.4 -2 -1.5 a7 7 0 0 0 .1 -1.2 Z"/></svg>
-        <span class="lbl">Impostazioni</span><span class="chev">›</span>
-      </a>
+    <div>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-tab="next" aria-selected="true">In programma</button>
+        <button type="button" role="tab" data-tab="host" aria-selected="false">Organizzo io</button>
+        <button type="button" role="tab" data-tab="past" aria-selected="false">Passati</button>
+      </div>
+      <div id="evs" role="tabpanel" style="margin-top:14px"><p class="empty">Un attimo…</p></div>
     </div>
-    <div class="menu">
-      <button class="row" type="button" onclick="invite()"><span class="lbl">Invita un amico</span><span class="chev">›</span></button>
-      <button class="row out" type="button" onclick="if(confirm('Vuoi uscire?')) logout()"><span class="lbl">Esci</span></button>
+    <div id="groups-box" hidden><h2>I tuoi gruppi</h2><div id="groups"></div></div>
+    <div class="more">
+      <a href="impostazioni.html">Impostazioni</a><a href="notifiche.html">Avvisi</a>
+      <a href="crea-community.html">Aggiungi una community o un'attività</a>
+      <button type="button" onclick="invite()">Invita qualcuno</button>
+      <button type="button" onclick="if(confirm('Vuoi uscire?')) logout()">Esci</button>
     </div>
     <p class="foot">anyplans · <a href="/terms-it.html">Termini</a> · <a href="/privacy-it.html">Privacy</a></p>
   </div>
 </main>
 
-<script src="app.js?v=1797517361"></script>
+<script src="app.js?v=1798116241"></script>
 <script>
   requireLogin();
   mountTabbar("profilo");
@@ -272,32 +283,73 @@
     if (me.avatar_url) av.style.backgroundImage = "url('" + me.avatar_url.replace(/'/g, "") + "')";
     else av.textContent = (me.display_name || "?")[0].toUpperCase();
     document.getElementById("v-name").textContent = me.display_name;
-    // "bergamo · qui da settembre 2026": la data solo se my_profile espone created_at
     const parts = [];
+    if (me.birth_date) {
+      const b = new Date(me.birth_date), n = new Date();
+      parts.push((n.getFullYear() - b.getFullYear() - (n.getMonth() < b.getMonth() || (n.getMonth() === b.getMonth() && n.getDate() < b.getDate()) ? 1 : 0)) + " anni");
+    }
     if (me.base_city) parts.push(cityCase(me.base_city));
-    if (me.created_at) { const d = new Date(me.created_at); parts.push("Qui da " + MONTHS[d.getMonth()] + " " + d.getFullYear()); }
     document.getElementById("v-sub").textContent = parts.join(" · ");
+    const ig = (me.instagram_handle || "").replace(/^@/, ""), igEl = document.getElementById("v-ig");
+    igEl.textContent = ig ? "@" + ig : "Collega Instagram";
+    igEl.href = ig ? "https://instagram.com/" + encodeURIComponent(ig) : "profilo.html?edit=1#ig";
+    if (!ig) igEl.removeAttribute("target");
+    if (me.bio) { const bio = document.getElementById("v-bio"); bio.textContent = me.bio; bio.hidden = false; }
     document.getElementById("view").hidden = false;
     track("profile_view");
-    loadNumbers();
+    loadMine();
   }
-  async function loadNumbers(){
-    const now = Date.now();
-    const ra = await rpc("my_activities", {});
-    if (ra && ra.ok) {
-      const rows = (await ra.json().catch(() => [])).filter(x => x.my_status === "going" || x.is_mine);
-      document.getElementById("n-done").textContent = rows.filter(x => new Date(x.start_at) < now).length;
-      document.getElementById("n-next").textContent = rows.filter(x => new Date(x.start_at) >= now).length;
-    } else {
-      document.getElementById("n-done").textContent = "0";
-      document.getElementById("n-next").textContent = "0";
+
+  // colore del cartello per tipo di evento: copia di EventCategory.signColor dell'app (e di gestisci.html)
+  const SIGNS = { "#8A5A0B":"festival fair", "#13766C":"padel", "#2F7A2F":"running trail walking", "#B4512F":"cooking dinner aperitivo lunch wine",
+    "#7B4FD8":"karaoke nightlife dancing", "#A8326F":"concert", "#1B4FD8":"culture tour exhibition show cinema games networking",
+    "#8F5812":"ceramics painting", "#3F7676":"yoga", "#56721A":"gardening", "#806400":"estivo", "#B8412B":"market", "#55555A":"match singles online other",
+    "#1F7A50":"hyrox cycling mtb hiking climbing skitouring gym football basketball volleyball tennis swimming surf paddling skiing snowboard skating golf bowling moto" };
+  const signColor = sport => Object.keys(SIGNS).find(c => SIGNS[c].split(" ").includes(sport)) || "#55555A";
+  let mine = null, tab = "next";
+  const isPast = x => !isCurrent(new Date(x.start_at), x.end_at ? new Date(x.end_at) : null);
+  const inTab = {
+    next: x => !isPast(x) && !x.is_mine,
+    host: x => !isPast(x) && x.is_mine,
+    past: x => isPast(x) && (x.is_mine || x.my_status === "going")
+  };
+  const EMPTY = { next: "Ancora niente. Scegli un evento e lo trovi qui.", host: "Al momento non organizzi niente.", past: "Qui finiscono gli eventi a cui vai." };
+  function renderEvents(){
+    const box = document.getElementById("evs");
+    if (!mine) { box.innerHTML = `<p class="empty">I tuoi eventi non si sono caricati. Ricarica la pagina.</p>`; return; }
+    const list = mine.filter(inTab[tab]).sort((a, b) => (new Date(a.start_at) - new Date(b.start_at)) * (tab === "past" ? -1 : 1));
+    box.innerHTML = list.length ? list.map(x => {
+      const d = new Date(x.start_at);
+      const wait = x.my_status === "requested" || x.my_status === "waitlisted";
+      const tag = x.is_mine ? `<span class="tag host">Gestisci</span>` : isPast(x) || x.source !== "ugc" ? "" : wait ? `<span class="tag wait">In attesa</span>` : `<span class="tag">Biglietto</span>`;
+      const href = x.is_mine ? "gestisci.html?id=" + x.id : eventUrl(x);
+      return `<a class="ev" href="${esc(href)}"><span class="sg" style="--sign:${signColor(x.sport)}" aria-hidden="true"><i>${esc(x.emoji)}</i></span>` +
+        `<span class="tx"><span class="d" style="display:block">${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}, ${timeStr(d)}</span>` +
+        `<span class="t" style="display:block">${esc(x.title)}</span><span class="p" style="display:block">${esc(x.meeting_point_text || "")}</span></span>${tag}</a>`;
+    }).join("") : `<p class="empty">${EMPTY[tab]}</p>`;
+  }
+  document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+    tab = b.dataset.tab;
+    document.querySelectorAll(".tabs button").forEach(o => o.setAttribute("aria-selected", o === b));
+    renderEvents();
+  });
+  async function loadMine(){
+    const [ra, rc] = await Promise.all([rpc("my_activities", {}), rpc("my_communities", {})]);
+    if (ra && ra.ok) mine = await ra.json().catch(() => null);
+    renderEvents();
+    if (mine) {
+      document.getElementById("n-done").textContent = mine.filter(x => isPast(x) && !x.is_mine && x.my_status === "going").length;
+      document.getElementById("n-host").textContent = mine.filter(x => x.is_mine).length;
     }
-    const rc = await rpc("my_communities", {});
-    let n = 0;
-    if (rc && rc.ok) n = (await rc.json().catch(() => [])).filter(c => c.role === "follower").length;
-    document.getElementById("n-comm").textContent = n;
-    const badge = document.getElementById("v-comm-n");
-    if (n) { badge.textContent = n; badge.hidden = false; }
+    if (!rc || !rc.ok) return;
+    const groups = await rc.json().catch(() => []);
+    document.getElementById("n-comm").textContent = groups.length;
+    if (!groups.length) return;
+    document.getElementById("groups").innerHTML = groups.map(g => {
+      const url = g.role === "owner" || g.role === "admin" ? "dashboard.html?id=" + g.id : "community.html?id=" + g.id;
+      return `<a class="gr" href="${esc(url)}"><span aria-hidden="true">${esc(g.emoji || "👋")}</span>${esc(g.name)}</a>`;
+    }).join("");
+    document.getElementById("groups-box").hidden = false;
   }
   async function invite(){
     const url = "https://anyplans.in";
