@@ -26,7 +26,6 @@
   <url><loc>https://anyplans.in/bari/ballo/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/giochi/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/palestra/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/bari/aperitivi/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/natale/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/capodanno/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/sagre/</loc><lastmod>2026-12-24</lastmod></url>
@@ -129,6 +128,7 @@
   <url><loc>https://anyplans.in/bari/locali/teatro-odeion-fondazione-defeo-trapani/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://anyplans.in/bari/locali/concert-tracker/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/locali/caffe-d-arte/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://anyplans.in/bari/locali/demode-club/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/locali/cine-lumiere/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/locali/femily-padel-club/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://anyplans.in/bari/locali/pop-bottega-urbana/</loc><lastmod>2026-12-17</lastmod></url>
@@ -147,13 +147,14 @@
   <url><loc>https://anyplans.in/bari/locali/sushic/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://anyplans.in/bari/locali/stocotto/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://anyplans.in/bari/locali/sound-curator/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://anyplans.in/bari/locali/demode-club/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/locali/improfficina-teatro-osservatorio-aps/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/locali/panfuwa/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://anyplans.in/bari/locali/jerome-chocolat/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://anyplans.in/bari/locali/gola-cucina-bistrot/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/locali/frulez/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/locali/auditorium-e-lucente/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/locali/biblioteca-comunale-di-casamassima/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://anyplans.in/bari/locali/sen-sushi/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/locali/tour-event-italia-concerti/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/locali/evolux-centro-polifunzionale-di-fotografia/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/locali/palazzo-jannuzzi/</loc><lastmod>2026-12-24</lastmod></url>
@@ -186,11 +187,10 @@
   <url><loc>https://anyplans.in/bari/test-drive-leica-m11-p-foto-diego-bari/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/essere-oceano-cerchi-interspecie/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/incontriamoci-a-bari/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://anyplans.in/bari/cena-da-gola-cucina-bistrot/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/cena-da-ristorante-la-cantina-dei-briganti/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/cena-da-okinawa-sushi/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/bari/blind-date-gruppo-di-lettura-al-buio/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/depress-mode-cena-con-show-mix-di-musica-potenzialemente-dep/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/bari/cena-da-esco-bari-listening-bar/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/cena-da-loomi-musique-plaisirs/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/cena-da-sushic/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/visita-in-cantina/</loc><lastmod>2026-12-24</lastmod></url>
@@ -209,29 +209,11 @@
   <url><loc>https://anyplans.in/bari/tavolo-a-tema-spirituale-da-tuccio-cucina-caffe/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/cena-da-tenuta-de-lucci/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/cena-da-cine-lumiere/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/bari/cena-da-cine-lumiere-2026-12-17/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/il-fidanzamento-di-pierpaloma-e-madooooo/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/tavolo-a-tema-spirituale-da-jerome-cafe/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/natale-a-capurso-il-villaggio-di-babbo-natale/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/il-movimento-scenico/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/bari/incontri-accaso/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/bari/radici-evento-finale-e-mostra-delle-opere-finaliste/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/bari/presentazione-del-libro-la-mente-in-gabbia-di-marco-magliozz/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/bari/assemblea-del-comitato-per-la-pace-di-terra-di-bari/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/burraco-e-apericena-da-revive-cafe-bistrot/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/bari/burraco-e-apericena-da-revive-cafe-bistrot-2026-12-17/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/bari/ti-racconto-l-orchestra/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/bari/il-libro-parlante-valentino-losito-presenta-un-uomo-solo-al-/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/bari/apuliart-christmas-night-summit/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/bari/cena-sconnessi-da-pub-bari-the-alibi-room/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/bari/uscita-fuori-porta-da-mezzopieno/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/bari/sud-diginatale-2026/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/bari/karaoke-da-panacea-ristorante/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/bari/tasting-table-che-cavolo/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/bari/xmas-is-all-around-gospel-musical-e-pop-internazionale-il-na/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/bari/il-suono-del-bene-alic-e-frasket-concerto-di-beneficenza-a-i/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/bari/da-hotel-california-alle-stelle/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/bari/festa-corpo-grammaticale-das-unheimliche-camera-2046/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/per-i-tuoi-crimini-masterclass-di-caterina-filograno-omaggio/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/regional-event-bari-edition/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/natale-in-festival-2026-i-giochi-di-darwin-e-il-mercante-in-/</loc><lastmod>2026-12-24</lastmod></url>
@@ -348,6 +330,7 @@
   <url><loc>https://anyplans.in/bari/natale-in-abruzzo-a-lanciano-dal-24-al-26-dicembre-2026/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/la-vigilia-con-the-rumblers-morgana/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/aperitivo-da-crudo-alla-barese-bistrot/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://anyplans.in/bari/cena-da-moya-sushi-bari/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/christmas-gospel-show/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/cena-da-cordiale/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/morte-tua-vita-mea-spettacolo-dell-anonima-g-r/</loc><lastmod>2026-12-24</lastmod></url>
@@ -359,6 +342,7 @@
   <url><loc>https://anyplans.in/bari/super-christmas-party-da-chiascia-s-barbato-di-pasculli-dome/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/santo-stefano-al-casale-di-balsignano/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/incontri-amichevoli-passeggiata-fotografica-make-friends-pho/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://anyplans.in/bari/pranzo-da-sen-sushi-bitonto/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/sergio-rubini-i-fratelli-de-filippo/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/sergio-rubini-in-i-fratelli-de-filippo/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/i-fratelli-de-filippo/</loc><lastmod>2026-12-24</lastmod></url>
@@ -482,6 +466,7 @@
   <url><loc>https://anyplans.in/bari/the-synthomatics-ode-bari/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/a-voz-do-brazil-vol-2-musiche-di-jobim-gilberto-e-nazareth/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/visionboard-experience-felicitas-2/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://anyplans.in/bari/i-komandanti-coverband-vasco-rossi-party-anni-80-da-demode-c/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/back-to-the-80-s-da-demode-club/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/back-to-hawkins/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/bari/dirotta-su-cuba-into-the-gruv/</loc><lastmod>2026-12-24</lastmod></url>
@@ -650,7 +635,6 @@
   <url><loc>https://anyplans.in/en/bari/dancing/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/board-games/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/gym/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/en/bari/aperitivo/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/christmas/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/new-years-eve/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/food-fairs/</loc><lastmod>2026-12-24</lastmod></url>
@@ -753,6 +737,7 @@
   <url><loc>https://anyplans.in/en/bari/venues/teatro-odeion-fondazione-defeo-trapani/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/venues/concert-tracker/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/venues/caffe-d-arte/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://anyplans.in/en/bari/venues/demode-club/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/venues/cine-lumiere/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/venues/femily-padel-club/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/venues/pop-bottega-urbana/</loc><lastmod>2026-12-17</lastmod></url>
@@ -771,13 +756,14 @@
   <url><loc>https://anyplans.in/en/bari/venues/sushic/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/venues/stocotto/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/venues/sound-curator/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://anyplans.in/en/bari/venues/demode-club/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/venues/improfficina-teatro-osservatorio-aps/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/venues/panfuwa/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/venues/jerome-chocolat/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://anyplans.in/en/bari/venues/gola-cucina-bistrot/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/venues/frulez/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/venues/auditorium-e-lucente/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/venues/biblioteca-comunale-di-casamassima/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://anyplans.in/en/bari/venues/sen-sushi/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/venues/tour-event-italia-concerti/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/venues/evolux-centro-polifunzionale-di-fotografia/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/venues/palazzo-jannuzzi/</loc><lastmod>2026-12-24</lastmod></url>
@@ -810,11 +796,10 @@
   <url><loc>https://anyplans.in/en/bari/test-drive-leica-m11-p-foto-diego-bari/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/essere-oceano-cerchi-interspecie/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/incontriamoci-a-bari/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://anyplans.in/en/bari/cena-da-gola-cucina-bistrot/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/cena-da-ristorante-la-cantina-dei-briganti/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/cena-da-okinawa-sushi/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/en/bari/blind-date-gruppo-di-lettura-al-buio/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/depress-mode-cena-con-show-mix-di-musica-potenzialemente-dep/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/en/bari/cena-da-esco-bari-listening-bar/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/cena-da-loomi-musique-plaisirs/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/cena-da-sushic/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/visita-in-cantina/</loc><lastmod>2026-12-24</lastmod></url>
@@ -833,29 +818,11 @@
   <url><loc>https://anyplans.in/en/bari/tavolo-a-tema-spirituale-da-tuccio-cucina-caffe/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/cena-da-tenuta-de-lucci/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/cena-da-cine-lumiere/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/en/bari/cena-da-cine-lumiere-2026-12-17/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/il-fidanzamento-di-pierpaloma-e-madooooo/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/tavolo-a-tema-spirituale-da-jerome-cafe/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/natale-a-capurso-il-villaggio-di-babbo-natale/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/il-movimento-scenico/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/en/bari/incontri-accaso/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/en/bari/radici-evento-finale-e-mostra-delle-opere-finaliste/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/en/bari/presentazione-del-libro-la-mente-in-gabbia-di-marco-magliozz/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/en/bari/assemblea-del-comitato-per-la-pace-di-terra-di-bari/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/burraco-e-apericena-da-revive-cafe-bistrot/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/en/bari/burraco-e-apericena-da-revive-cafe-bistrot-2026-12-17/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/en/bari/ti-racconto-l-orchestra/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/en/bari/il-libro-parlante-valentino-losito-presenta-un-uomo-solo-al-/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/en/bari/apuliart-christmas-night-summit/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/en/bari/cena-sconnessi-da-pub-bari-the-alibi-room/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/en/bari/uscita-fuori-porta-da-mezzopieno/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/en/bari/sud-diginatale-2026/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/en/bari/karaoke-da-panacea-ristorante/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/en/bari/tasting-table-che-cavolo/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/en/bari/xmas-is-all-around-gospel-musical-e-pop-internazionale-il-na/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/en/bari/il-suono-del-bene-alic-e-frasket-concerto-di-beneficenza-a-i/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/en/bari/da-hotel-california-alle-stelle/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://anyplans.in/en/bari/festa-corpo-grammaticale-das-unheimliche-camera-2046/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/per-i-tuoi-crimini-masterclass-di-caterina-filograno-omaggio/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/regional-event-bari-edition/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/natale-in-festival-2026-i-giochi-di-darwin-e-il-mercante-in-/</loc><lastmod>2026-12-24</lastmod></url>
@@ -972,6 +939,7 @@
   <url><loc>https://anyplans.in/en/bari/natale-in-abruzzo-a-lanciano-dal-24-al-26-dicembre-2026/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/la-vigilia-con-the-rumblers-morgana/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/aperitivo-da-crudo-alla-barese-bistrot/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://anyplans.in/en/bari/cena-da-moya-sushi-bari/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/christmas-gospel-show/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/cena-da-cordiale/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/morte-tua-vita-mea-spettacolo-dell-anonima-g-r/</loc><lastmod>2026-12-24</lastmod></url>
@@ -983,6 +951,7 @@
   <url><loc>https://anyplans.in/en/bari/super-christmas-party-da-chiascia-s-barbato-di-pasculli-dome/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/santo-stefano-al-casale-di-balsignano/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/incontri-amichevoli-passeggiata-fotografica-make-friends-pho/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://anyplans.in/en/bari/pranzo-da-sen-sushi-bitonto/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/sergio-rubini-i-fratelli-de-filippo/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/sergio-rubini-in-i-fratelli-de-filippo/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/i-fratelli-de-filippo/</loc><lastmod>2026-12-24</lastmod></url>
@@ -1106,6 +1075,7 @@
   <url><loc>https://anyplans.in/en/bari/the-synthomatics-ode-bari/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/a-voz-do-brazil-vol-2-musiche-di-jobim-gilberto-e-nazareth/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/visionboard-experience-felicitas-2/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://anyplans.in/en/bari/i-komandanti-coverband-vasco-rossi-party-anni-80-da-demode-c/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/back-to-the-80-s-da-demode-club/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/back-to-hawkins/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://anyplans.in/en/bari/dirotta-su-cuba-into-the-gruv/</loc><lastmod>2026-12-24</lastmod></url>
