@@ -403,6 +403,7 @@
       const items = [];
       if (x.kind === "user" && x.rk !== "host" && x.rk !== "opened" && x.id !== myUid()) items.push(`<button onclick="msgOne('${x.id}')">Scrivi</button>`);
       if (x.kind === "user" && ev.is_mine && x.rk !== "host" && x.rk !== "opened") items.push(`<button onclick="setAdmin('${x.id}', ${x.rk === "admin" ? "false" : "true"})">${x.rk === "admin" ? "Non più collaboratore" : "Rendi collaboratore"}</button>`);
+      if (x.kind === "user" && x.rk !== "host" && x.rk !== "opened" && (ev.is_mine || x.rk !== "admin") && canMoveBack()) items.push(`<button onclick="moveBack('${x.id}')">Rimetti in attesa</button>`);
       if (x.kind === "user" && ev.is_mine && x.rk !== "host") items.push(`<button class="danger" onclick="removeUser('${x.id}')">Togli dall'evento</button>`);
       if (x.kind === "guest") items.push(`<button class="danger" onclick="removeGuest('${x.id}')">Togli dall'evento</button>`);
       const present = `<button class="act${x.in ? " on" : ""}" onclick="togglePresent('${x.kind}','${x.id}', ${x.in ? "false" : "true"})">${x.in ? "Presente ✓" : "Presente"}</button>`;
@@ -461,6 +462,15 @@
     const r = await rpc("make_admin", { p_activity_id: ev.id, p_user_id: uid, p_admin: on });
     if (r && r.ok) { toast(on ? "Ora è collaboratore: può dire sì alle richieste e segnare le presenze." : "Non è più collaboratore."); track("make_admin"); await refresh(); }
     else toast("Non ha funzionato, riprova.");
+  }
+  // serve un posto dove rimetterlo: le richieste, oppure la lista d'attesa
+  const canMoveBack = () => ev.visibility === "request" || (ev.visibility === "private" && !!ev.approval_required) || (!!ev.waitlist_enabled && Number(ev.max_participants) > 0);
+  // approvato per sbaglio: torna fra le richieste, o in fondo alla lista d'attesa (0131)
+  async function moveBack(uid){
+    const name = (going.find(p => p.user_id === uid) || {}).display_name || "questa persona";
+    if (!confirm("Vuoi rimettere " + name + " in attesa? Il posto si libera e puoi dire di sì più avanti. Forse ha già l'email che dice che c'è, e noi non ne mandiamo un'altra: scrivi tu.")) return;
+    const r = await rpc("move_back_to_waiting", { p_activity_id: ev.id, p_user_id: uid });
+    if (r && r.ok) { toast("In attesa: " + name); track("move_back"); await refresh(); } else toast("Non ha funzionato, riprova.");
   }
   async function removeUser(uid){
     const name = (going.find(p => p.user_id === uid) || {}).display_name || "questa persona";
