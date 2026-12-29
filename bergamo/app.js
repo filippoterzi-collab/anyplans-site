@@ -133,7 +133,9 @@ function esc(t){
 function answerHtml(prompt, answer){
   const a = String(answer || "").trim();
   const m = a.match(/^(?:https?:\/\/(?:www\.)?instagram\.com\/)?@?([A-Za-z0-9._]{1,30})\/?(?:\?.*)?$/);
-  if (m && (/insta|\big\b/i.test(prompt || "") || a.startsWith("@") || /instagram\.com/i.test(a))) {
+  // "no", "sì" e simili non sono un profilo: la domanda può nominare Instagram senza chiederlo (bug del 24/12/2026)
+  const plain = /^(s[iì]|no|yes|ok|boh|niente|nessuno|nessuna|none|nope)$/i.test(a);
+  if (m && (a.startsWith("@") || /instagram\.com/i.test(a) || (/insta|\big\b/i.test(prompt || "") && !plain))) {
     const h = m[1];
     return '<a href="https://instagram.com/' + encodeURIComponent(h) + '" target="_blank" rel="noopener" style="color:var(--blue); font-weight:700">@' + esc(h) + "</a>";
   }
@@ -161,20 +163,21 @@ async function fetchAges(ids){
   } catch (e) {}
   return out;
 }
-const FEED_LISTA = "feed_activities?select=id,sport,emoji,title,meeting_point_text,lat,lng,start_at,end_at,going_count,max_participants,my_status,is_mine,waitlist_count,claimed_by,gender_allowed,price_cents,photo_url,source,source_url,visibility,host_name,host_avatar,club_name,community_id,community_name";
-async function rpc(name, body, retry = true){
+const FEED_LISTA = "feed_activities?select=id,sport,emoji,title,meeting_point_text,lat,lng,start_at,end_at,going_count,max_participants,my_status,is_mine,waitlist_count,claimed_by,gender_allowed,price_cents,photo_url,source,source_url,visibility,host_name,host_avatar,club_name,community_id,community_name,selected_at";
+// keepalive: la chiamata arriva anche se intanto si chiude o si lascia la pagina (annulla di 4 secondi, UI.md §3.30)
+async function rpc(name, body, retry = true, keepalive = false){
   let r;
   const used = session && session.access_token;
   try {
     r = await fetch(SB_URL + "/rest/v1/rpc/" + name, {
-      method: "POST",
+      method: "POST", keepalive: !!keepalive,
       headers: {"apikey": SB_ANON, "Content-Type": "application/json", "Authorization": "Bearer " + ((session && session.access_token) || SB_ANON)},
       body: JSON.stringify(body || {})
     });
   } catch (_) { return null; }
   if (r.status === 401 && retry && session && session.refresh_token) {
     const esito = await refreshSession(used);
-    if (esito === "ok") return rpc(name, body, false);
+    if (esito === "ok") return rpc(name, body, false, keepalive);
     if (esito === "invalid") logout();
     return null;
   }
@@ -880,3 +883,235 @@ function eventUrl(ev, city){
     if ((e.key === "Enter" || e.key === " ") && el.matches && el.matches(SEL) && !el.hasAttribute("onkeydown")) { e.preventDefault(); el.click(); }
   });
 })();
+
+// ══ Ospiti a righe, il tuo evento e i consigliati sulla mappa (docs/UI.md §3.30, §3.31, §3.32; 29/12/2026) ══
+// >>> regole pure: niente pagina, niente rete. Le prova scripts di test con deno estraendo questo blocco.
+// Una risposta "dice qualcosa" se, tolti spazi e punteggiatura e senza badare alle maiuscole, non è vuota, non è «no», «niente»,
+// «nessuna», «nessuno», «sì», «si», «yes», «none», «nope», «nothing», «ok», e non è un numero di telefono (6 cifre o più).
+function answerSays(answer){
+  const a = String(answer == null ? "" : answer).trim();
+  const plain = a.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+  if (!plain) return false;
+  if (["no", "niente", "nessuna", "nessuno", "si", "yes", "none", "nope", "nothing", "ok"].includes(plain)) return false;
+  if (/^[\d\s+\-./()]+$/.test(a) && a.replace(/\D/g, "").length >= 6) return false;
+  return true;
+}
+// La riga sotto il nome: solo le risposte che dicono qualcosa, unite da « · », mai il testo della domanda. Vuota = «Niente da segnalare».
+function answerSummary(list){
+  return (list || []).map(x => String((x && typeof x === "object" ? x.answer : x) ?? "").trim().replace(/\s+/g, " ")).filter(answerSays).join(" · ");
+}
+// Posti liberi: null se l'evento non ha un tetto (la riga non si mostra).
+function spotsLeft(max, taken){ const m = Number(max) || 0; return m > 0 ? Math.max(0, m - (Number(taken) || 0)) : null; }
+function spotsLeftTxt(n){ return n === 1 ? "1 posto libero" : n + " posti liberi"; }
+// «Accetta N» si spegne quando le persone scelte sono più dei posti liberi (free null = nessun tetto).
+function canAcceptMany(n, free){ return n > 0 && (free == null || n <= free); }
+function tooManyTxt(n, free){
+  const picked = n === 1 ? "Ne hai scelto 1" : "Ne hai scelti " + n;
+  return picked + (free <= 0 ? ", ma non c'è nessun posto" : free === 1 ? ", ma c'è solo 1 posto" : ", ma ci sono solo " + free + " posti");
+}
+// Il tuo evento sulla mappa: tra quelli che organizzo e che devono ancora finire, il più vicino nel tempo.
+// Finito = dopo end_at, o 3 ore dopo l'inizio se la fine non c'è (stessa regola di endsAt).
+function pickHostEvent(rows, nowMs){
+  const end = x => x.end_at ? new Date(x.end_at).getTime() : new Date(x.start_at).getTime() + 3 * 3600e3;
+  return (rows || []).filter(x => x && x.is_mine && end(x) > nowMs)
+    .sort((a, b) => new Date(a.start_at) - new Date(b.start_at))[0] || null;
+}
+// «In corso», «Oggi», «Domani», «Tra 7 giorni» fino a 13 giorni, poi la data «15 gen» (giorni di calendario, ora locale)
+function hostWhenTxt(startMs, nowMs){
+  if (startMs <= nowMs) return "In corso";
+  const day = ms => { const d = new Date(ms); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()); };
+  const n = Math.round((day(startMs) - day(nowMs)) / 864e5);
+  if (n > 13) { const d = new Date(startMs); return d.getDate() + " " + ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"][d.getMonth()]; }
+  return n <= 0 ? "Oggi" : n === 1 ? "Domani" : "Tra " + n + " giorni";
+}
+// Sotto il titolo: «Domani · 47 ci vanno»; a 0 persone resta solo il giorno.
+function hostSubTxt(startMs, nowMs, going){
+  const n = Number(going) || 0;
+  return hostWhenTxt(startMs, nowMs) + (n > 0 ? " · " + (n === 1 ? "1 ci va" : n + " ci vanno") : "");
+}
+// Consigliati, «per te»: conta il tipo di attività (lo slug di `sport`), non la categoria larga: chi corre non si vede consigliare il padel.
+// Mi interessa = i tipi preferiti del profilo più i tipi degli eventi che ho organizzato o a cui vado / sono andato.
+function recInterests(favoriteSports, mySports){
+  return new Set((favoriteSports || []).concat(mySports || []).filter(s => typeof s === "string" && s));
+}
+// rows: eventi del giorno, {id, sport, t (inizio in ms), going, ugc, photo, mine, my, km (dal centro del feed), selected (selected_at; mancante = non scelto)}
+// Torna al massimo 10 voci {row, why: "picked" | "foryou"}: prima gli scelti da noi (per orario, senza limite di distanza), poi fino a 5 «per te»
+// (solo con un account: non miei, non già iscritto, di un tipo che mi interessa, entro 20 km dal centro del feed; prima quelli con
+// 5 o più persone, poi quelli creati da utenti, poi quelli con foto, poi per orario).
+function recommendedEvents(rows, o){
+  o = o || {};
+  const max = o.max || 10, maxForYou = o.maxForYou == null ? 5 : o.maxForYou, maxKm = o.maxKm == null ? 20 : o.maxKm;
+  const picked = (rows || []).filter(r => r && r.selected).sort((a, b) => a.t - b.t).map(r => ({ row: r, why: "picked" }));
+  const seen = new Set(picked.map(x => x.row.id));
+  let forYou = [];
+  if (o.logged && o.interests && o.interests.size) {
+    const joined = r => r.my === "going" || r.my === "requested" || r.my === "waitlisted";
+    forYou = (rows || []).filter(r => r && !seen.has(r.id) && !r.mine && !joined(r) && o.interests.has(r.sport) && !(r.km > maxKm))
+      .sort((a, b) => ((b.going >= 5) - (a.going >= 5)) || ((!!b.ugc) - (!!a.ugc)) || ((!!b.photo) - (!!a.photo)) || (a.t - b.t))
+      .slice(0, maxForYou).map(r => ({ row: r, why: "foryou" }));
+  }
+  return picked.concat(forYou).slice(0, max);
+}
+// «Consigliato» per gli scelti da noi; «Per te · Corsa» col nome del tipo di attività (names: slug -> nome), con la maiuscola
+function recWhyTxt(x, names){
+  if (x.why === "picked") return "Consigliato";
+  const n = String((names && names[x.row.sport]) || x.row.sport || "").trim();
+  return "Per te · " + n.charAt(0).toUpperCase() + n.slice(1);
+}
+// La riga di prova: «12 ci vanno» solo da 5 in su, altrimenti «Gratis» se è gratis, altrimenti niente (mai 0 persone, mai nomi: §3.15)
+function recProof(going, free){ const n = Number(going) || 0; return n >= 5 ? n + " ci vanno" : free ? "Gratis" : ""; }
+// <<< regole pure
+
+// ── pezzi condivisi dalle mappe (index.html e bergamo/eventi.html) ──
+const AP_BASE = LOGIN_URL.replace("login.html", "");
+let _myActs = null;
+function myActivitiesOnce(){
+  if (!_myActs) _myActs = rpc("my_activities", {}).then(r => r && r.ok ? r.json() : []).catch(() => []);
+  return _myActs;
+}
+function apMapCss(){
+  if (document.getElementById("apmap-css")) return;
+  const st = document.createElement("style"); st.id = "apmap-css";
+  st.textContent = `
+    .apbottom{position:absolute; left:0; right:0; bottom:var(--apb-bottom,12px); z-index:7; display:flex; flex-direction:column; gap:10px; pointer-events:none;
+      font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif;}
+    .apbottom > *{pointer-events:auto;}
+    .apbottom > :empty{display:none;}
+    .aphost{display:flex; align-items:center; gap:10px; margin:0 12px; padding:9px 9px 9px 14px; min-height:60px; background:#fff; color:#191919; border-radius:999px;
+      box-shadow:0 6px 20px rgba(25,25,25,.2); text-decoration:none; max-width:520px;}
+    .aphost .em{font-size:28px; line-height:1; flex:none;}
+    .aphost .tx{display:flex; flex-direction:column; min-width:0; flex:1; line-height:1.25;}
+    .aphost .tx b{font-size:15px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+    .aphost .tx small{font-size:12.5px; color:#66666B; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+    .aphost .req{flex:none; background:#FFD84D; color:#191919; font-weight:800; font-size:13px; padding:9px 12px; border-radius:999px; white-space:nowrap;}
+    .aprec{display:flex; gap:12px; overflow-x:auto; overflow-y:hidden; padding:2px 12px 6px; scroll-snap-type:x mandatory; scroll-padding:0 12px;
+      scrollbar-width:none; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain;}
+    .aprec::-webkit-scrollbar{display:none;}
+    .apcard{flex:none; width:min(78%,300px); scroll-snap-align:start; background:#fff; color:#191919; border-radius:20px; overflow:hidden; text-decoration:none;
+      box-shadow:0 6px 20px rgba(25,25,25,.2); display:flex; flex-direction:column; opacity:.92; transition:opacity .15s;}
+    .apcard.on{opacity:1;}
+    .apcard .cov{position:relative; display:block; height:104px; background:#E9EEFB center/cover no-repeat;}
+    .apcard .cov .em{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:46px; line-height:1;}
+    .apcard .why{position:absolute; left:10px; top:10px; background:#fff; color:#1B4FD8; font-weight:800; font-size:12px; padding:4px 10px; border-radius:999px;
+      max-width:calc(100% - 20px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; box-shadow:0 1px 4px rgba(25,25,25,.15);}
+    .apcard .bd{display:flex; flex-direction:column; padding:10px 14px 12px; line-height:1.3; min-width:0;}
+    .apcard .bd b{font-size:15.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+    .apcard .bd small{font-size:13px; color:#66666B; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+    .apcard .bd em{font-style:normal; font-size:13.5px; font-weight:800; color:#1B4FD8;}
+    /* niente position:relative sul segnaposto: MapLibre lo mette già absolute, e in flusso i pin si spostano uno dopo l'altro */
+    .aprpin{width:44px; height:44px; padding:0; border:0; background:none; cursor:pointer; font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif;}
+    .aprpin .em{position:relative; width:44px; height:44px; border-radius:999px; background:#fff; border:3px solid #1B4FD8; box-shadow:0 2px 8px rgba(25,25,25,.25);
+      display:flex; align-items:center; justify-content:center; font-size:21px; line-height:1;}
+    .aprpin .ck{position:absolute; right:-5px; top:-5px; width:17px; height:17px; border-radius:999px; background:#1B4FD8; color:#fff; border:2px solid #fff;
+      font-size:9px; font-weight:800; font-style:normal; display:flex; align-items:center; justify-content:center; box-sizing:content-box;}
+    .aprpin .lb{display:none; position:absolute; left:-5px; top:-5px; height:54px; box-sizing:border-box; padding:0 18px 0 58px; border-radius:999px; background:#1B4FD8; color:#fff;
+      flex-direction:column; justify-content:center; text-align:left; white-space:nowrap; max-width:250px; line-height:1.25; box-shadow:0 6px 18px rgba(27,79,216,.4);}
+    .aprpin .lb b{font-size:14.5px; font-weight:800; overflow:hidden; text-overflow:ellipsis;}
+    .aprpin .lb small{font-size:12.5px; font-weight:600; opacity:.92; overflow:hidden; text-overflow:ellipsis;}
+    .aprpin.on{z-index:5;}
+    .aprpin.on .lb{display:flex;}
+    .aprpin.on .em{border-color:#fff;}
+    .aprpin.on .ck{display:none;}
+    .aprpin:focus-visible .em{outline:2px solid #191919; outline-offset:2px;}
+    @media (min-width:701px){ .apcard{width:260px;} }
+    @media (prefers-reduced-motion:reduce){ .apcard{transition:none;} }`;
+  document.head.appendChild(st);
+}
+// il contenitore in basso sulla mappa: sopra la barra del tuo evento, sotto le schede dei consigliati.
+// Scrive in --apb-h quanto è alto, così la pagina può alzare i suoi bottoni (pillola «Lista», «vai dove sono»).
+function apMapBottom(container){
+  apMapCss();
+  let w = container.querySelector(":scope > .apbottom");
+  if (w) return w;
+  w = document.createElement("div"); w.className = "apbottom";
+  w.innerHTML = '<div class="aphost-slot"></div><div class="aprec-slot"></div>';
+  container.appendChild(w);
+  const sync = () => document.documentElement.style.setProperty("--apb-h", (w.offsetHeight ? w.offsetHeight + 10 : 0) + "px");
+  if (window.ResizeObserver) new ResizeObserver(sync).observe(w);
+  sync();
+  return w;
+}
+// §3.31: la barra bianca con il mio prossimo evento. Niente per chi non ha un account o non organizza niente.
+async function mountHostBar(container){
+  if (!session || !session.access_token) return;
+  const ev = pickHostEvent(await myActivitiesOnce(), Date.now());
+  if (!ev) return;
+  let nReq = 0;
+  try {
+    const r = await rpc("get_participants", { p_activity_id: ev.id });
+    if (r && r.ok) nReq = (await r.json()).filter(x => x.status === "requested").length;
+  } catch (_) {}
+  const slot = apMapBottom(container).querySelector(".aphost-slot");
+  const sub = hostSubTxt(new Date(ev.start_at).getTime(), Date.now(), ev.going_count);
+  slot.innerHTML = `<a class="aphost" href="${AP_BASE}gestisci.html?id=${esc(ev.id)}${nReq ? "#ospiti" : ""}" aria-label="Gestisci ${esc(ev.title)}${nReq ? ", " + nReq + " da approvare" : ""}">
+    <span class="em" aria-hidden="true">${esc(ev.emoji || "📍")}</span>
+    <span class="tx"><b>${esc(ev.title)}</b><small>${esc(sub)}</small></span>
+    ${nReq ? `<span class="req">${nReq} da approvare</span>` : ""}</a>`;
+  slot.querySelector("a").addEventListener("click", () => track("mappa_mio_evento"));
+}
+// i nomi dei tipi di attività, gli stessi dell'app (TYPE_GROUPS): «Corsa», «Padel», «Yoga / pilates»
+const REC_NAMES = Object.assign({}, ...TYPE_GROUPS.map(g => g[1]));
+// §3.32, per te: i tipi di attività che mi interessano (profilo + i miei eventi). Senza account: insieme vuoto.
+let _recInterests = null;
+function recInterestsOnce(){
+  if (!session || !session.access_token) return Promise.resolve(new Set());
+  if (!_recInterests) _recInterests = Promise.all([
+    rpc("my_profile").then(r => r && r.ok ? r.json() : []).catch(() => []),
+    myActivitiesOnce()
+  ]).then(([prof, acts]) => recInterests((prof[0] && prof[0].favorite_sports) || [],
+    (acts || []).filter(x => x.is_mine || x.my_status === "going").map(x => x.sport)));
+  return _recInterests;
+}
+// §3.32: i segnaposto dei consigliati e le schede in basso. items: {id, emoji, title, time, place, photo, proof, why, href, lat, lng}
+// o: {map, container, items, top (px occupati in alto da filtri e testata), gate (data-gate sulle schede, per la home)}
+function mountRecommended(o){
+  const map = o.map, items = o.items, box = apMapBottom(o.container), slot = box.querySelector(".aprec-slot");
+  const row = document.createElement("div"); row.className = "aprec"; row.setAttribute("role", "list"); row.setAttribute("aria-label", "Eventi consigliati");
+  row.innerHTML = items.map((x, i) => `<a class="apcard" role="listitem" href="${esc(x.href)}" data-i="${i}"${o.gate ? ` data-gate="${esc(o.gate)}"` : ""}>
+    <span class="cov"${x.photo ? ` style="background-image:url('${esc(x.photo)}')"` : ""}>${x.photo ? "" : `<span class="em" aria-hidden="true">${esc(x.emoji)}</span>`}<span class="why">${esc(x.why)}</span></span>
+    <span class="bd"><b>${esc(x.title)}</b><small>${esc([x.time, x.place].filter(Boolean).join(" · "))}</small>${x.proof ? `<em>${esc(x.proof)}</em>` : ""}</span></a>`).join("");
+  slot.innerHTML = ""; slot.appendChild(row);
+  row.addEventListener("click", e => { if (e.target.closest(".apcard")) track("mappa_consigliato"); });
+  let cur = -1, dead = false, t = null;
+  const pins = items.map((x, i) => {
+    const el = document.createElement("button"); el.type = "button"; el.className = "aprpin";
+    el.setAttribute("aria-label", x.title + ", " + [x.time, x.proof].filter(Boolean).join(", "));
+    el.innerHTML = `<span class="lb"><b>${esc(x.title)}</b><small>${esc([x.time, x.proof].filter(Boolean).join(" · "))}</small></span><span class="em">${esc(x.emoji)}<i class="ck" aria-hidden="true">✓</i></span>`;
+    // il cartello a fuoco apre l'evento (passando dalla scheda, così vale lo stesso muro); gli altri prendono il fuoco
+    el.addEventListener("click", e => { e.stopPropagation(); if (i === cur) row.children[i].click(); else focus(i, true); });
+    return new maplibregl.Marker({ element: el }).setLngLat([x.lng, x.lat]).addTo(map);
+  });
+  // la mappa si sposta e tiene l'evento nella parte libera: sotto i filtri, sopra la barra e le schede
+  function pan(i){
+    const x = items[i], c = o.container, W = c.clientWidth, H = c.clientHeight; if (!W || !H) return;
+    const top = o.top || 0, covered = Math.max(0, c.getBoundingClientRect().bottom - box.getBoundingClientRect().top);
+    const midY = top + Math.max(60, H - covered - top) / 2;
+    const lb = pins[i].getElement().querySelector(".lb"), lw = Math.min(250, lb && lb.offsetWidth ? lb.offsetWidth : 220);
+    const pinX = Math.max(34, Math.min(W / 2, (W - lw) / 2 + 27));   // il cartello intero sta nello schermo
+    const opt = { center: [x.lng, x.lat], offset: [pinX - W / 2, midY - H / 2], duration: 350 };
+    if (map.getZoom() < 11) opt.zoom = 12.5;
+    map.easeTo(opt, { recPan: true });   // recPan: lo spostamento lo fa la pagina per seguire le schede, e non deve ricaricare il feed
+  }
+  function focus(i, scrollCard){
+    if (dead || i === cur || !items[i]) return;
+    cur = i;
+    pins.forEach((p, k) => p.getElement().classList.toggle("on", k === i));
+    [...row.children].forEach((c, k) => c.classList.toggle("on", k === i));
+    if (scrollCard) { const c = row.children[i]; row.scrollTo({ left: c.offsetLeft - 12, behavior: "smooth" }); }
+    pan(i);
+  }
+  // scorrendo le schede prende il fuoco quella più vicina al bordo sinistro (dove si aggancia lo scorrimento)
+  row.addEventListener("scroll", () => {
+    clearTimeout(t);
+    t = setTimeout(() => {
+      const left = row.getBoundingClientRect().left + 12; let best = 0, bd = Infinity;
+      [...row.children].forEach((c, k) => { const d = Math.abs(c.getBoundingClientRect().left - left); if (d < bd) { bd = d; best = k; } });
+      if (row.scrollLeft > 4 && row.scrollLeft + row.clientWidth >= row.scrollWidth - 4) best = items.length - 1;
+      focus(best, false);
+    }, 90);
+  }, { passive: true });
+  // col mouse (schede tutte in vista, niente da scorrere) il fuoco segue il puntatore
+  [...row.children].forEach((c, k) => c.addEventListener("mouseenter", () => focus(k, false)));
+  setTimeout(() => focus(0, false), 0);
+  return { repan(){ if (cur >= 0 && !dead) pan(cur); }, destroy(){ dead = true; clearTimeout(t); pins.forEach(p => p.remove()); row.remove(); } };
+}

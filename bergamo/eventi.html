@@ -277,6 +277,22 @@
     body.showlist #map-me{display:none;}
   }
 
+  /* 29/12/2026 (docs/UI.md §3.31 e §3.32): in basso sulla mappa la barra «il tuo evento» e le schede dei consigliati (stile in app.js);
+     in alto a sinistra «Consigliati (N) · Tutti (N)», solo quando c'è almeno un consigliato. Con la lista aperta sul telefono spariscono. */
+  .recbar{position:absolute; top:12px; left:12px; right:12px; z-index:5; display:flex; gap:8px; pointer-events:none;}
+  .recbar button{pointer-events:auto; display:inline-flex; align-items:center; gap:6px; height:40px; padding:0 14px; border-radius:999px; background:#fff; border:0;
+    font-family:var(--round); font-size:13.5px; font-weight:800; color:var(--ink); box-shadow:0 3px 12px rgba(25,25,25,.18); white-space:nowrap; cursor:pointer;}
+  .recbar button b{font-weight:800; color:var(--grey);}
+  .recbar button i{width:18px; height:18px; border-radius:999px; background:var(--blue); color:#fff; font-size:10px; font-weight:800; font-style:normal; display:inline-flex; align-items:center; justify-content:center;}
+  .recbar button.on{background:var(--blue); color:#fff;}
+  .recbar button.on b{color:rgba(255,255,255,.75);}
+  .recbar button.on i{background:#fff; color:var(--blue);}
+  #map .maplibregl-ctrl-bottom-left{bottom:var(--apb-h,0px);}
+  @media (max-width:700px){
+    body.showlist .apbottom, body.showlist .recbar{display:none;}
+    body:not(.showlist) #maptoggle, body:not(.showlist) #map-me{bottom:calc(84px + var(--apb-h,0px));}
+  }
+
   /* ux: transizioni e feedback al tocco */
   .btn, .chip, .ev, .iconbtn, .card, .city, .qz-chip, .place-item, .toggle-row{
     transition: transform .12s ease, box-shadow .12s ease, background .15s ease,
@@ -391,7 +407,7 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
-<script src="app.js?v=1798033711"></script>
+<script src="app.js?v=1798537393"></script>
 <script>
   // sessione passata via #s= quando il browser blocca lo storage (safari su file://)
   if (!session && location.hash.startsWith("#s=")) {
@@ -483,7 +499,8 @@
       claimed: x.claimed_by || null,
       gender: x.gender_allowed || null,
       lat: x.lat, lng: x.lng,
-      ext: extSourceFor(x), extUrl: x.source_url || null   // iscrizione fuori da anyplans: ogni aggregata con link (app.js)
+      ext: extSourceFor(x), extUrl: x.source_url || null,   // iscrizione fuori da anyplans: ogni aggregata con link (app.js)
+      ugc: x.source === "ugc", selected: x.selected_at || null   // per i consigliati (§3.32): selected_at non arriva ancora dal feed, mancante = non scelto
     })).sort((a, b) => a.when - b.when);
     buildMarkers();
     render();
@@ -548,8 +565,8 @@
     }, 120);
   }
   map.on("zoomend", declutterTm); map.on("moveend", declutterTm);
-  map.on("moveend", () => {
-    if (where) return;
+  map.on("moveend", e => {
+    if (where || (e && e.recPan)) return;   // la mappa che segue le schede dei consigliati non ricarica il feed: solo il dito (§3.32)
     clearTimeout(moveTimer);
     moveTimer = setTimeout(() => {
       const c = map.getCenter(), need = neededRadius();
@@ -572,6 +589,42 @@
     if (!mapReady) return;
     map.getSource("radius").setData(showRadius && where ? circleGeo(where) : { type: "FeatureCollection", features: [] });
   }
+
+  // ── il tuo evento e i consigliati sulla mappa (docs/UI.md §3.31 e §3.32, 29/12/2026) ──
+  // Regole e schede stanno in app.js (pickHostEvent, recommendedEvents, mountRecommended). Qui: quali eventi, e le due etichette sulla mappa.
+  // Questa pagina non ha la riga dei filtri sulla mappa come la home: le etichette «Consigliati (N) · Tutti (N)» compaiono solo
+  // se c'è almeno un consigliato e non si è scelto un «Cosa?» o scritto una ricerca; altrimenti la mappa è quella di sempre.
+  if (logged) mountHostBar(map.getContainer());
+  let REC = [], REC_OFF = false, REC_INT = new Set(), recUI = null, recKey = "";
+  const recBar = document.createElement("div"); recBar.className = "recbar"; recBar.hidden = true; recBar.setAttribute("role", "toolbar"); recBar.setAttribute("aria-label", "Consigliati o tutti");
+  map.getContainer().appendChild(recBar);
+  function recList(){
+    if (catSel || parsed) return [];
+    const rows = EVENTS.filter(e => e.lat != null && inDay(e.when) && (!where || distKm(where, e) <= where.km))
+      .map(e => ({ id: e.id, sport: e.slug, t: e.when.getTime(), going: e.going, ugc: e.ugc, photo: !!e.photo, mine: !!e.mine, my: e.my, km: distKm(feedCenter, e), selected: e.selected, e }));
+    return recommendedEvents(rows, { logged, interests: REC_INT });
+  }
+  const recOn = () => !REC_OFF && REC.length > 0;
+  function recItem(x){
+    const e = x.row.e;
+    return { id: e.id, emoji: e.emoji, title: e.title, time: (dayKind(e.when) === "oggi" ? "" : dayLabel(e.when) + " ") + timeStr(e.when), place: e.place.split(",").slice(0, 2).join(","),
+      photo: e.photo, proof: recProof(e.going, e.free), why: recWhyTxt(x, REC_NAMES), href: "evento.html?id=" + e.id, lat: e.lat, lng: e.lng };
+  }
+  function setRec(on){ REC_OFF = !on; track("mappa_filtro", on ? "consigliati" : "tutti"); if (!on) refit = true; render(); }
+  // n: quanti eventi passano i filtri (il numero di «Tutti»). Se l'elenco dei consigliati non cambia, schede e fuoco restano dove sono.
+  function syncRec(n){
+    REC = recList();
+    const on = recOn(), key = on ? REC.map(x => x.row.id).join(",") : "";
+    recBar.hidden = !REC.length;
+    recBar.innerHTML = REC.length ? `<button type="button" class="${on ? "on" : ""}" aria-pressed="${on}" onclick="setRec(true)"><i aria-hidden="true">✓</i>Consigliati <b>(${REC.length})</b></button>` +
+      `<button type="button" class="${on ? "" : "on"}" aria-pressed="${!on}" onclick="setRec(false)">Tutti <b>(${n})</b></button>` : "";
+    document.body.classList.toggle("recmode", on);
+    if (key === recKey) return;
+    recKey = key;
+    if (recUI) { recUI.destroy(); recUI = null; }
+    if (on) recUI = mountRecommended({ map, container: map.getContainer(), items: REC.map(recItem), top: 60 });
+  }
+  if (logged) recInterestsOnce().then(s => { REC_INT = s; if (EVENTS.length) render(); }).catch(() => {});
 
   let markers = {};
   function buildMarkers(){
@@ -1114,7 +1167,9 @@
     show.classList.toggle("zero", !n);
     show.innerHTML = n ? 'Mostra <span id="fl-count">' + (n === 1 ? "1 evento" : n + " eventi") + "</span>" : "Nessun evento";
     // i pin fuori filtro spariscono (non sbiaditi); il popup di un pin che sparisce si chiude
-    const vis = new Set(evs.map(e => e.id));
+    // con «Consigliati» acceso sulla mappa restano solo i loro segnaposto (§3.32); la lista resta quella dei filtri
+    syncRec(n);
+    const vis = new Set(recOn() ? [] : evs.map(e => e.id));
     EVENTS.forEach(e => {
       const m = markers[e.id], on = vis.has(e.id);
       m.getElement().style.display = on ? "" : "none";
@@ -1194,6 +1249,7 @@
 
   // inquadra i pin visibili (solo quando cambia giorno/data; mai con la mappa nascosta su telefono)
   function fitVisible(){
+    if (recUI && recOn()) { recUI.repan(); return; }   // con i consigliati la mappa segue la scheda a fuoco
     if (!lastVisible.length) return;
     const b = new maplibregl.LngLatBounds();
     lastVisible.forEach(e => b.extend([e.lng, e.lat]));
@@ -1286,7 +1342,7 @@
   function showList(on){
     document.body.classList.toggle("showlist", on);
     cardOpen = false; syncCard(); syncPill(lastVisible.length);
-    if (!on) setTimeout(() => map.resize(), 60);
+    if (!on) setTimeout(() => { map.resize(); if (recUI && recOn()) recUI.repan(); }, 60);
   }
   function toggleMap(){ showList(!document.body.classList.contains("showlist")); }
   function syncPill(n){

@@ -146,6 +146,64 @@
   .slink{display:flex; align-items:center; gap:10px; font-size:14px; font-weight:700; padding:8px 0; background:none; border:none; cursor:pointer; font-family:var(--round); color:var(--ink); text-align:left;}
   .slink small{display:block; font-weight:500; color:var(--grey); font-size:12px;}
   .ask2{display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-weight:700; font-size:14px;}
+  /* ospiti a righe (docs/UI.md §3.30, 29/12/2026): etichette col numero, posti liberi, una riga per persona, scheda della persona, annulla */
+  .gchips{display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; margin:0 -16px; padding:2px 16px;}
+  .gchips::-webkit-scrollbar{display:none;}
+  .gchips button{flex:none; display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:0 16px; border-radius:999px; border:1.5px solid rgba(25,25,25,.12); background:#fff;
+    font-family:var(--round); font-size:15px; font-weight:700; color:var(--ink); cursor:pointer; white-space:nowrap;}
+  .gchips button i{font-style:normal; color:var(--grey); font-weight:700;}
+  .gchips button[aria-selected="true"]{background:var(--blue); border-color:var(--blue); color:#fff;}
+  .gchips button[aria-selected="true"] i{color:rgba(255,255,255,.8);}
+  .gsub{display:flex; align-items:center; gap:10px; min-height:28px;}
+  .gspots{font-size:14.5px; font-weight:700; color:var(--grey);}
+  .gspots.low{color:#B4502D;}
+  .gsel{margin-left:auto; background:none; border:none; cursor:pointer; font-family:var(--round); font-size:15px; font-weight:700; color:var(--blue); padding:8px 4px; min-height:44px;}
+  .grow{display:flex; align-items:center; gap:12px; padding:10px 12px 10px 14px; min-height:64px; cursor:pointer;}
+  .grow + .grow{border-top:1px solid rgba(25,25,25,.07);}
+  .grow:hover{background:#FAFBFF;}
+  .grow:first-child{border-radius:16px 16px 0 0;} .grow:last-child{border-radius:0 0 16px 16px;}
+  .grow:focus-visible{outline:2px solid var(--blue); outline-offset:-2px;}
+  .grow .avatar{width:42px; height:42px; font-size:15px;}
+  .grow .col{display:flex; flex-direction:column; min-width:0; flex:1; line-height:1.3;}
+  .rows .grow .n{font-weight:700; font-size:15.5px; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .rows .grow .n i{font-style:normal; font-weight:500; color:var(--grey); margin-left:4px;}
+  .grow .n .tag{margin-left:6px; vertical-align:1px;}
+  .grow .s{font-size:13.5px; color:var(--grey); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .grow .r{display:flex; gap:10px; flex-shrink:0;}
+  .gx, .gv{width:44px; height:44px; border-radius:50%; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; font-family:var(--round);}
+  .gx{background:#EEECE7; color:var(--ink);} .gv{background:var(--blue); color:#fff;}
+  .gx svg, .gv svg{width:18px; height:18px; stroke-width:2.6;}
+  .gv.off{background:#C9D3EE; cursor:default;}
+  .gck{width:26px; height:26px; border-radius:50%; border:2px solid #77777C; flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; color:transparent;}
+  .gck svg{width:14px; height:14px; stroke-width:3;}
+  .gck.on{background:var(--blue); border-color:var(--blue); color:#fff;}
+  .gfloat{position:fixed; left:50%; transform:translateX(-50%); bottom:20px; width:min(596px, calc(100% - 32px)); z-index:46; display:flex; flex-direction:column; gap:8px; align-items:stretch;}
+  @media (max-width:700px){ .gfloat{bottom:calc(78px + env(safe-area-inset-bottom));} }
+  .gfloat .warn{align-self:center; background:#fff; color:#B4502D; font-weight:700; font-size:14.5px; padding:8px 14px; border-radius:999px; box-shadow:0 2px 10px rgba(25,25,25,.12); text-align:center;}
+  .gfloat .btn{justify-content:center; min-height:52px; font-size:16px; box-shadow:0 6px 18px rgba(27,79,216,.3);}
+  .undo{display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--ink); color:#fff; border-radius:999px; padding:6px 8px 6px 22px; min-height:52px; font-weight:700; font-size:15.5px; box-shadow:0 8px 24px rgba(25,25,25,.3);}
+  .undo span{min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .undo button{background:none; border:none; color:#FFD84D; font-family:var(--round); font-weight:800; font-size:15.5px; cursor:pointer; padding:0 14px; min-height:44px;}
+  .gsheet-bg{position:fixed; inset:0; background:rgba(25,25,25,.38); z-index:60;}
+  .gsheet{position:fixed; z-index:61; left:0; right:0; bottom:0; background:var(--bg); border-radius:24px 24px 0 0; max-height:86vh; overflow-y:auto; padding:10px 18px calc(18px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:14px; box-shadow:0 -12px 40px rgba(25,25,25,.2);}
+  .gsheet .grab{width:40px; height:5px; border-radius:999px; background:rgba(25,25,25,.2); align-self:center; flex-shrink:0;}
+  @media (min-width:701px){ .gsheet{left:50%; right:auto; bottom:auto; top:50%; transform:translate(-50%,-50%); width:460px; border-radius:24px; max-height:84vh; padding:20px 22px 22px;} .gsheet .grab{display:none;} }
+  .gsheet .hd{display:flex; align-items:center; gap:14px;}
+  .gsheet .hd .avatar{width:60px; height:60px; font-size:22px;}
+  .gsheet .hd .who{flex:1; min-width:0;}
+  .gsheet .hd h2{font-family:var(--display); font-weight:800; letter-spacing:-.045em; font-size:26px; line-height:1.1; overflow-wrap:anywhere;}
+  .gsheet .hd h2 i{font-family:var(--round); font-style:normal; font-weight:500; font-size:18px; color:var(--grey); letter-spacing:0; margin-left:6px;}
+  .gsheet .hd .chips{margin-top:5px;}
+  .gsheet .rb{width:44px; height:44px; border-radius:50%; border:none; background:#fff; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; color:var(--ink); flex-shrink:0; box-shadow:0 1px 4px rgba(25,25,25,.1);}
+  .gsheet .qa2{background:#fff; border-radius:16px; padding:4px 16px;}
+  .gsheet .qa2 > div{padding:11px 0;} .gsheet .qa2 > div + div{border-top:1px solid rgba(25,25,25,.07);}
+  .gsheet .qa2 small{display:block; font-size:13px; color:var(--grey);} .gsheet .qa2 b{font-size:16px; overflow-wrap:anywhere;} .gsheet .qa2 em{font-style:italic; color:var(--grey); font-size:15px;}
+  .gsheet .qa2 a{color:var(--blue);}
+  .gsheet .xtra{display:flex; gap:8px; flex-wrap:wrap;}
+  .gsheet .ft{display:flex; gap:10px; margin-top:4px;}
+  .gsheet .ft button{flex:1; min-height:52px; border-radius:999px; border:none; cursor:pointer; font-family:var(--round); font-weight:700; font-size:16px; background:#fff; color:var(--ink); box-shadow:0 1px 4px rgba(25,25,25,.1);}
+  .gsheet .ft button.pri{background:var(--blue); color:#fff;} .gsheet .ft button.pri.off{background:#C9D3EE;}
+  .gsheet .ft button.danger{color:var(--red);}
   [hidden]{display:none !important;}
   #toast{position:fixed; left:50%; bottom:90px; transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 16px; border-radius:999px; font-size:14px; font-weight:600; opacity:0; transition:opacity .2s; pointer-events:none; z-index:50;}
   #toast.show{opacity:1;}
@@ -189,40 +247,31 @@
         <details id="d-people">
           <summary><span class="ic" style="background:#B4512F"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6"/><path d="M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.300.8 3.500 2.700 3.500 5.500"/></svg></span><span class="tx"><b>Ospiti</b><small>Chi viene, le risposte, le richieste</small></span><span class="n" id="n-people"></span><span class="chev">›</span></summary>
           <div class="in">
-            <div id="req-wrap" hidden>
-              <div class="sub2">Richieste <small id="req-n"></small></div>
-              <p class="note" style="margin:4px 0 8px">Vogliono partecipare: dì sì o no.</p>
-              <div class="plist" id="reqs"></div>
+            <!-- ospiti a righe (docs/UI.md §3.30): tre etichette col numero, posti liberi, una riga per persona -->
+            <div class="gchips" id="gchips" role="tablist" aria-label="Ospiti"></div>
+            <div class="gsub"><span class="gspots" id="g-spots" hidden></span><button class="gsel" id="g-sel" type="button" hidden onclick="toggleSelect()">Seleziona</button></div>
+            <div class="tools">
+              <input id="q" type="search" placeholder="Nome, telefono o risposta" aria-label="Cerca per nome, telefono o risposta" oninput="draw()">
+              <select id="filter" aria-label="Filtra le persone" onchange="draw()">
+                <option value="all">Tutti</option>
+                <option value="in">Entrati</option>
+                <option value="notin">Non ancora entrati</option>
+                <option value="guest">Ospiti senza account</option>
+                <option value="adm">Chi organizza</option>
+              </select>
+              <button class="ibtn" id="btn-table" aria-pressed="false" onclick="toggleTable()" title="Tabella completa" aria-label="Tabella completa">▦</button>
+              <button class="ibtn" id="btn-csv" onclick="exportCsv()" title="Scarica la lista (CSV)" aria-label="Scarica la lista">⬇︎</button>
             </div>
-            <div>
-              <div class="sub2">Chi c'è <small id="list-n"></small></div>
-              <div class="tools" style="margin-top:10px">
-                <input id="q" type="search" placeholder="Cerca per nome" oninput="draw()">
-                <select id="filter" aria-label="Filtra le persone" onchange="draw()">
-                  <option value="all">Tutti</option>
-                  <option value="in">Entrati</option>
-                  <option value="notin">Non ancora entrati</option>
-                  <option value="guest">Ospiti senza account</option>
-                  <option value="adm">Chi organizza</option>
-                </select>
-                <button class="ibtn" id="btn-table" aria-pressed="false" onclick="toggleTable()" title="Tabella completa">▦</button>
-                <button class="ibtn" onclick="exportCsv()" title="Scarica la lista (CSV)">⬇︎</button>
-              </div>
-              <div class="plist" id="list" style="margin-top:10px"></div>
-              <div class="tbl" id="table" hidden style="margin-top:10px"></div>
-              <p class="note" style="margin-top:8px"><button class="act" type="button" onclick="addGuest()" style="margin-bottom:10px">+ Aggiungi una persona senza account</button><br>Nomi, presenze e risposte li vedi solo tu. Il file scaricato si apre con Excel e Numeri.</p>
-            </div>
-            <div id="wait-wrap" hidden>
-              <div class="sub2">In lista d'attesa <small id="wait-n"></small></div>
-              <p class="note" style="margin:4px 0 8px">In ordine di arrivo. Quando si libera un posto entra chi è in cima; puoi far entrare qualcuno anche subito.</p>
-              <div class="plist" id="waits"></div>
-            </div>
+            <p class="note" id="g-hint" hidden></p>
+            <div class="plist" id="glist"></div>
+            <div class="tbl" id="table" hidden></div>
+            <p class="note"><button class="act" type="button" onclick="addGuest()" style="margin-bottom:10px">+ Aggiungi una persona senza account</button><br>Nomi, presenze e risposte li vedi solo tu. Il file scaricato si apre con Excel e Numeri.</p>
           </div>
         </details>
         <a class="rowl" id="lnk-checkin2" href="#"><span class="ic" style="background:#1F7A50"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.700 2.700L16 9.500"/></svg></span><span class="tx"><b>Presenze</b><small>Segna chi è arrivato</small></span><span class="n" id="n-in"></span><span class="chev">›</span></a>
         <details id="d-adm">
           <summary><span class="ic" style="background:#8F5812"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/></svg></span><span class="tx"><b>Co-organizzatori</b><small>Chi organizza con te</small></span><span class="n" id="n-adm"></span><span class="chev">›</span></summary>
-          <div class="in"><div id="adm-list" class="note"></div><p class="note">Per aggiungere qualcuno: in Ospiti, tocca ··· accanto al nome e scegli «Rendi collaboratore». Può dire sì alle richieste e segnare le presenze.</p></div>
+          <div class="in"><div id="adm-list" class="note"></div><p class="note">Per aggiungere qualcuno: in Ospiti, tocca la persona e scegli «Rendi collaboratore». Può dire sì alle richieste e segnare le presenze.</p></div>
         </details>
       </div>
       <div class="rows">
@@ -268,8 +317,17 @@
     </div>
   </div>
 </main>
+<!-- sopra la barra in basso: «Accetta N» in selezione, oppure la barra scura dell'annulla (4 secondi) -->
+<div class="gfloat" id="gfloat" hidden>
+  <span class="warn" id="g-acc-warn" hidden></span>
+  <button class="btn" id="g-acc-btn" type="button" hidden onclick="acceptSelected()">Accetta</button>
+  <div class="undo" id="undo" role="status" hidden><span id="undo-txt"></span><button type="button" onclick="undoPending()">Annulla</button></div>
+</div>
+<!-- scheda della persona: foglio dal basso sul telefono, finestra al centro sul computer -->
+<div class="gsheet-bg" id="gsheet-bg" hidden onclick="closeSheet()"></div>
+<div class="gsheet" id="gsheet" role="dialog" aria-modal="true" aria-labelledby="gsheet-name" hidden></div>
 <div id="toast"></div>
-<script src="app.js?v=1798113137"></script>
+<script src="app.js?v=1798537393"></script>
 <script>
   requireLogin();
   mountNav("i miei eventi", { col: 640 });
@@ -287,7 +345,7 @@
     "#8F5812":"ceramics painting", "#3F7676":"yoga", "#56721A":"gardening", "#806400":"estivo", "#B8412B":"market", "#55555A":"match singles online other",
     "#1F7A50":"hyrox cycling mtb hiking climbing skitouring gym football basketball volleyball tennis swimming surf paddling skiing snowboard skating golf bowling moto" };
   const signColor = sport => Object.keys(SIGNS).find(c => SIGNS[c].split(" ").includes(sport)) || "#55555A";
-  function openPeople(){ const d = document.getElementById("d-people"); d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  function openPeople(){ if (openReqs().length) { tab = "req"; draw(); } const d = document.getElementById("d-people"); d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); }
 
   async function load(){
     if (!id) { location.href = "miei.html"; return; }
@@ -322,6 +380,7 @@
     if (location.hash === "#scrivi") setTimeout(openMsg, 300);
     await Promise.all([loadGuests(), loadAnswers(), loadWaitlist(), loadMsgLeft(), loadAges()]);
     draw();
+    if (location.hash === "#ospiti") openPeople();   // dalla barra «il tuo evento» sulla mappa (UI.md §3.31)
   }
 
   async function loadPeople(){
@@ -346,8 +405,6 @@
     ages = {};
     if (r && r.ok) (await r.json().catch(() => [])).forEach(x => { ages[x.user_id] = x.age; });
   }
-  const ageTag = uid => ages[uid] ? `<span class="tag">${ages[uid]} anni</span>` : "";
-  const ageTxt = uid => ages[uid] ? " · " + ages[uid] + " anni" : "";
   async function loadWaitlist(){
     const r = await rpc("activity_waitlist", { p_activity_id: ev.id });
     waits = r && r.ok ? await r.json().catch(() => []) : [];
@@ -362,8 +419,9 @@
     bar.hidden = !max;
     if (max) { bar.querySelector("i").style.width = Math.min(100, Math.round(total / max * 100)) + "%"; bar.classList.toggle("full", total >= max); }
     const free = max ? Math.max(0, max - total) : null;
-    document.getElementById("waiting").hidden = !reqs.length;
-    document.getElementById("k-wait").textContent = reqs.length;
+    const open = openReqs();
+    document.getElementById("waiting").hidden = !open.length;
+    document.getElementById("k-wait").textContent = open.length;
     document.getElementById("k-free").textContent = max ? "Posti liberi: " + free + " su " + max : "";
     document.getElementById("n-people").textContent = total || "";
     document.getElementById("n-in").textContent = entered;
@@ -379,61 +437,205 @@
     const adms = going.filter(p => roleOf(p) === "admin");
     document.getElementById("n-adm").textContent = adms.length || "";
     document.getElementById("adm-list").textContent = adms.length ? adms.map(p => p.display_name || "Qualcuno").join(", ") : "Per ora gestisci da solo.";
-    // richieste
-    document.getElementById("req-wrap").hidden = !reqs.length;
-    document.getElementById("req-n").textContent = reqs.length ? "(" + reqs.length + ")" : "";
-    document.getElementById("reqs").innerHTML = reqs.map(p =>
-      `<div class="person" id="req-${p.user_id}">${avatarOf(p.avatar_url, p.display_name)}<span class="col"><span class="n">${esc(p.display_name || "Qualcuno")}${ageTxt(p.user_id)}</span>${reqAnsHtml(p.user_id)}</span>` +
-      `<span class="r"><button class="act" onclick="msgOne('${p.user_id}')">Scrivi</button><button class="act" onclick="respond('${p.user_id}', false)">No</button><button class="act on" onclick="respond('${p.user_id}', true)">Sì</button></span></div>`).join("");
-    // lista
+    drawGuests(total, entered);
+  }
+
+  // ── ospiti a righe (docs/UI.md §3.30). Le regole (riga delle risposte, posti liberi, «Accetta N») stanno in app.js ──
+  let tab = null, selecting = false, pending = null, sheetKey = null, sheetFrom = null;
+  const picked = new Set();
+  const NOSPOT = "È pieno. Aumenta i posti, oppure togli qualcuno.";
+  const IC_X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>', IC_V = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const IC_MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 6h17v12h-17z"/><path d="M4 6.500l8 6.500 8-6.500"/></svg>';
+  // chi ha appena ricevuto un sì o un no sparisce subito dalla lista; un sì in sospeso occupa già un posto
+  const openReqs = () => reqs.filter(p => !(pending && pending.uid === p.user_id));
+  const freeNow = () => spotsLeft(ev.max_participants, going.length + guests.length + (pending && pending.ok ? 1 : 0));
+  // le risposte nell'ordine delle domande (più quelle a domande tolte dopo), per la riga sotto il nome
+  function givenBy(uid){
+    const list = answers[uid] || [], used = new Set();
+    const out = questions.map(qq => { const a = list.find(x => x.question_id === qq.id || x.prompt === qq.prompt); if (a) used.add(a); return a ? a.answer : ""; });
+    return out.concat(list.filter(a => !used.has(a)).map(a => a.answer));
+  }
+  const summaryOf = uid => answerSummary(givenBy(uid)) || "Niente da segnalare";
+  function setTab(t){ tab = t; selecting = false; picked.clear(); draw(); }
+  function toggleSelect(){ selecting = !selecting; picked.clear(); draw(); }
+  // le persone dell'etichetta scelta, già filtrate dalla ricerca (nome, telefono o risposta: vale anche per le richieste)
+  function rowsOf(t){
     const q = document.getElementById("q").value.trim().toLowerCase(), f = document.getElementById("filter").value;
-    const people = going.map(p => ({ kind: "user", id: p.user_id, name: p.display_name || "Qualcuno", avatar: p.avatar_url, in: !!p.checked_in, role: roleTxt(p), rk: roleOf(p), p }))
-      .concat(guests.map(g => ({ kind: "guest", id: g.id, name: g.name, avatar: null, in: !!g.checked_in_at, role: "ospite" + (g.added_by_name ? " di " + g.added_by_name : ""), rk: "guest", g })))
-      .filter(x => !q || x.name.toLowerCase().includes(q))
-      .filter(x => f === "all" || (f === "in" && x.in) || (f === "notin" && !x.in) || (f === "guest" && x.kind === "guest") || (f === "adm" && (x.rk === "host" || x.rk === "admin" || x.rk === "opened")));
+    if (t === "req") return openReqs().filter(p => matchesGuest(q, p.display_name || "Qualcuno", answers[p.user_id]))
+      .map(p => ({ key: "u:" + p.user_id, kind: "req", id: p.user_id, name: p.display_name || "Qualcuno", avatar: p.avatar_url, age: ages[p.user_id], sub: summaryOf(p.user_id) }));
+    if (t === "wait") return waits.filter(w => matchesGuest(q, w.display_name || "Qualcuno", answers[w.user_id]))
+      .map(w => ({ key: "u:" + w.user_id, kind: "wait", id: w.user_id, name: w.display_name || "Qualcuno", avatar: w.avatar_url, age: ages[w.user_id], sub: summaryOf(w.user_id), tag: `<span class="tag wait">${ordinal(w.position)} in fila</span>` }));
     const order = { host: 0, opened: 0, admin: 1 };
-    people.sort((a, b) => (order[a.rk] ?? 2) - (order[b.rk] ?? 2) || a.name.localeCompare(b.name, "it"));
-    document.getElementById("list-n").textContent = entered + (entered === 1 ? " presente" : " presenti") + " · " + total + " in lista";
-    const list = document.getElementById("list"), tbl = document.getElementById("table");
-    list.hidden = tableMode; tbl.hidden = !tableMode;
-    if (!people.length) { list.innerHTML = '<div class="empty">' + (q || f !== "all" ? "Nessuno con questi filtri." : "Nessun iscritto per ora. Condividi il link!") + "</div>"; tbl.innerHTML = ""; return; }
-    list.innerHTML = people.map(x => {
-      const status = x.rk === "host" ? '<span class="tag adm">organizza</span>' : x.rk === "opened" ? '<span class="tag adm">ha aperto l\'evento</span>' : x.rk === "guest" ? '<span class="tag">' + esc(x.role) + '</span>' : '<span class="tag ok">Ci va</span>';
-      const chips = status + (x.kind === "user" ? ageTag(x.id) : "") + (x.rk === "admin" ? '<span class="tag adm">collaboratore ✓</span>' : "");
-      const items = [];
-      if (x.kind === "user" && x.rk !== "host" && x.rk !== "opened" && x.id !== myUid()) items.push(`<button onclick="msgOne('${x.id}')">Scrivi</button>`);
-      if (x.kind === "user" && ev.is_mine && x.rk !== "host" && x.rk !== "opened") items.push(`<button onclick="setAdmin('${x.id}', ${x.rk === "admin" ? "false" : "true"})">${x.rk === "admin" ? "Non più collaboratore" : "Rendi collaboratore"}</button>`);
-      if (x.kind === "user" && x.rk !== "host" && x.rk !== "opened" && (ev.is_mine || x.rk !== "admin") && canMoveBack()) items.push(`<button onclick="moveBack('${x.id}')">Rimetti in attesa</button>`);
-      if (x.kind === "user" && ev.is_mine && x.rk !== "host") items.push(`<button class="danger" onclick="removeUser('${x.id}')">Togli dall'evento</button>`);
-      if (x.kind === "guest") items.push(`<button class="danger" onclick="removeGuest('${x.id}')">Togli dall'evento</button>`);
-      const present = `<button class="act${x.in ? " on" : ""}" onclick="togglePresent('${x.kind}','${x.id}', ${x.in ? "false" : "true"})">${x.in ? "Presente ✓" : "Presente"}</button>`;
-      const more = items.length ? `<span class="more"><button type="button" aria-label="Altro" aria-expanded="false" onclick="toggleMenu(this)">···</button><div class="menu">${items.join("")}</div></span>` : "";
-      return `<div class="person">${avatarOf(x.avatar, x.name)}<span class="col"><span class="n">${esc(x.name)}</span><span class="chips">${chips}</span>${x.kind === "user" ? ansHtml(x.id) : ""}</span><span class="r">${present}${more}</span></div>`;
-    }).join("");
-    // tabella completa: una colonna per domanda
-    tbl.innerHTML = `<table><thead><tr><th>Nome</th><th>Età</th><th>Stato</th><th>Ruolo</th>${questions.map(qq => `<th>${esc(qq.prompt)}</th>`).join("")}</tr></thead><tbody>` +
-      people.map(x => `<tr><td><b>${esc(x.name)}</b></td><td>${x.kind === "user" ? ages[x.id] || "" : ""}</td><td>${x.in ? "entrato" : "ci va"}</td><td>${esc(x.role)}</td>${questions.map(qq => `<td>${x.kind === "user" ? esc(answerTo(x.id, qq)) : ""}</td>`).join("")}</tr>`).join("") + "</tbody></table>";
-    // lista d'attesa
-    document.getElementById("wait-wrap").hidden = !waits.length;
-    document.getElementById("wait-n").textContent = waits.length ? "(" + waits.length + ")" : "";
-    document.getElementById("waits").innerHTML = waits.map(w =>
-      `<div class="person">${avatarOf(w.avatar_url, w.display_name)}<span class="col"><span class="n">${esc(w.display_name || "Qualcuno")}</span><span class="chips"><span class="tag wait">${ordinal(w.position)} in fila</span>${ageTag(w.user_id)}</span></span>` +
-      `<span class="r"><button class="act" onclick="msgOne('${w.user_id}')">Scrivi</button><button class="act on" onclick="promote('${w.user_id}')">Fai entrare</button></span></div>`).join("");
+    return going.map(p => ({ key: "u:" + p.user_id, kind: "user", id: p.user_id, name: p.display_name || "Qualcuno", avatar: p.avatar_url, age: ages[p.user_id], in: !!p.checked_in, role: roleTxt(p), rk: roleOf(p), sub: summaryOf(p.user_id), p }))
+      .concat(guests.map(g => ({ key: "g:" + g.id, kind: "guest", id: g.id, name: g.name, avatar: null, in: !!g.checked_in_at, role: "ospite" + (g.added_by_name ? " di " + g.added_by_name : ""), rk: "guest", sub: "Senza account" + (g.added_by_name ? " · l'ha aggiunto " + g.added_by_name : ""), g })))
+      .filter(x => matchesGuest(q, x.name, x.kind === "user" ? answers[x.id] : []))
+      .filter(x => f === "all" || (f === "in" && x.in) || (f === "notin" && !x.in) || (f === "guest" && x.kind === "guest") || (f === "adm" && (x.rk === "host" || x.rk === "admin" || x.rk === "opened")))
+      .sort((a, b) => (order[a.rk] ?? 2) - (order[b.rk] ?? 2) || a.name.localeCompare(b.name, "it"))
+      .map(x => ({ ...x, tag: (x.rk === "host" ? '<span class="tag adm">organizza</span>' : x.rk === "opened" ? '<span class="tag adm">ha aperto l\'evento</span>' : x.rk === "admin" ? '<span class="tag adm">collaboratore</span>' : "") + (x.in ? '<span class="tag in">Entrato</span>' : "") }));
+  }
+  function drawGuests(total, entered){
+    const open = openReqs(), free = freeNow();
+    if (!tab) tab = open.length ? "req" : "going";
+    if (tab !== "req") { selecting = false; picked.clear(); }
+    [...picked].forEach(uid => { if (!open.some(p => p.user_id === uid)) picked.delete(uid); });
+    document.getElementById("gchips").innerHTML = [["req", "Da approvare", open.length], ["going", "Ci vanno", total], ["wait", "In attesa", waits.length]]
+      .map(([k, l, n]) => `<button type="button" role="tab" aria-selected="${k === tab}" onclick="setTab('${k}')">${l} <i>${n}</i></button>`).join("");
+    // i posti liberi stanno sotto «Da approvare»; niente riga se l'evento non ha un tetto
+    const sp = document.getElementById("g-spots");
+    sp.hidden = !(tab === "req" && free != null);
+    if (free != null) { sp.textContent = spotsLeftTxt(free); sp.classList.toggle("low", free <= 1); }
+    const sel = document.getElementById("g-sel");
+    sel.hidden = !(tab === "req" && open.length); sel.textContent = selecting ? "Fine" : "Seleziona";
+    const isGoing = tab === "going";
+    ["filter", "btn-table", "btn-csv"].forEach(k => { document.getElementById(k).hidden = !isGoing; });
+    const hint = document.getElementById("g-hint");
+    hint.hidden = tab === "req";
+    hint.textContent = isGoing ? entered + (entered === 1 ? " presente" : " presenti") + " su " + total : "In ordine di arrivo. Quando si libera un posto entra chi è in cima; puoi far entrare qualcuno anche subito.";
+    const q = document.getElementById("q").value.trim(), f = document.getElementById("filter").value;
+    const rows = rowsOf(tab), list = document.getElementById("glist"), tbl = document.getElementById("table");
+    const asTable = isGoing && tableMode;
+    list.hidden = asTable; tbl.hidden = !asTable;
+    const full = free === 0;
+    list.innerHTML = rows.length ? rows.map(x => {
+      const who = esc(x.name);
+      const acts = x.kind === "req" && !selecting ? `<span class="r"><button type="button" class="gx" data-act="no" aria-label="No a ${who}">${IC_X}</button><button type="button" class="gv${full ? " off" : ""}" data-act="yes" aria-label="Sì a ${who}"${full ? ' aria-disabled="true"' : ""}>${IC_V}</button></span>` : "";
+      const ck = x.kind === "req" && selecting ? `<span class="gck${picked.has(x.id) ? " on" : ""}" aria-hidden="true">${IC_V}</span>` : "";
+      return `<div class="grow" role="button" tabindex="0" data-key="${esc(x.key)}"${ck ? ` aria-pressed="${picked.has(x.id)}"` : ""}>${ck}${avatarOf(x.avatar, x.name)}` +
+        `<span class="col"><span class="n">${who}${x.age ? `<i>${x.age}</i>` : ""}${x.tag || ""}</span><span class="s">${esc(x.sub)}</span></span>${acts}</div>`;
+    }).join("") : '<div class="empty">' + (q || (isGoing && f !== "all") ? "Nessuno con questa ricerca." : tab === "req" ? "Nessuna richiesta da approvare." : tab === "wait" ? "Nessuno in lista d'attesa." : "Nessun iscritto per ora. Condividi il link!") + "</div>";
+    // tabella completa: una colonna per domanda (solo in «Ci vanno»)
+    tbl.innerHTML = asTable && rows.length ? `<table><thead><tr><th>Nome</th><th>Età</th><th>Stato</th><th>Ruolo</th>${questions.map(qq => `<th>${esc(qq.prompt)}</th>`).join("")}</tr></thead><tbody>` +
+      rows.map(x => `<tr><td><b>${esc(x.name)}</b></td><td>${x.kind === "user" ? ages[x.id] || "" : ""}</td><td>${x.in ? "entrato" : "ci va"}</td><td>${esc(x.role)}</td>${questions.map(qq => `<td>${x.kind === "user" ? esc(answerTo(x.id, qq)) : ""}</td>`).join("")}</tr>`).join("") + "</tbody></table>" : "";
+    // in basso: «Accetta N» mentre si seleziona, altrimenti la barra dell'annulla
+    const n = picked.size, btn = document.getElementById("g-acc-btn"), warn = document.getElementById("g-acc-warn"), undo = document.getElementById("undo");
+    const picking = tab === "req" && selecting;
+    btn.hidden = !picking; btn.textContent = n ? "Accetta " + n : "Accetta"; btn.disabled = !canAcceptMany(n, free);
+    warn.hidden = !(picking && n > 0 && free != null && n > free); if (!warn.hidden) warn.textContent = tooManyTxt(n, free);
+    undo.hidden = picking || !pending; if (pending) document.getElementById("undo-txt").textContent = (pending.ok ? "Sì a " : "No a ") + pending.name;
+    document.getElementById("gfloat").hidden = btn.hidden && undo.hidden;
+    if (sheetKey) drawSheet();
+  }
+  // un tocco sulla riga apre la scheda della persona; ✕ e ✓ rispondono subito; in selezione la riga mette o toglie la spunta
+  document.getElementById("glist").addEventListener("click", e => {
+    const row = e.target.closest(".grow"); if (!row) return;
+    const key = row.dataset.key, act = e.target.closest("[data-act]");
+    if (act) { answer(key.slice(2), act.dataset.act === "yes"); return; }
+    if (tab === "req" && selecting) { const uid = key.slice(2); picked.has(uid) ? picked.delete(uid) : picked.add(uid); draw(); return; }
+    openSheet(key, row);
+  });
+  document.getElementById("glist").addEventListener("keydown", e => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("grow")) { e.preventDefault(); e.target.click(); }
+  });
+
+  // ── sì e no con l'annulla: la riga sparisce, per 4 secondi si può tornare indietro, poi parte la risposta.
+  // Se si lascia la pagina (o la si mette in secondo piano) parte subito: non si perde mai. ──
+  function answer(uid, ok){
+    const p = reqs.find(x => x.user_id === uid); if (!p || (pending && pending.uid === uid)) return;
+    if (ok && freeNow() === 0) { toast(NOSPOT); return; }
+    commitPending();   // una risposta ancora in sospeso parte adesso
+    pending = { uid, ok, name: p.display_name || "Qualcuno", timer: setTimeout(() => commitPending(), 4000) };
+    closeSheet(); draw();
+  }
+  function undoPending(){ if (!pending) return; clearTimeout(pending.timer); pending = null; draw(); }
+  async function commitPending(leaving){
+    const p = pending; if (!p) return;
+    clearTimeout(p.timer); pending = null;
+    reqs = reqs.filter(x => x.user_id !== p.uid);
+    draw();
+    const r = await rpc("respond_to_request", { p_activity_id: ev.id, p_user_id: p.uid, p_approve: p.ok }, true, !!leaving);
+    if (!(r && r.ok)) {
+      const b = r ? await r.json().catch(() => ({})) : {};
+      toast((b.message || "").includes("activity_full") ? "Posti finiti: " + p.name + " resta da approvare. " + NOSPOT : "Non ha funzionato per " + p.name + ", riprova.");
+    }
+    await refresh();
+  }
+  addEventListener("pagehide", () => { commitPending(true); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) commitPending(true); });
+  // «Accetta N»: tutte le persone scelte, una dopo l'altra; spento se sono più dei posti liberi
+  async function acceptSelected(){
+    await commitPending();
+    const ids = openReqs().filter(p => picked.has(p.user_id)).map(p => p.user_id);
+    if (!canAcceptMany(ids.length, freeNow())) { draw(); return; }
+    const btn = document.getElementById("g-acc-btn"); btn.disabled = true; btn.textContent = "Un attimo…";
+    let done = 0, code = "";
+    for (const uid of ids) {
+      const r = await rpc("respond_to_request", { p_activity_id: ev.id, p_user_id: uid, p_approve: true });
+      if (r && r.ok) { done++; continue; }
+      code = r ? ((await r.json().catch(() => ({}))).message || "x") : "x"; break;
+    }
+    selecting = false; picked.clear(); track("accept_many");
+    const ok = done === 1 ? "1 persona partecipa" : done + " persone partecipano";
+    toast(!code ? "Fatto: " + ok + "." : (done ? ok + ", poi " : "") + (code.includes("activity_full") ? NOSPOT.toLowerCase() : "non ha funzionato: riprova."));
+    await refresh();
+  }
+
+  // ── scheda della persona: tutte le domande con le risposte e le azioni di sempre (nessuna RPC nuova) ──
+  function personOf(key){
+    const id = key.slice(2);
+    if (key[0] === "g") { const g = guests.find(x => x.id === id); return g ? { kind: "guest", id, name: g.name, in: !!g.checked_in_at, g } : null; }
+    const r = openReqs().find(x => x.user_id === id); if (r) return { kind: "req", id, name: r.display_name || "Qualcuno", avatar: r.avatar_url };
+    const p = going.find(x => x.user_id === id); if (p) return { kind: "user", id, name: p.display_name || "Qualcuno", avatar: p.avatar_url, in: !!p.checked_in, rk: roleOf(p), role: roleTxt(p) };
+    const w = waits.find(x => x.user_id === id); if (w) return { kind: "wait", id, name: w.display_name || "Qualcuno", avatar: w.avatar_url, pos: w.position };
+    return null;
+  }
+  function openSheet(key, from){
+    sheetKey = key; sheetFrom = from || null; drawSheet();
+    const sh = document.getElementById("gsheet"); if (sh.hidden) return;
+    const x = sh.querySelector(".rb.x"); if (x) x.focus({ preventScroll: true });
+  }
+  function closeSheet(){
+    if (!sheetKey) return;
+    const key = sheetKey; sheetKey = null;
+    document.getElementById("gsheet").hidden = true; document.getElementById("gsheet-bg").hidden = true;
+    const row = [...document.querySelectorAll("#glist .grow")].find(r => r.dataset.key === key);
+    if (row) row.focus({ preventScroll: true });
+  }
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && sheetKey) closeSheet(); });
+  function drawSheet(){
+    const x = sheetKey && personOf(sheetKey), sh = document.getElementById("gsheet");
+    if (!x) { sheetKey = null; sh.hidden = true; document.getElementById("gsheet-bg").hidden = true; return; }
+    const isUser = x.kind !== "guest", me = x.id === myUid(), boss = x.rk === "host" || x.rk === "opened";
+    const tags = (x.kind === "wait" ? `<span class="tag wait">${ordinal(x.pos)} in fila</span>` : "") + (x.kind === "guest" ? '<span class="tag">senza account</span>' : "") +
+      (x.rk === "host" ? '<span class="tag adm">organizza</span>' : x.rk === "opened" ? '<span class="tag adm">ha aperto l\'evento</span>' : x.rk === "admin" ? '<span class="tag adm">collaboratore</span>' : "") + (x.in ? '<span class="tag in">Entrato</span>' : "");
+    // tutte le domande, anche quelle senza risposta; in coda le risposte a domande tolte dopo
+    let qa = "";
+    if (isUser) {
+      const list = answers[x.id] || [], used = new Set();
+      const items = questions.map(qq => { const a = list.find(y => y.question_id === qq.id || y.prompt === qq.prompt); if (a) used.add(a); return [qq.prompt, a ? a.answer : ""]; })
+        .concat(list.filter(a => !used.has(a)).map(a => [a.prompt, a.answer]));
+      qa = items.length ? '<div class="qa2">' + items.map(([q, a]) => `<div><small>${esc(q)}</small>${a ? "<b>" + answerHtml(q, a) + "</b>" : "<em>Non ha risposto</em>"}</div>`).join("") + "</div>"
+        : '<p class="note">Per questo evento non hai fatto domande.</p>';
+    } else qa = `<p class="note">${x.g.added_by_name ? "L'ha aggiunto " + esc(x.g.added_by_name) + ". " : ""}Non ha un account: niente risposte e niente email.</p>`;
+    const xtra = [];
+    if (x.kind === "user" || x.kind === "guest") xtra.push(`<button type="button" class="act${x.in ? " on" : ""}" onclick="togglePresent('${x.kind}','${x.id}', ${x.in ? "false" : "true"})">${x.in ? "Presente ✓" : "Segna presente"}</button>`);
+    if (x.kind === "user" && ev.is_mine && !boss) xtra.push(`<button type="button" class="act" onclick="setAdmin('${x.id}', ${x.rk === "admin" ? "false" : "true"})">${x.rk === "admin" ? "Non più collaboratore" : "Rendi collaboratore"}</button>`);
+    const ft = [];
+    if (x.kind === "req") {
+      const full = freeNow() === 0;
+      ft.push(`<button type="button" onclick="answer('${x.id}', false)">Non stavolta</button>`, `<button type="button" class="pri${full ? " off" : ""}"${full ? ' aria-disabled="true"' : ""} onclick="answer('${x.id}', true)">Accetta</button>`);
+    } else if (x.kind === "wait") ft.push(`<button type="button" class="pri" onclick="promote('${x.id}')">Fai entrare</button>`);
+    else if (x.kind === "guest") ft.push(`<button type="button" class="danger" onclick="removeGuest('${x.id}')">Togli</button>`);
+    else {
+      if (!boss && (ev.is_mine || x.rk !== "admin") && canMoveBack()) ft.push(`<button type="button" onclick="moveBack('${x.id}')">Rimetti in attesa</button>`);
+      if (ev.is_mine && x.rk !== "host") ft.push(`<button type="button" class="danger" onclick="removeUser('${x.id}')">Togli</button>`);
+    }
+    const write = isUser && !me && !boss ? `<button type="button" class="rb" aria-label="Scrivi a ${esc(x.name)}" title="Scrivi" onclick="closeSheet(); msgOne('${x.id}')">${IC_MAIL}</button>` : "";
+    sh.innerHTML = `<div class="grab" aria-hidden="true"></div>
+      <div class="hd">${avatarOf(x.avatar, x.name)}<div class="who"><h2 id="gsheet-name">${esc(x.name)}${isUser && ages[x.id] ? `<i>${ages[x.id]}</i>` : ""}</h2>${tags ? `<div class="chips">${tags}</div>` : ""}</div>
+        ${write}<button type="button" class="rb x" aria-label="Chiudi" onclick="closeSheet()">${IC_X}</button></div>
+      ${qa}${xtra.length ? `<div class="xtra">${xtra.join("")}</div>` : ""}${ft.length ? `<div class="ft">${ft.join("")}</div>` : ""}`;
+    sh.hidden = false; document.getElementById("gsheet-bg").hidden = false;
+  }
+  // cerca nel nome e nelle risposte; un numero si trova comunque sia scritto (UI.md §3.21)
+  function matchesGuest(q, name, given){
+    if (!q) return true;
+    const plain = s => String(s || "").normalize("NFD").replace(/\p{Mn}/gu, "").toLowerCase();
+    const texts = [name].concat((given || []).map(a => a.answer));
+    if (texts.some(t => plain(t).includes(plain(q)))) return true;
+    const digits = q.replace(/\D/g, "");
+    return /^[\d\s+\-./()]+$/.test(q) && digits.length >= 3 && texts.some(t => String(t || "").replace(/\D/g, "").includes(digits));
   }
   function answerTo(uid, qq){ const a = (answers[uid] || []).find(x => x.question_id === qq.id || x.prompt === qq.prompt); return a ? a.answer : ""; }
-  function reqAnsHtml(uid){
-    if (!questions.length) return ansHtml(uid);
-    if (!questions.some(qq => answerTo(uid, qq))) return `<span class="ans"><i>Non ha ancora risposto alle domande</i></span>`;
-    return questions.map(qq => { const a = answerTo(uid, qq); return `<span class="ans">${esc(qq.prompt)}: ${a ? "<b>" + answerHtml(qq.prompt, a) + "</b>" : "<i>non ha risposto</i>"}</span>`; }).join("");
-  }
-  function ansHtml(uid){ const list = answers[uid] || []; return list.length ? list.map(a => `<span class="ans">${esc(a.prompt)}: <b>${answerHtml(a.prompt, a.answer)}</b></span>`).join("") : ""; }
-  function closeMenus(except){ document.querySelectorAll(".more > button[aria-expanded=\"true\"]").forEach(b => { if (b !== except) { b.setAttribute("aria-expanded", "false"); b.nextElementSibling.dataset.open = "false"; } }); }
-  function toggleMenu(btn){
-    const open = btn.getAttribute("aria-expanded") === "true", menu = btn.nextElementSibling; closeMenus(btn);
-    btn.setAttribute("aria-expanded", String(!open)); menu.dataset.open = String(!open);
-    if (!open) menu.classList.toggle("up", btn.getBoundingClientRect().bottom + menu.offsetHeight + 90 > window.innerHeight);
-  }
-  document.addEventListener("click", e => { if (!e.target.closest(".more")) closeMenus(); });
   function toggleTable(){ tableMode = !tableMode; document.getElementById("btn-table").setAttribute("aria-pressed", String(tableMode)); draw(); }
 
   // scarica la lista: CSV con nome, stato, ruolo e una colonna per domanda (si apre con Excel e Numeri)
@@ -493,12 +695,6 @@
     const code = r ? ((await r.json().catch(() => ({}))).message || "") : "";
     toast(code.includes("activity_full") ? "Posti finiti: aumenta i posti da Modifica." : code.includes("too_many_guests") ? "Puoi aggiungere al massimo 20 persone." : "Non ha funzionato, riprova.");
   }
-  async function respond(uid, ok){
-    const r = await rpc("respond_to_request", { p_activity_id: ev.id, p_user_id: uid, p_approve: ok });
-    if (r && r.ok) { toast(ok ? "Fatto, partecipa." : "Ok, non partecipa."); await refresh(); return; }
-    const b = r ? await r.json().catch(() => ({})) : {};
-    toast((b.message || "").includes("activity_full") ? "Posti finiti. Per accettare altre persone aumenta i posti da Modifica." : "Non ha funzionato, riprova.");
-  }
   async function promote(uid){
     const r = await rpc("promote_from_waitlist", { p_activity_id: ev.id, p_user_id: uid });
     if (r && r.ok) { toast("Fatto, è dentro."); await refresh(); } else toast("Non ha funzionato: forse è pieno.");
@@ -524,7 +720,7 @@
     document.getElementById("msg-to").hidden = !!uid;
     document.getElementById("msg-one").hidden = !uid;
     if (uid) document.getElementById("msg-one-name").textContent = "A: " + msgName(uid);
-    closeMenus(); msgSync();
+    msgSync();
     if (uid) document.getElementById("d-msg").open = true;
     if (uid) { document.getElementById("d-msg").scrollIntoView({ behavior: "smooth", block: "start" }); document.getElementById("msg-text").focus({ preventScroll: true }); }
   }
