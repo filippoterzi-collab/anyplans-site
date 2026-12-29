@@ -15,19 +15,22 @@ let session = null;
 // Serve quando si arriva da un link vecchio /<citta>/<slug>: il router di 404.html manda a
 // evento.html?slug=…&city=…, e l'evento va cercato intorno a QUELLA citta, non a Bergamo.
 const CITTA_CENTRI = { milano: [45.4642, 9.19], bergamo: [45.698, 9.67], torino: [45.0703, 7.6869], roma: [41.9028, 12.4964], bologna: [44.4949, 11.3426], brescia: [45.5416, 10.2118], napoli: [40.8518, 14.2681], verona: [45.4384, 10.9916], padova: [45.4064, 11.8768], varese: [45.8206, 8.8251], firenze: [43.7696, 11.2558], genova: [44.4056, 8.9463], bari: [41.1171, 16.8719], perugia: [43.1107, 12.3908], parma: [44.8015, 10.3279], cagliari: [39.2238, 9.1217], palermo: [38.1157, 13.3615], trieste: [45.6495, 13.7768], trento: [46.0748, 11.1217], pescara: [42.4618, 14.2161], catania: [37.5079, 15.083], ravenna: [44.4184, 12.2035], udine: [46.0711, 13.2346], rimini: [44.0678, 12.5695], bolzano: [46.4983, 11.3548], pisa: [43.7228, 10.4017], taranto: [40.4644, 17.247], salerno: [40.6824, 14.7681], lecce: [40.3515, 18.175] };
+// signup: true = piattaforma dove ci si iscrive o si prende il biglietto: nella pagina evento il suo bottone prende il posto
+// di "Ci sono" (UI.md §4 regola 7, 29/12/2026). Senza = un programma da leggere: resta "Ci sono" + bottone della fonte.
+// Le fonti ricavate dal dominio (extSourceFor) non sono mai signup.
 const EXT_SOURCES = [
-  { rx: /^https:\/\/(app\.)?playtomic\.com\//, name: "Playtomic", how: "Posto e pagamento si prendono su Playtomic, dal club." },
-  { rx: /^https:\/\/(www\.)?comehome\.fun\//, name: "comehome", how: "Posto e accredito si prendono su comehome, dall'host: l'indirizzo esatto lo vedi lì dopo l'iscrizione." },
-  { rx: /^https:\/\/(www\.)?weroad\.(it|com)\/wemeet\//, name: "WeMeet", how: "Posto e pagamento si prendono su WeMeet (WeRoad), dal coordinatore." },
-  { rx: /^https:\/\/(www\.)?meeters\.org\//, name: "Meeters", how: "Ci si iscrive su Meeters, dove l'evento è proposto da un membro della community." },
-  { rx: /^https:\/\/(www\.)?tabloapp\.com\//, name: "Tablo", how: "Ci si unisce al tavolo nell'app Tablo (dal loro sito scarichi l'app): al ristorante ognuno paga il suo." },
-  { rx: /^https:\/\/(www\.)?(lu\.ma|luma\.com)\//, name: "Luma", how: "Ci si registra su Luma, sulla pagina dell'evento della community che lo organizza." },
-  { rx: /^https:\/\/(www\.)?eventbrite\.(it|com|co\.uk)\//, name: "Eventbrite", cta: "Biglietti su Eventbrite →", how: "Il biglietto si prende su Eventbrite, dalla pagina di chi organizza: orari e prezzo sono lì." },
-  { rx: /^https:\/\/(www\.)?play2match\.it\//, name: "play2match", how: "Ci si iscrive su play2match da soli: le squadre le fanno loro, miste ed equilibrate, e dopo la partita c'è il terzo tempo." },
-  { rx: /^https:\/\/share\.nomadtable\.app\//, name: "Nomadtable", cta: "Join chat su Nomadtable →", how: "L'evento vive nella chat di nomadtable: con \"Join chat\" entri nell'app e lì si decidono ora e posto." },
+  { rx: /^https:\/\/(app\.)?playtomic\.com\//, name: "Playtomic", signup: true, how: "Posto e pagamento si prendono su Playtomic, dal club." },
+  { rx: /^https:\/\/(www\.)?comehome\.fun\//, name: "comehome", signup: true, how: "Posto e accredito si prendono su comehome, dall'host: l'indirizzo esatto lo vedi lì dopo l'iscrizione." },
+  { rx: /^https:\/\/(www\.)?weroad\.(it|com)\/wemeet\//, name: "WeMeet", signup: true, how: "Posto e pagamento si prendono su WeMeet (WeRoad), dal coordinatore." },
+  { rx: /^https:\/\/(www\.)?meeters\.org\//, name: "Meeters", signup: true, how: "Ci si iscrive su Meeters, dove l'evento è proposto da un membro della community." },
+  { rx: /^https:\/\/(www\.)?tabloapp\.com\//, name: "Tablo", signup: true, how: "Ci si unisce al tavolo nell'app Tablo (dal loro sito scarichi l'app): al ristorante ognuno paga il suo." },
+  { rx: /^https:\/\/(www\.)?(lu\.ma|luma\.com)\//, name: "Luma", signup: true, how: "Ci si registra su Luma, sulla pagina dell'evento della community che lo organizza." },
+  { rx: /^https:\/\/(www\.)?eventbrite\.(it|com|co\.uk)\//, name: "Eventbrite", signup: true, cta: "Biglietti su Eventbrite →", how: "Il biglietto si prende su Eventbrite, dalla pagina di chi organizza: orari e prezzo sono lì." },
+  { rx: /^https:\/\/(www\.)?play2match\.it\//, name: "play2match", signup: true, how: "Ci si iscrive su play2match da soli: le squadre le fanno loro, miste ed equilibrate, e dopo la partita c'è il terzo tempo." },
+  { rx: /^https:\/\/share\.nomadtable\.app\//, name: "Nomadtable", signup: true, cta: "Join chat su Nomadtable →", how: "L'evento vive nella chat di nomadtable: con \"Join chat\" entri nell'app e lì si decidono ora e posto." },
   { rx: /^https:\/\/(www\.)?allevents\.in\//, name: "AllEvents", cta: "Dettagli su AllEvents →", how: "L'evento è pubblicato su AllEvents: lì trovi i dettagli di chi organizza e, se servono, i biglietti." },
-  { rx: /^https:\/\/(site\.)?fourvenues\.com\//, name: "Fourvenues", cta: "Lista e biglietti su Fourvenues →", how: "Lista e biglietti si prendono su Fourvenues, dal locale." },
-  { rx: /^https:\/\/(www\.)?choruslife\.com\//, name: "ChorusLife", cta: "Biglietti su ChorusLife →", how: "Biglietti e dettagli sono sul sito di ChorusLife." },
+  { rx: /^https:\/\/(site\.)?fourvenues\.com\//, name: "Fourvenues", signup: true, cta: "Lista e biglietti su Fourvenues →", how: "Lista e biglietti si prendono su Fourvenues, dal locale." },
+  { rx: /^https:\/\/(www\.)?choruslife\.com\//, name: "ChorusLife", signup: true, cta: "Biglietti su ChorusLife →", how: "Biglietti e dettagli sono sul sito di ChorusLife." },
   { rx: /^https:\/\/(www\.)?eventi\.bergamo\.it\//, name: "eventi.bergamo.it", cta: "Programma su eventi.bergamo.it →", how: "L'evento è pubblicato su eventi.bergamo.it: programma, orari e contatti sono lì." },
   { rx: /^https:\/\/(www\.)?berghinfest\.it\//, name: "Berghinfest", cta: "Programma su Berghinfest →", how: "La festa è pubblicata su Berghinfest: programma e orari sono lì." },
   { rx: /^https:\/\/(www\.)?panesalamina\.com\//, name: "Pane & Salamina", cta: "Programma su Pane & Salamina →", how: "La festa è pubblicata su Pane & Salamina: programma, orari e contatti sono lì." },
@@ -960,6 +963,15 @@ function recWhyTxt(x, names){
 }
 // La riga di prova: «12 ci vanno» solo da 5 in su, altrimenti «Gratis» se è gratis, altrimenti niente (mai 0 persone, mai nomi: §3.15)
 function recProof(going, free){ const n = Number(going) || 0; return n >= 5 ? n + " ci vanno" : free ? "Gratis" : ""; }
+// Pagina evento, UI.md §4 regola 7: il bottone principale è quello della fonte quando lì ci si iscrive (signup) e chi guarda
+// non ha niente da togliere qui (non ci va, non ha chiesto, non è in fila), non organizza e l'evento non è finito.
+function sourceIsMain(o){
+  o = o || {};
+  if (!o.signup || o.mine || o.past) return false;
+  return !["going", "requested", "waitlisted"].includes(o.status);
+}
+// Mai «0 ci vanno»: la riga di chi ci va con zero persone la vede solo chi organizza.
+function showGoingLine(going, mine){ return (Number(going) || 0) > 0 || !!mine; }
 // <<< regole pure
 
 // ── pezzi condivisi dalle mappe (index.html e bergamo/eventi.html) ──

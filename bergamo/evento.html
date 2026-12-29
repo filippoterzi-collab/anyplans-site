@@ -321,14 +321,25 @@
   
   <!-- box azione -->
   <!-- eventi con iscrizione altrove (Playtomic 10/09/2026, comehome 14/09/2026; dal 15/09/2026 ogni aggregata con link; un solo riquadro,
-       deciso 14/09/2026): "Ci sono" apre il loro sito/app (extSourceFor in app.js); da loggati segna anche "ci vado" qui, così gli altri lo vedono -->
+       deciso 14/09/2026): il link al loro sito/app ha un bottone suo (extSourceFor in app.js) e NON segna la presenza; "Ci sono" segna solo qui e si può togliere (28/12/2026) -->
+  <!-- fonte dove ci si iscrive (signup in EXT_SOURCES, UI.md §4 regola 7, 29/12/2026): il bottone principale è il loro,
+       niente "Ci sono" e niente bottone secondario; vale anche da ospiti. Chi ha già uno stato qui vede i riquadri di sempre -->
+  <div class="box" id="box-signup" hidden>
+    <h2>Ci sei?</h2>
+    <p class="m" id="signup-m"></p>
+    <div class="row">
+      <a class="btn" id="lnk-signup" target="_blank" rel="noopener" onclick="track('source_open')"></a>
+      <span class="note" id="going-signup"></span>
+    </div>
+    <p class="pay" id="pay-signup" hidden></p>
+  </div>
   <div class="box" id="box-guest" hidden>
     <h2 id="guest-h2">Ci sei?</h2>
     <p class="m" id="guest-m">Per iscriverti serve un account: è gratis e ci vuole un minuto. Gli altri iscritti vedranno il tuo nome.</p>
     <p class="m" id="guest-full" hidden></p>
     <div class="row">
       <a class="btn" id="lnk-register" href="login.html" onclick="rememberNext()">Registrati (è gratis)</a>
-      <a class="btn" id="lnk-ext-guest" hidden target="_blank" rel="noopener" onclick="track('source_open')">Ci sono</a>
+      <a class="btn ghost" id="lnk-ext-guest" hidden target="_blank" rel="noopener" onclick="track('source_open')"></a>
       <span class="note" id="going-guest"></span>
     </div>
     <p class="pay" id="pay-guest" hidden></p>
@@ -350,6 +361,7 @@
     <p class="m" id="full-hint" hidden></p>
     <div class="row">
       <button class="btn" id="btn-join" onclick="joinEvent()">Ci sono</button>
+      <a class="btn ghost" id="lnk-ext-join" hidden target="_blank" rel="noopener" onclick="track('source_open')"></a>
       <button class="btn" id="btn-wait" hidden onclick="joinWaitlist()">Mettimi in lista d'attesa</button>
       <a class="lnk" id="lnk-others" hidden href="eventi.html">Guarda gli altri eventi →</a>
       <span class="note" id="going-join"></span>
@@ -498,7 +510,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="app.js?v=1798033711"></script>
+<script src="app.js?v=1798540434"></script>
 <script>
   const params = new URLSearchParams(location.search);
   const id = params.get("id");
@@ -515,7 +527,7 @@
     const bar = document.getElementById("ctabar");
     let btn = null;
     syncAns();
-    if (!canManage) for (const id of ["box-guest","box-join","box-lock","box-wait","box-requested","box-in"]) {
+    if (!canManage) for (const id of ["box-signup","box-guest","box-join","box-lock","box-wait","box-requested","box-in"]) {
       const b = document.getElementById(id);
       if (!b || b.hidden || b.closest("[hidden]")) continue;
       btn = [...b.querySelectorAll(id === "box-requested" || id === "box-in" ? ".ans-btn:not(.ghost)" : ".btn:not(.ghost)")].find(x => !x.hidden && x.offsetParent !== null);
@@ -652,10 +664,8 @@
       const l = document.getElementById("source-link");
       if (ev.source_url) l.href = ev.source_url; else l.parentElement.textContent = "I dettagli possono cambiare";
       if (extSrc) {
-        // "Ci sono" apre il loro sito (da ospite è un link; da loggato lo apre joinEvent); da iscritto resta il link per tornarci
-        const g = document.getElementById("lnk-ext-guest"); g.hidden = false; g.href = ev.source_url;
-        document.getElementById("lnk-register").hidden = true;
-        const i = document.getElementById("lnk-ext-in"); i.hidden = false; i.href = ev.source_url; i.textContent = extSrc.cta || ("Apri su " + extSrc.name + " →");
+        // il loro sito ha un bottone a parte in ogni riquadro: aprirlo non segna la presenza
+        ["lnk-ext-guest", "lnk-ext-join", "lnk-ext-in"].forEach(x => { const a = document.getElementById(x); a.hidden = false; a.href = ev.source_url; a.textContent = extSrc.cta || ("Apri su " + extSrc.name + " →"); });
         // niente biglietto (deciso 14/09/2026): il posto e il check-in sono sulla loro piattaforma; il link al loro sito diventa il bottone principale
         document.getElementById("btn-ticket").hidden = true;
         document.getElementById("in-m").textContent = "Gli altri vedono che ci vai. Il posto lo prendi su " + extSrc.name + ", e lì c'è tutto il resto.";
@@ -709,7 +719,7 @@
     loadPeople();
     // join=1 vale una volta sola: tolto dall'indirizzo, così un refresh dopo "Non vado più" non ti iscrive di nuovo
     if (wantJoin) history.replaceState(null, "", location.pathname + "?id=" + encodeURIComponent(ev.id));
-    if (wantJoin && logged && !ev.is_mine && ev.my_status !== "going" && ev.my_status !== "requested" && ev.my_status !== "waitlisted") joinEvent();
+    if (wantJoin && logged && !ev.is_mine && ev.my_status !== "going" && ev.my_status !== "requested" && ev.my_status !== "waitlisted" && !signupMain()) joinEvent();
   }
 
   // pieno = iscritti (con ospiti) >= posti massimi; la lista d'attesa vale solo senza approvazione
@@ -720,19 +730,27 @@
   function waitPick(){ return isFull() && needsApproval() && !extSrc; }
   const WAIT_PICK = "I posti sono finiti. Mettiti in lista d'attesa: se qualcuno rinuncia, chi organizza sceglie dalla lista e ti avvisiamo per email.";
   function waitOn(){ return ev.waitlist_enabled !== false && !needsApproval(); }
+  // UI.md §4 regola 7: la fonte è una piattaforma d'iscrizione e chi guarda non ha uno stato qui → il bottone principale è il loro
+  function isOrganiser(){ return !!(ev.is_mine || ev.can_manage || canManage); }
+  function signupMain(){
+    return !!(ev && extSrc && ev.source_url && sourceIsMain({ signup: extSrc.signup, status: logged ? ev.my_status : null,
+      mine: logged && isOrganiser(), past: !isCurrent(ev.start_at, ev.end_at) }));
+  }
   function updateBoxes(){
-    const st = ev.my_status, full = isFull(), isReq = needsApproval();
+    const st = ev.my_status, full = isFull(), isReq = needsApproval(), srcMain = signupMain();
+    document.getElementById("box-signup").hidden = !srcMain;
+    if (srcMain) { const a = document.getElementById("lnk-signup"); a.href = ev.source_url; a.textContent = extCta(extSrc); document.getElementById("signup-m").textContent = extSrc.how; }
     const lock = lockState(ev), closed = lock === "closed", waiting = lock === "waiting";
-    document.getElementById("box-guest").hidden = logged;
+    document.getElementById("box-guest").hidden = logged || srcMain;
     document.getElementById("guest-h2").textContent = closed ? "🔒 Evento da sbloccare" : full && (waitOn() || waitPick()) ? "È pieno, ma c'è la lista d'attesa" : joinTitle();
-    document.getElementById("guest-m").textContent = extSrc ? extSrc.how + " Con \"Ci sono\" si apre " + extSrc.name + "."
+    document.getElementById("guest-m").textContent = extSrc ? extSrc.how + " Se vuoi dire agli altri che ci vai, serve un account: è gratis e ci vuole un minuto."
       : closed ? "Non ci va ancora nessuno da qui. Con un account lo sblocchi tu: è gratis e ci vuole un minuto."
       : "Per iscriverti serve un account: è gratis e ci vuole un minuto. Gli altri iscritti vedranno il tuo nome.";
     const eh = document.getElementById("ext-hint"); eh.hidden = !extSrc;
-    if (extSrc) eh.textContent = extSrc.how + " Con \"Ci sono\" si apre " + extSrc.name + " e qui gli altri vedono che ci vai.";
+    if (extSrc) eh.textContent = extSrc.how + " \"Ci sono\" serve solo a dire agli altri, qui, che ci vai.";
     document.getElementById("box-host").hidden = !(logged && ev.is_mine);
-    document.getElementById("remind-hint").hidden = !!ev.is_mine;
-    const canAct = logged && !ev.is_mine && st !== "going" && st !== "requested" && st !== "waitlisted";
+    document.getElementById("remind-hint").hidden = !!ev.is_mine || srcMain;   // chi si iscrive altrove non riceve il nostro promemoria
+    const canAct = logged && !srcMain && !ev.is_mine && st !== "going" && st !== "requested" && st !== "waitlisted";
     document.getElementById("box-lock").hidden = !(canAct && closed);
     document.getElementById("box-join").hidden = !(canAct && !closed);
     document.getElementById("wait-one").hidden = !(waiting && !isReq);
@@ -782,7 +800,7 @@
     const paid = ev.price_cents != null && ev.price_cents > 0;
     const line1 = paid ? "<b>" + esc(fmtPrice(ev.price_cents)) + "</b> a persona" + (ev.price_note ? " · " + esc(ev.price_note) : "") : "";
     const onSite = extSrc ? "Si paga su " + extSrc.name + ", non su anyplans." : "Si paga a chi organizza.";
-    const second = { guest: onSite, join: onSite, req: onSite, wait: onSite,
+    const second = { signup: onSite, guest: onSite, join: onSite, req: onSite, wait: onSite,
       in: extSrc ? "Si paga su " + extSrc.name + ", non su anyplans." : "Ricordati di pagare chi organizza: sul posto, o come ti dice.",
       host: "Lo incassi tu, direttamente. anyplans mostra solo il prezzo." };
     Object.keys(second).forEach(k => { const p = document.getElementById("pay-" + k); p.hidden = !paid; if (paid) p.innerHTML = line1 + "<span>" + second[k] + "</span>"; });
@@ -810,7 +828,10 @@
     const lk = lockState(ev);
     const gtxt = (lk === "closed" ? "Nessuno ci va ancora" : lk === "waiting" ? "1 persona: ne manca una perché si faccia"
                   : goingPhrase(going, ev, true)) + seatsTxt() + fila;   // "N persone (da anyplans) ci vanno" — app.js, UI.md §3.15
-    ["going-guest","going-join","going-in","going-req","going-host","going-wait","going-lock"].forEach(x => document.getElementById(x).textContent = gtxt);
+    // mai «0 ci vanno» / «Nessuno ancora» (29/12/2026): con zero persone la riga la vede solo chi organizza; agli altri restano i posti
+    const gpub = showGoingLine(going, false) ? gtxt : (seatsTxt() + fila).replace(/^ · /, "");
+    ["going-signup","going-guest","going-join","going-in","going-req","going-wait","going-lock"].forEach(x => document.getElementById(x).textContent = gpub);
+    document.getElementById("going-host").textContent = gtxt;
     if (hostReqN && lk !== "closed") document.getElementById("going-host").textContent = goingPhrase(going, ev, true) + " · " + hostReqN + " da confermare" + seatsTxt() + fila;
     else if (hostReqN) document.getElementById("going-host").textContent = gtxt + " · " + hostReqN + " da confermare";
     // chi crea un evento con approvazione vede il riepilogo in alto nel box (UI.md §3.10, 21/12/2026)
@@ -1075,7 +1096,7 @@
     x.fillStyle = "rgba(255,255,255,.85)"; x.font = "600 36px " + ROUND;
     y = wrapText(x, (ev.meeting_point_text || "Bergamo") + (ev.host_name ? " · con " + ev.host_name : ""), 90, y, 900, 46, 2);
     const going = Number(ev.going_count) || 0; y += 30;
-    x.fillText(going + (going === 1 ? " persona ci va" : " ci vanno") + seatsTxt(), 90, y);
+    x.fillText(going ? going + (going === 1 ? " persona ci va" : " ci vanno") + seatsTxt() : seatsTxt().replace(/^ · /, ""), 90, y);
     // pill "ci sei?"
     x.fillStyle = "#fff"; x.beginPath(); x.roundRect(90, 1560, 330, 110, 55); x.fill();
     x.fillStyle = "#1B4FD8"; x.font = "800 52px " + DISPLAY; x.fillText("Ci sei?", 150, 1634);
@@ -1170,7 +1191,6 @@
     if (has && !answered() && !window._ansOpened && new URLSearchParams(location.search).get("rispondi")) { window._ansOpened = true; answerLater(); }
   }
   async function joinEvent(){
-    if (extSrc && ev.source_url) { window.open(ev.source_url, "_blank", "noopener"); track("source_open"); }
     if (joinBusy) return;
     joinBusy = true;
     const ok = await loadQuestions();
