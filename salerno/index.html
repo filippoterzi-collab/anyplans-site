@@ -428,6 +428,14 @@ body.mapmode:not(.mapgate) .mapbar{display:flex;position:absolute;left:0;right:0
 .mapbar .mbday select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
 .mapbar .mbday::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;
   transform:translateY(-2px) rotate(45deg);margin-left:2px}
+/* 29/12/2026 (docs/UI.md §3.31 e §3.32): in basso sulla mappa la barra «il tuo evento» e le schede dei consigliati (stile in app.js).
+   A schermo intero sul telefono la barra delle schede non c'è; sul tablet sì, e stanno sopra. Zoom e contatore si alzano con loro. */
+@media(min-width:744px) and (max-width:900px){ body.mapmode .map .apbottom{--apb-bottom:calc(66px + 12px + env(safe-area-inset-bottom))} }
+@media(max-width:743px){ body.mapmode .map .apbottom{--apb-bottom:calc(12px + env(safe-area-inset-bottom))} }
+.map .maplibregl-ctrl-bottom-left{bottom:var(--apb-h,0px)}
+@media(min-width:901px){ body.mapmode .zoom,body.mapmode .mapinfo{margin-bottom:var(--apb-h,0px)} }
+.mapbar .mb[data-mbrec] .i{width:18px;height:18px;border-radius:999px;background:var(--blue);color:#fff;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.mapbar .mb.on[data-mbrec] .i{background:#fff;color:var(--blue)}
 /* lo zoom scende sotto la riga dei filtri */
 body.mapmode .map .maplibregl-ctrl-top-right{top:120px}
 /* da computer, a schermo intero, i giorni e le categorie stanno nella riga sulla mappa: nella
@@ -1143,7 +1151,7 @@ body.mapgate.mapmode .map .lock{position:fixed;inset:60px 0 0}
   <p class="copy">© 2026 anyplans · solo maggiorenni</p>
 </div></footer>
 
-<script src="/bergamo/app.js?v=1798114294"></script>
+<script src="/bergamo/app.js?v=1798537393"></script>
 <script src="/bergamo/iab.js" defer></script>
 <script>
 // ---------- il muro (deciso 15/09/2026 sera): senza account si vede l'assaggio, ogni tocco porta alla registrazione ----------
@@ -1479,18 +1487,50 @@ function syncMapBar(){
   for (let i = 2; i < 14; i++) { const y = addDays(TODAY, i); opts.push([y, dayLab(y)]); }
   if (F.date.size && !opts.some(o => o[0] === dayV)) opts.push([dayV, dayTxt]);
   opts.push(["weekend","Fine settimana"],["sera","Stasera"],["tutti","Tutti i giorni"]);
-  let h = `<button type="button" class="mb ${cur ? "" : "on"}" data-mbcat="">Tutti <b>(${base.length})</b></button>`;
+  // prima etichetta «Consigliati (N)», solo se ce ne sono (docs/UI.md §3.32); accesa finché non si sceglie «Tutti» o una categoria
+  REC = recList(); const recOnNow = recOn();
+  let h = REC.length ? `<button type="button" class="mb ${recOnNow ? "on" : ""}" data-mbrec aria-pressed="${recOnNow}"><span class="i" aria-hidden="true">✓</span>Consigliati <b>(${REC.length})</b></button>` : "";
+  h += `<button type="button" class="mb ${cur || recOnNow ? "" : "on"}" data-mbcat="">Tutti <b>(${base.length})</b></button>`;
   h += `<span class="mb mbday"><span class="i">📅</span>${dayTxt}<select aria-label="Quando">${opts.map(([v, t]) => `<option value="${v}" ${v === dayV ? "selected" : ""}>${t}</option>`).join("")}</select></span>`;
   CATS.filter(c => c.k && (cc[c.k] || c.k === cur)).forEach(c => { h += `<button type="button" class="mb ${c.k === cur ? "on" : ""}" data-mbcat="${c.k}"><span class="i">${c.i}</span>${c.n} <b>(${cc[c.k] || 0})</b></button>`; });
   if (nFree || F.price.has("free")) h += `<button type="button" class="mb ${F.price.has("free") ? "on" : ""}" data-mbfree><span class="i">🆓</span>Gratis <b>(${nFree})</b></button>`;
   if (nGoing || F.going.size) h += `<button type="button" class="mb ${F.going.size ? "on" : ""}" data-mbgoing><span class="i">👋</span>Qualcuno ci va <b>(${nGoing})</b></button>`;
   bar.innerHTML = h;
   const after = () => { visibleN = 30; syncChips(); render(); setTimeout(() => fitMap(mapRows(lastRows)), 30); };
-  bar.querySelectorAll("[data-mbcat]").forEach(b => b.addEventListener("click", () => { F.cat.clear(); QTEXT = ""; if (b.dataset.mbcat) F.cat.add(b.dataset.mbcat); track("mappa_filtro", b.dataset.mbcat || "tutti"); after(); }));
+  const rb = bar.querySelector("[data-mbrec]"); if (rb) rb.addEventListener("click", () => { F.cat.clear(); QTEXT = ""; REC_OFF = false; track("mappa_filtro", "consigliati"); after(); });
+  bar.querySelectorAll("[data-mbcat]").forEach(b => b.addEventListener("click", () => { F.cat.clear(); QTEXT = ""; REC_OFF = true; if (b.dataset.mbcat) F.cat.add(b.dataset.mbcat); track("mappa_filtro", b.dataset.mbcat || "tutti"); after(); }));
   const fb = bar.querySelector("[data-mbfree]"); if (fb) fb.addEventListener("click", () => { F.price.has("free") ? F.price.clear() : (F.price.clear(), F.price.add("free")); after(); });
   const gb = bar.querySelector("[data-mbgoing]"); if (gb) gb.addEventListener("click", () => { F.going.size ? F.going.clear() : F.going.add("1"); after(); });
   bar.querySelector("select").addEventListener("change", e => { const v = e.target.value; F.day.clear(); F.date.clear(); MAP_ALL = v === "tutti"; if (/^\d{4}-\d{2}-\d{2}$/.test(v)) F.date.add(v); else if (!MAP_ALL) F.day.add(v); track("mappa_giorno", v); after(); });
 }
+
+// ---------- consigliati sulla mappa (docs/UI.md §3.32, 29/12/2026) ----------
+// Le regole (chi è consigliato, in che ordine, la riga di prova) e le schede stanno in app.js: recommendedEvents, mountRecommended.
+// Scelti da noi = `selected_at` dell'evento: il feed non manda ancora quella colonna, e un campo che manca vale «non scelto».
+// Per te = solo con un account, calcolato qui dal profilo e dai miei eventi. Senza consigliati la mappa è quella di sempre.
+let REC = [], REC_OFF = false, REC_INT = new Set(), recUI = null, recKey = "";
+function recList(){
+  if (GATE_EVENTS || typeof recommendedEvents !== "function") return [];
+  const rows = mapRows(EV.filter(e => passes(e, false, true))).filter(e => e.lat != null)
+    .map(e => ({ id: e.id, sport: e.sport, t: e.s.getTime(), going: e.going_count || 0, ugc: e.source === "ugc", photo: !!e.photo_url, mine: !!e.is_mine, my: e.my_status, km: distKm(CENTER, e), selected: e.selected_at || null, e }));
+  return recommendedEvents(rows, { logged, interests: REC_INT });
+}
+const recOn = () => document.body.classList.contains("mapmode") && !GATE_EVENTS && !REC_OFF && !F.cat.size && !QTEXT && REC.length > 0;
+function recItem(x){
+  const e = x.row.e, hm = e.multi ? "In corso" : fmtHM.format(e.d);
+  return { id: e.id, emoji: e.emoji, title: e.title, time: e.ymd === TODAY ? hm : ymdLabel(e.ymd) + " " + hm, place: (e.meeting_point_text || e.tw || "").split(",").slice(0, 2).join(",").slice(0, 60),
+    photo: e.photo_url, proof: recProof(e.going_count, isFree(e)), why: recWhyTxt(x, REC_NAMES), href: EVURL(e), lat: e.lat, lng: e.lng };
+}
+// monta o smonta segnaposto e schede; se l'elenco è lo stesso di prima non tocca niente (resta il fuoco dov'era)
+function syncRec(){
+  const on = !!(map && mapReady && recOn()), key = on ? REC.map(x => x.row.id).join(",") : "";
+  document.body.classList.toggle("recmode", on);
+  if (key === recKey) return;
+  recKey = key;
+  if (recUI) { recUI.destroy(); recUI = null; }
+  if (on) recUI = mountRecommended({ map, container: document.getElementById("mapbox"), items: REC.map(recItem), top: 116, gate: "evento" });
+}
+if (logged) recInterestsOnce().then(s => { REC_INT = s; if (document.body.classList.contains("mapmode")) render(); }).catch(() => {});
 
 // ---------- pannelli, categorie, città ----------
 function buildStatic(){
@@ -1857,6 +1897,7 @@ function initMap(){
 }
 function fitMap(rows){
   if (!map || !mapReady) return;
+  if (recUI && recOn()) { recUI.repan(); return; }   // con i consigliati la mappa segue la scheda a fuoco
   if (!rows.length) { map.jumpTo({ center: [CENTER.lng, CENTER.lat], zoom: 11.5 }); return; }
   const b = new maplibregl.LngLatBounds(); rows.slice(0, 200).forEach(e => b.extend([e.lng, e.lat]));
   // in alto a sinistra c'è sempre il bottone della mappa (e da computer la pillola del contatore a
@@ -1865,6 +1906,7 @@ function fitMap(rows){
 }
 function drawPins(rows){
   if (!map || !mapReady) return;
+  REC = recList(); if (recOn()) rows = [];   // con «Consigliati» acceso sulla mappa restano solo i loro segnaposto (§3.32)
   closeSheet("redraw");
   markers.forEach(m => m.remove()); markers = [];
   const dec = rows.length > 150 ? 2 : 3; const groups = {}; rows.forEach(e => { if (e.lat == null) return; const k = e.lat.toFixed(dec) + "," + e.lng.toFixed(dec); (groups[k] || (groups[k] = [])).push(e); });
@@ -1883,7 +1925,8 @@ function drawPins(rows){
     });
     markers.push(mk);
   });
-  document.getElementById("mapinfo").textContent = `${rows.length >= 1000 ? "Più di 1000" : rows.length} event${rows.length === 1 ? "o" : "i"}${MAP_TODAY ? " oggi" : " in arrivo"} sulla mappa`;
+  syncRec();
+  document.getElementById("mapinfo").textContent = recOn() ? `${REC.length} consigliat${REC.length === 1 ? "o" : "i"} sulla mappa` : `${rows.length >= 1000 ? "Più di 1000" : rows.length} event${rows.length === 1 ? "o" : "i"}${MAP_TODAY ? " oggi" : " in arrivo"} sulla mappa`;
   // il carosello in basso è sostituito dal foglio (29/09/2026): il nodo resta vuoto
 }
 // ---------- scheda evento dal basso (29/09/2026, design/map-event-sheet-spec.md) ----------
@@ -1985,6 +2028,7 @@ function setSbh(){ const sb = document.querySelector(".sbwrap"); if (sb) documen
 window.addEventListener("resize", () => { if (document.body.classList.contains("mapmode")) setSbh(); });
 function toggleMap(src){ const on = document.body.classList.toggle("mapmode"); if (on && !(typeof GATE_EVENTS !== "undefined" && GATE_EVENTS)) track("mappa_apri", src || "altro");   // 31/10/2026: per contare chi la apre davvero (bottone / pillola / tastiera) document.body.classList.remove("pinpicked"); closeSheet("mapclose"); markers.forEach(m => { const p = m.getPopup(); if (p && p.isOpen()) m.togglePopup(); }); if (on) setSbh();
   if (typeof GATE_EVENTS !== "undefined" && GATE_EVENTS && on) track("wall_view", "mappa"); document.getElementById("mapfab").textContent = on ? "☰ Lista" : "🗺️ Mappa"; document.getElementById("mapbtn").textContent = on ? "✕ Chiudi la mappa" : "🗺️ Apri la mappa"; window.scrollTo({ top: 0 });   // anche alla chiusura: su iPhone la pagina sotto la mappa fissa scorre lo stesso e si riapriva su "Viaggi di gruppo" (17/09/2026)
+  drawPins(mapRows(lastRows));   // entrando e uscendo dallo schermo intero i segnaposto cambiano: consigliati o tutti (§3.32)
   if (on) syncMapBar();
   setTimeout(() => { if (map) { map.resize(); fitMap(mapRows(lastRows)); } }, 80); }
 document.getElementById("mapfab").addEventListener("click", () => { if (!LOCKED) toggleMap("pillola"); });
@@ -1994,6 +2038,8 @@ document.getElementById("mapbtn").addEventListener("click", e => {
   toggleMap("bottone");
 });
 document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if (!document.getElementById("evsheet").hidden) { closeSheet("esc"); return; } if (document.body.classList.contains("mapmode")) toggleMap("tastiera"); });
+// il tuo evento sulla mappa (docs/UI.md §3.31): la barra bianca in basso, solo per chi organizza qualcosa che deve ancora finire
+if (logged) mountHostBar(document.getElementById("mapbox"));
 function loadMapLib(){
   const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css"; document.head.appendChild(css);
   const js = document.createElement("script"); js.src = "https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"; js.onload = initMap; document.head.appendChild(js);
