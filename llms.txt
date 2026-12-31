@@ -1,6 +1,6 @@
 # anyplans
 
-> La mappa degli eventi veri d'Italia: 11374 eventi in programma in 52 città. Feste di paese e sagre,
+> La mappa degli eventi veri d'Italia: 11516 eventi in programma in 52 città. Feste di paese e sagre,
 > teatro e spettacoli, concerti, mercati, incontri e conferenze, visite guidate, camminate e gruppi di
 > cammino, mostre, corsi, cene e aperitivi, partite di padel aperte. Di ognuno: data, luogo, prezzo,
 > chi organizza e come iscriversi. Si entra con l'email, solo maggiorenni. Aggiornato ogni notte.
@@ -12,58 +12,58 @@ riassunto e domande frequenti di ogni pagina.
 
 ## Le città
 
-- [Milano](https://anyplans.in/milano/cosa-fare/): 1792 eventi in programma, 5815 pagine — testo completo: https://anyplans.in/llms-milano.txt
-- [Roma](https://anyplans.in/roma/cosa-fare/): 1203 eventi in programma, 4040 pagine — testo completo: https://anyplans.in/llms-roma.txt
-- [Bergamo](https://anyplans.in/bergamo/cosa-fare/): 1002 eventi in programma, 3617 pagine — testo completo: https://anyplans.in/llms-full.txt
-- [Torino](https://anyplans.in/torino/cosa-fare/): 705 eventi in programma, 2396 pagine — testo completo: https://anyplans.in/llms-torino.txt
-- [Bologna](https://anyplans.in/bologna/cosa-fare/): 484 eventi in programma, 1494 pagine — testo completo: https://anyplans.in/llms-bologna.txt
-- [Napoli](https://anyplans.in/napoli/cosa-fare/): 470 eventi in programma, 2172 pagine — testo completo: https://anyplans.in/llms-napoli.txt
-- [Firenze](https://anyplans.in/firenze/cosa-fare/): 374 eventi in programma, 1285 pagine — testo completo: https://anyplans.in/llms-firenze.txt
-- [Padova](https://anyplans.in/padova/cosa-fare/): 352 eventi in programma, 1233 pagine — testo completo: https://anyplans.in/llms-padova.txt
-- [Bari](https://anyplans.in/bari/cosa-fare/): 326 eventi in programma, 1264 pagine — testo completo: https://anyplans.in/llms-bari.txt
-- [Verona](https://anyplans.in/verona/cosa-fare/): 304 eventi in programma, 1159 pagine — testo completo: https://anyplans.in/llms-verona.txt
-- [Monza](https://anyplans.in/monza/cosa-fare/): 292 eventi in programma, 754 pagine — testo completo: https://anyplans.in/llms-monza.txt
-- [Brescia](https://anyplans.in/brescia/cosa-fare/): 290 eventi in programma, 819 pagine — testo completo: https://anyplans.in/llms-brescia.txt
-- [Varese](https://anyplans.in/varese/cosa-fare/): 245 eventi in programma, 584 pagine — testo completo: https://anyplans.in/llms-varese.txt
-- [Genova](https://anyplans.in/genova/cosa-fare/): 219 eventi in programma, 738 pagine — testo completo: https://anyplans.in/llms-genova.txt
-- [Palermo](https://anyplans.in/palermo/cosa-fare/): 175 eventi in programma, 686 pagine — testo completo: https://anyplans.in/llms-palermo.txt
-- [Catania](https://anyplans.in/catania/cosa-fare/): 155 eventi in programma, 650 pagine — testo completo: https://anyplans.in/llms-catania.txt
-- [Vicenza](https://anyplans.in/vicenza/cosa-fare/): 153 eventi in programma, 351 pagine — testo completo: https://anyplans.in/llms-vicenza.txt
-- [Cagliari](https://anyplans.in/cagliari/cosa-fare/): 138 eventi in programma, 351 pagine — testo completo: https://anyplans.in/llms-cagliari.txt
+- [Milano](https://anyplans.in/milano/cosa-fare/): 1827 eventi in programma, 5919 pagine — testo completo: https://anyplans.in/llms-milano.txt
+- [Roma](https://anyplans.in/roma/cosa-fare/): 1225 eventi in programma, 4080 pagine — testo completo: https://anyplans.in/llms-roma.txt
+- [Bergamo](https://anyplans.in/bergamo/cosa-fare/): 1016 eventi in programma, 3619 pagine — testo completo: https://anyplans.in/llms-full.txt
+- [Torino](https://anyplans.in/torino/cosa-fare/): 718 eventi in programma, 2430 pagine — testo completo: https://anyplans.in/llms-torino.txt
+- [Bologna](https://anyplans.in/bologna/cosa-fare/): 499 eventi in programma, 1540 pagine — testo completo: https://anyplans.in/llms-bologna.txt
+- [Napoli](https://anyplans.in/napoli/cosa-fare/): 463 eventi in programma, 2175 pagine — testo completo: https://anyplans.in/llms-napoli.txt
+- [Firenze](https://anyplans.in/firenze/cosa-fare/): 370 eventi in programma, 1289 pagine — testo completo: https://anyplans.in/llms-firenze.txt
+- [Padova](https://anyplans.in/padova/cosa-fare/): 354 eventi in programma, 1237 pagine — testo completo: https://anyplans.in/llms-padova.txt
+- [Bari](https://anyplans.in/bari/cosa-fare/): 335 eventi in programma, 1264 pagine — testo completo: https://anyplans.in/llms-bari.txt
+- [Brescia](https://anyplans.in/brescia/cosa-fare/): 299 eventi in programma, 837 pagine — testo completo: https://anyplans.in/llms-brescia.txt
+- [Verona](https://anyplans.in/verona/cosa-fare/): 292 eventi in programma, 1119 pagine — testo completo: https://anyplans.in/llms-verona.txt
+- [Monza](https://anyplans.in/monza/cosa-fare/): 290 eventi in programma, 756 pagine — testo completo: https://anyplans.in/llms-monza.txt
+- [Varese](https://anyplans.in/varese/cosa-fare/): 256 eventi in programma, 599 pagine — testo completo: https://anyplans.in/llms-varese.txt
+- [Genova](https://anyplans.in/genova/cosa-fare/): 217 eventi in programma, 722 pagine — testo completo: https://anyplans.in/llms-genova.txt
+- [Palermo](https://anyplans.in/palermo/cosa-fare/): 172 eventi in programma, 698 pagine — testo completo: https://anyplans.in/llms-palermo.txt
+- [Vicenza](https://anyplans.in/vicenza/cosa-fare/): 159 eventi in programma, 368 pagine — testo completo: https://anyplans.in/llms-vicenza.txt
+- [Catania](https://anyplans.in/catania/cosa-fare/): 155 eventi in programma, 648 pagine — testo completo: https://anyplans.in/llms-catania.txt
+- [Cagliari](https://anyplans.in/cagliari/cosa-fare/): 146 eventi in programma, 370 pagine — testo completo: https://anyplans.in/llms-cagliari.txt
+- [Treviso](https://anyplans.in/treviso/cosa-fare/): 146 eventi in programma, 490 pagine — testo completo: https://anyplans.in/llms-treviso.txt
 - [Lecce](https://anyplans.in/lecce/cosa-fare/): 137 eventi in programma, 396 pagine — testo completo: https://anyplans.in/llms-lecce.txt
-- [Modena](https://anyplans.in/modena/cosa-fare/): 135 eventi in programma, 385 pagine — testo completo: https://anyplans.in/llms-modena.txt
-- [Treviso](https://anyplans.in/treviso/cosa-fare/): 130 eventi in programma, 470 pagine — testo completo: https://anyplans.in/llms-treviso.txt
-- [Trieste](https://anyplans.in/trieste/cosa-fare/): 126 eventi in programma, 420 pagine — testo completo: https://anyplans.in/llms-trieste.txt
-- [Rimini](https://anyplans.in/rimini/cosa-fare/): 122 eventi in programma, 470 pagine — testo completo: https://anyplans.in/llms-rimini.txt
-- [Perugia](https://anyplans.in/perugia/cosa-fare/): 120 eventi in programma, 319 pagine — testo completo: https://anyplans.in/llms-perugia.txt
-- [Pescara](https://anyplans.in/pescara/cosa-fare/): 117 eventi in programma, 271 pagine — testo completo: https://anyplans.in/llms-pescara.txt
-- [Parma](https://anyplans.in/parma/cosa-fare/): 116 eventi in programma, 356 pagine — testo completo: https://anyplans.in/llms-parma.txt
-- [Udine](https://anyplans.in/udine/cosa-fare/): 116 eventi in programma, 294 pagine — testo completo: https://anyplans.in/llms-udine.txt
-- [Venezia](https://anyplans.in/venezia/cosa-fare/): 116 eventi in programma, 440 pagine — testo completo: https://anyplans.in/llms-venezia.txt
-- [Ferrara](https://anyplans.in/ferrara/cosa-fare/): 112 eventi in programma, 252 pagine — testo completo: https://anyplans.in/llms-ferrara.txt
-- [Bolzano](https://anyplans.in/bolzano/cosa-fare/): 110 eventi in programma, 231 pagine — testo completo: https://anyplans.in/llms-bolzano.txt
-- [Pisa](https://anyplans.in/pisa/cosa-fare/): 106 eventi in programma, 460 pagine — testo completo: https://anyplans.in/llms-pisa.txt
-- [Taranto](https://anyplans.in/taranto/cosa-fare/): 100 eventi in programma, 388 pagine — testo completo: https://anyplans.in/llms-taranto.txt
-- [Salerno](https://anyplans.in/salerno/cosa-fare/): 91 eventi in programma, 389 pagine — testo completo: https://anyplans.in/llms-salerno.txt
-- [Como](https://anyplans.in/como/cosa-fare/): 91 eventi in programma, 424 pagine — testo completo: https://anyplans.in/llms-como.txt
-- [Trento](https://anyplans.in/trento/cosa-fare/): 87 eventi in programma, 258 pagine — testo completo: https://anyplans.in/llms-trento.txt
-- [Ravenna](https://anyplans.in/ravenna/cosa-fare/): 74 eventi in programma, 220 pagine — testo completo: https://anyplans.in/llms-ravenna.txt
-- [Novara](https://anyplans.in/novara/cosa-fare/): 74 eventi in programma, 234 pagine — testo completo: https://anyplans.in/llms-novara.txt
-- [Prato](https://anyplans.in/prato/cosa-fare/): 68 eventi in programma, 231 pagine — testo completo: https://anyplans.in/llms-prato.txt
-- [Ancona](https://anyplans.in/ancona/cosa-fare/): 57 eventi in programma, 213 pagine — testo completo: https://anyplans.in/llms-ancona.txt
-- [Reggio Emilia](https://anyplans.in/reggio-emilia/cosa-fare/): 52 eventi in programma, 169 pagine — testo completo: https://anyplans.in/llms-reggio-emilia.txt
-- [Latina](https://anyplans.in/latina/cosa-fare/): 52 eventi in programma, 154 pagine — testo completo: https://anyplans.in/llms-latina.txt
-- [Pistoia](https://anyplans.in/pistoia/cosa-fare/): 51 eventi in programma, 170 pagine — testo completo: https://anyplans.in/llms-pistoia.txt
-- [Lodi](https://anyplans.in/lodi/cosa-fare/): 47 eventi in programma, 154 pagine — testo completo: https://anyplans.in/llms-lodi.txt
-- [Alessandria](https://anyplans.in/alessandria/cosa-fare/): 44 eventi in programma, 126 pagine — testo completo: https://anyplans.in/llms-alessandria.txt
-- [Mantova](https://anyplans.in/mantova/cosa-fare/): 38 eventi in programma, 48 pagine — testo completo: https://anyplans.in/llms-mantova.txt
-- [Lecco](https://anyplans.in/lecco/cosa-fare/): 36 eventi in programma, 50 pagine — testo completo: https://anyplans.in/llms-lecco.txt
-- [Messina](https://anyplans.in/messina/cosa-fare/): 36 eventi in programma, 59 pagine — testo completo: https://anyplans.in/llms-messina.txt
-- [Cremona](https://anyplans.in/cremona/cosa-fare/): 35 eventi in programma, 46 pagine — testo completo: https://anyplans.in/llms-cremona.txt
+- [Trieste](https://anyplans.in/trieste/cosa-fare/): 129 eventi in programma, 438 pagine — testo completo: https://anyplans.in/llms-trieste.txt
+- [Modena](https://anyplans.in/modena/cosa-fare/): 129 eventi in programma, 380 pagine — testo completo: https://anyplans.in/llms-modena.txt
+- [Perugia](https://anyplans.in/perugia/cosa-fare/): 121 eventi in programma, 331 pagine — testo completo: https://anyplans.in/llms-perugia.txt
+- [Rimini](https://anyplans.in/rimini/cosa-fare/): 119 eventi in programma, 476 pagine — testo completo: https://anyplans.in/llms-rimini.txt
+- [Parma](https://anyplans.in/parma/cosa-fare/): 118 eventi in programma, 361 pagine — testo completo: https://anyplans.in/llms-parma.txt
+- [Pescara](https://anyplans.in/pescara/cosa-fare/): 117 eventi in programma, 273 pagine — testo completo: https://anyplans.in/llms-pescara.txt
+- [Venezia](https://anyplans.in/venezia/cosa-fare/): 115 eventi in programma, 442 pagine — testo completo: https://anyplans.in/llms-venezia.txt
+- [Ferrara](https://anyplans.in/ferrara/cosa-fare/): 115 eventi in programma, 268 pagine — testo completo: https://anyplans.in/llms-ferrara.txt
+- [Bolzano](https://anyplans.in/bolzano/cosa-fare/): 114 eventi in programma, 238 pagine — testo completo: https://anyplans.in/llms-bolzano.txt
+- [Udine](https://anyplans.in/udine/cosa-fare/): 113 eventi in programma, 296 pagine — testo completo: https://anyplans.in/llms-udine.txt
+- [Pisa](https://anyplans.in/pisa/cosa-fare/): 105 eventi in programma, 462 pagine — testo completo: https://anyplans.in/llms-pisa.txt
+- [Salerno](https://anyplans.in/salerno/cosa-fare/): 93 eventi in programma, 398 pagine — testo completo: https://anyplans.in/llms-salerno.txt
+- [Taranto](https://anyplans.in/taranto/cosa-fare/): 89 eventi in programma, 370 pagine — testo completo: https://anyplans.in/llms-taranto.txt
+- [Como](https://anyplans.in/como/cosa-fare/): 88 eventi in programma, 418 pagine — testo completo: https://anyplans.in/llms-como.txt
+- [Trento](https://anyplans.in/trento/cosa-fare/): 87 eventi in programma, 264 pagine — testo completo: https://anyplans.in/llms-trento.txt
+- [Ravenna](https://anyplans.in/ravenna/cosa-fare/): 79 eventi in programma, 238 pagine — testo completo: https://anyplans.in/llms-ravenna.txt
+- [Novara](https://anyplans.in/novara/cosa-fare/): 74 eventi in programma, 232 pagine — testo completo: https://anyplans.in/llms-novara.txt
+- [Prato](https://anyplans.in/prato/cosa-fare/): 69 eventi in programma, 231 pagine — testo completo: https://anyplans.in/llms-prato.txt
+- [Latina](https://anyplans.in/latina/cosa-fare/): 58 eventi in programma, 161 pagine — testo completo: https://anyplans.in/llms-latina.txt
+- [Reggio Emilia](https://anyplans.in/reggio-emilia/cosa-fare/): 54 eventi in programma, 170 pagine — testo completo: https://anyplans.in/llms-reggio-emilia.txt
+- [Ancona](https://anyplans.in/ancona/cosa-fare/): 54 eventi in programma, 195 pagine — testo completo: https://anyplans.in/llms-ancona.txt
+- [Pistoia](https://anyplans.in/pistoia/cosa-fare/): 51 eventi in programma, 174 pagine — testo completo: https://anyplans.in/llms-pistoia.txt
+- [Lodi](https://anyplans.in/lodi/cosa-fare/): 50 eventi in programma, 157 pagine — testo completo: https://anyplans.in/llms-lodi.txt
+- [Alessandria](https://anyplans.in/alessandria/cosa-fare/): 44 eventi in programma, 122 pagine — testo completo: https://anyplans.in/llms-alessandria.txt
+- [Messina](https://anyplans.in/messina/cosa-fare/): 41 eventi in programma, 131 pagine — testo completo: https://anyplans.in/llms-messina.txt
+- [Lecco](https://anyplans.in/lecco/cosa-fare/): 39 eventi in programma, 53 pagine — testo completo: https://anyplans.in/llms-lecco.txt
+- [Mantova](https://anyplans.in/mantova/cosa-fare/): 36 eventi in programma, 45 pagine — testo completo: https://anyplans.in/llms-mantova.txt
+- [Cremona](https://anyplans.in/cremona/cosa-fare/): 36 eventi in programma, 48 pagine — testo completo: https://anyplans.in/llms-cremona.txt
 - [Reggio Calabria](https://anyplans.in/reggio-calabria/cosa-fare/): 33 eventi in programma, 46 pagine — testo completo: https://anyplans.in/llms-reggio-calabria.txt
-- [Pavia](https://anyplans.in/pavia/cosa-fare/): 25 eventi in programma, 36 pagine — testo completo: https://anyplans.in/llms-pavia.txt
-- [Pordenone](https://anyplans.in/pordenone/cosa-fare/): 23 eventi in programma, 38 pagine — testo completo: https://anyplans.in/llms-pordenone.txt
-- [Lucca](https://anyplans.in/lucca/cosa-fare/): 18 eventi in programma, 25 pagine — testo completo: https://anyplans.in/llms-lucca.txt
+- [Pavia](https://anyplans.in/pavia/cosa-fare/): 27 eventi in programma, 35 pagine — testo completo: https://anyplans.in/llms-pavia.txt
+- [Pordenone](https://anyplans.in/pordenone/cosa-fare/): 25 eventi in programma, 41 pagine — testo completo: https://anyplans.in/llms-pordenone.txt
+- [Lucca](https://anyplans.in/lucca/cosa-fare/): 18 eventi in programma, 24 pagine — testo completo: https://anyplans.in/llms-lucca.txt
 
 ## Le guide
 
