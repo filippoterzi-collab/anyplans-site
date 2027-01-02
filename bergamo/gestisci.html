@@ -400,7 +400,13 @@
     const rq = await rpc("get_activity_questions", { p_activity_id: ev.id });
     questions = rq && rq.ok ? (await rq.json().catch(() => [])).sort((a, b) => a.pos - b.pos) : [];
   }
+  // fascia d'età dell'evento (0133): chi è fuori arriva come richiesta e si vede subito
+  let band = null;
+  const outOf = uid => !!band && ages[uid] != null && (ages[uid] < band.min_age || (band.max_age != null && ages[uid] > band.max_age));
+  const bandTxt = () => band.max_age != null ? band.min_age + "–" + band.max_age : band.min_age + "+";
   async function loadAges(){
+    const rb = await rpc("activity_ages", { p_ids: [ev.id] });
+    if (rb && rb.ok) band = (await rb.json().catch(() => []))[0] || null;
     const r = await rpc("activity_participant_ages", { p_activity_id: ev.id });
     ages = {};
     if (r && r.ok) (await r.json().catch(() => [])).forEach(x => { ages[x.user_id] = x.age; });
@@ -462,7 +468,7 @@
   function rowsOf(t){
     const q = document.getElementById("q").value.trim().toLowerCase(), f = document.getElementById("filter").value;
     if (t === "req") return openReqs().filter(p => matchesGuest(q, p.display_name || "Qualcuno", answers[p.user_id]))
-      .map(p => ({ key: "u:" + p.user_id, kind: "req", id: p.user_id, name: p.display_name || "Qualcuno", avatar: p.avatar_url, age: ages[p.user_id], sub: summaryOf(p.user_id) }));
+      .map(p => ({ key: "u:" + p.user_id, kind: "req", id: p.user_id, name: p.display_name || "Qualcuno", avatar: p.avatar_url, age: ages[p.user_id], sub: summaryOf(p.user_id), out: outOf(p.user_id) }));
     if (t === "wait") return waits.filter(w => matchesGuest(q, w.display_name || "Qualcuno", answers[w.user_id]))
       .map(w => ({ key: "u:" + w.user_id, kind: "wait", id: w.user_id, name: w.display_name || "Qualcuno", avatar: w.avatar_url, age: ages[w.user_id], sub: summaryOf(w.user_id), tag: `<span class="tag wait">${ordinal(w.position)} in fila</span>` }));
     const order = { host: 0, opened: 0, admin: 1 };
@@ -501,7 +507,7 @@
       const acts = x.kind === "req" && !selecting ? `<span class="r"><button type="button" class="gx" data-act="no" aria-label="No a ${who}">${IC_X}</button><button type="button" class="gv${full ? " off" : ""}" data-act="yes" aria-label="Sì a ${who}"${full ? ' aria-disabled="true"' : ""}>${IC_V}</button></span>` : "";
       const ck = x.kind === "req" && selecting ? `<span class="gck${picked.has(x.id) ? " on" : ""}" aria-hidden="true">${IC_V}</span>` : "";
       return `<div class="grow" role="button" tabindex="0" data-key="${esc(x.key)}"${ck ? ` aria-pressed="${picked.has(x.id)}"` : ""}>${ck}${avatarOf(x.avatar, x.name)}` +
-        `<span class="col"><span class="n">${who}${x.age ? `<i>${x.age}</i>` : ""}${x.tag || ""}</span><span class="s">${esc(x.sub)}</span></span>${acts}</div>`;
+        `<span class="col"><span class="n">${who}${x.age ? `<i>${x.age}</i>` : ""}${x.tag || ""}</span><span class="s">${x.out ? `<b style="color:#9A4B00">Fuori età (${bandTxt()})</b>${answerSummary(givenBy(x.id)) ? " · " + esc(x.sub) : ""}` : esc(x.sub)}</span></span>${acts}</div>`;
     }).join("") : '<div class="empty">' + (q || (isGoing && f !== "all") ? "Nessuno con questa ricerca." : tab === "req" ? "Nessuna richiesta da approvare." : tab === "wait" ? "Nessuno in lista d'attesa." : "Nessun iscritto per ora. Condividi il link!") + "</div>";
     // tabella completa: una colonna per domanda (solo in «Ci vanno»)
     tbl.innerHTML = asTable && rows.length ? `<table><thead><tr><th>Nome</th><th>Età</th><th>Stato</th><th>Ruolo</th>${questions.map(qq => `<th>${esc(qq.prompt)}</th>`).join("")}</tr></thead><tbody>` +
@@ -616,7 +622,7 @@
     } else if (x.kind === "wait") ft.push(`<button type="button" class="pri" onclick="promote('${x.id}')">Fai entrare</button>`);
     else if (x.kind === "guest") ft.push(`<button type="button" class="danger" onclick="removeGuest('${x.id}')">Togli</button>`);
     else {
-      if (!boss && (ev.is_mine || x.rk !== "admin") && canMoveBack()) ft.push(`<button type="button" onclick="moveBack('${x.id}')">Rimetti in attesa</button>`);
+      if (!boss && (ev.is_mine || x.rk !== "admin") && canMoveBack(x.id)) ft.push(`<button type="button" onclick="moveBack('${x.id}')">Rimetti in attesa</button>`);
       if (ev.is_mine && x.rk !== "host") ft.push(`<button type="button" class="danger" onclick="removeUser('${x.id}')">Togli</button>`);
     }
     const write = isUser && !me && !boss ? `<button type="button" class="rb" aria-label="Scrivi a ${esc(x.name)}" title="Scrivi" onclick="closeSheet(); msgOne('${x.id}')">${IC_MAIL}</button>` : "";
@@ -666,7 +672,7 @@
     else toast("Non ha funzionato, riprova.");
   }
   // serve un posto dove rimetterlo: le richieste, oppure la lista d'attesa
-  const canMoveBack = () => ev.visibility === "request" || (ev.visibility === "private" && !!ev.approval_required) || (!!ev.waitlist_enabled && Number(ev.max_participants) > 0);
+  const canMoveBack = uid => outOf(uid) || ev.visibility === "request" || (ev.visibility === "private" && !!ev.approval_required) || (!!ev.waitlist_enabled && Number(ev.max_participants) > 0);
   // approvato per sbaglio: torna fra le richieste, o in fondo alla lista d'attesa (0131)
   async function moveBack(uid){
     const name = (going.find(p => p.user_id === uid) || {}).display_name || "questa persona";
