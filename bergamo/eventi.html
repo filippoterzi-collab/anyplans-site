@@ -1289,6 +1289,9 @@
       // se l'host ha messo delle domande si risponde nella pagina dell'evento
       const rq = await rpc("get_activity_questions", { p_activity_id: id });
       const qs = rq && rq.ok ? await rq.json().catch(() => null) : null;
+      // fuori dalla fascia d'età si può solo chiedere (0133): lo spiega la pagina dell'evento
+      const ro = await rpc("am_outside_age", { p_activity_id: id });
+      if (ro && ro.ok && await ro.json().catch(() => false) === true) { location.href = "evento.html?id=" + id + "&join=1"; return; }
       // domande non caricate: si va alla pagina dell'evento, che le mostra (prima si iscriveva senza)
       if (!qs || qs.length) { location.href = "evento.html?id=" + id + "&join=1"; return; }
     }
