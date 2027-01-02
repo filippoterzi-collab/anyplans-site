@@ -521,6 +521,7 @@
   let ev = null, extSrc = null;   // extSrc: fonte fuori da anyplans (ogni aggregata con link, dal 15/09/2026), vedi extSourceFor in app.js
   let ageTxt = "";   // bollino eta' (0118): anche nel messaggio a chi e' fuori fascia
   if (logged) mountNav("", { col: 1000, hero: true });
+  let ageAsk = false;   // 0133: fuori dalla fascia d'età si può solo chiedere, decide chi organizza
   let canManage = false;
   // barra fissa in basso da telefono: ripete il bottone principale della scheda (come Luma)
   function syncCta(){
@@ -577,7 +578,14 @@
       if (r2 && r2.ok) { const rows = await r2.json().catch(() => []); ev = rows[0] || null; }
     }
     if (!ev) return notFound();
+    await loadAgeAsk();
     renderEvent();
+  }
+  async function loadAgeAsk(){
+    if (!logged) return;
+    const r = await rpc("am_outside_age", { p_activity_id: ev.id });
+    ageAsk = !!(r && r.ok && await r.json().catch(() => false) === true);
+    if (ageAsk && !ageTxt) ageTxt = (await fetchAges([ev.id])).get(ev.id) || "";
   }
   function notFound(){
     document.getElementById("loading").hidden = true;
@@ -719,7 +727,11 @@
     loadPeople();
     // join=1 vale una volta sola: tolto dall'indirizzo, così un refresh dopo "Non vado più" non ti iscrive di nuovo
     if (wantJoin) history.replaceState(null, "", location.pathname + "?id=" + encodeURIComponent(ev.id));
-    if (wantJoin && logged && !ev.is_mine && ev.my_status !== "going" && ev.my_status !== "requested" && ev.my_status !== "waitlisted" && !signupMain()) joinEvent();
+    if (wantJoin && logged && !ev.is_mine && ev.my_status !== "going" && ev.my_status !== "requested" && ev.my_status !== "waitlisted" && !signupMain()) {
+      // fuori fascia niente richiesta mandata da sola: prima legge che decide chi organizza
+      if (ageAsk) document.getElementById("box-join").scrollIntoView({ block: "center" });
+      else joinEvent();
+    }
   }
 
   // pieno = iscritti (con ospiti) >= posti massimi; la lista d'attesa vale solo senza approvazione
@@ -772,11 +784,20 @@
     document.getElementById("btn-join").textContent = waitPick() ? "Mettimi in lista d'attesa" : "Ci sono";
     document.getElementById("btn-wait").hidden = !(full && !isReq && waitOn());
     document.getElementById("lnk-others").hidden = !(full && !isReq && !waitOn());
+    if (ageAsk) {
+      document.getElementById("remind-hint").hidden = true;
+      if (!waitPick()) document.getElementById("join-h2").textContent = "Vuoi venire anche tu? Chiedilo";
+      const jh = document.getElementById("join-hint"); jh.hidden = false;
+      jh.textContent = (ageTxt ? "Questo evento è pensato per chi ha " + ageTxt.replace(/^Dai/, "dai") + ". " : "Questo evento è pensato per un'altra età. ")
+        + (waitPick() ? "I posti sono finiti: puoi metterti in lista d'attesa e decide chi organizza." : "Puoi mandare una richiesta: decide chi organizza.");
+      if (!waitPick()) document.getElementById("btn-join").textContent = "Chiedi di venire";
+    }
     document.getElementById("guest-full").hidden = !(full && (waitOn() || waitPick()));
     document.getElementById("guest-full").textContent = waitPick() ? WAIT_PICK : "I posti sono finiti. Se ti metti in lista d'attesa e qualcuno rinuncia, entri in automatico e ti avvisiamo.";
     document.getElementById("req-h2").textContent = waitPick() ? "Sei in lista d'attesa" : "Richiesta mandata ⏳";
     document.getElementById("btn-unreq").textContent = waitPick() ? "Esci dalla lista d'attesa" : "Annulla la richiesta";
     document.getElementById("req-m").textContent = waitPick() ? "L'evento è pieno. Se si libera un posto sceglie chi organizza, e ti avvisiamo per email. Non devi fare niente."
+      : ageAsk ? "Non hai ancora un posto. Se chi organizza dice sì, ti arriva un'email."
       : "Chi organizza la legge e ti risponde. Se dice sì, vedi anche l'indirizzo preciso.";
     document.getElementById("host-full").hidden = !(full && !waitOn());
     // in lista: "Sei al 3° posto in fila."
@@ -845,7 +866,7 @@
   async function reloadEvent(){
     const r = await rpc("activity_by_id", { p_id: ev.id });
     const row = r && r.ok ? (await r.json().catch(() => []))[0] : null;
-    if (row) Object.assign(ev, row);
+    if (row) { Object.assign(ev, row); await loadAgeAsk(); }
     renderCounts();
   }
 
