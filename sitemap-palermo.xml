@@ -34,8 +34,8 @@
   <url><loc>https://anyplans.in/palermo/comedy/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/tornei/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/san-valentino/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://anyplans.in/palermo/brunch/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/castelli-e-borghi/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://anyplans.in/palermo/montagna/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/sport/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/bagheria/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://anyplans.in/palermo/isola-delle-femmine/</loc><lastmod>2027-01-02</lastmod></url>
@@ -68,6 +68,7 @@
   <url><loc>https://anyplans.in/palermo/locali/taco-loco-ristorante-pizzeria-birreria/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://anyplans.in/palermo/locali/i-candelai/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://anyplans.in/palermo/locali/doppio-malto-palermo/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://anyplans.in/palermo/locali/salvo-albicocco/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/locali/nomade-table-events/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/locali/sciuscia/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://anyplans.in/palermo/locali/sciuti-79-pizzeria-birreria-pub/</loc><lastmod>2026-12-17</lastmod></url>
@@ -76,7 +77,6 @@
   <url><loc>https://anyplans.in/palermo/locali/stancampiano-bar-salotto-cibo-gelateria-pasticceria/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://anyplans.in/palermo/locali/moka-sushi/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://anyplans.in/palermo/locali/minimupa/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://anyplans.in/palermo/locali/salvo-albicocco/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://anyplans.in/palermo/locali/cinematocasa-dove-il-cinema-ha-un-gusto-diverso/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://anyplans.in/palermo/locali/mind/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/locali/west-los-angeles-cafe/</loc><lastmod>2026-12-17</lastmod></url>
@@ -104,7 +104,6 @@
   <url><loc>https://anyplans.in/palermo/locali/pasticceria-bondi/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/locali/puntoeacapo-concerti/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/locali/nuovo-teatro-orione/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://anyplans.in/palermo/locali/royal-palace-and-palatine-chapel/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/locali/gabriel-lo/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/locali/django-music/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/locali/arena-eventi-communication/</loc><lastmod>2027-01-02</lastmod></url>
@@ -112,6 +111,7 @@
   <url><loc>https://anyplans.in/palermo/locali/teatro-golden-palermo/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/locali/scalo-dell-arenella/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/savor-palermo-the-authentic-palermo-food-tour/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://anyplans.in/palermo/colazione-da-salvo-albicocco/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/friends-around-the-table-in-palermo-registration-is-mandator/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/pub-crawl-palermo/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/pub-crawl-palermo-2027-01-15/</loc><lastmod>2027-01-02</lastmod></url>
@@ -162,8 +162,6 @@
   <url><loc>https://anyplans.in/palermo/la-famiglia-florio-tra-fiction-e-realta-con-degustazione-di-/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/burraco-e-vin-brule-ostello-bello-palermo/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/giochi-da-tavolo-e-altre-scuse-per-uscire-ostello-bello-pale/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://anyplans.in/palermo/incontri-amichevoli-passeggiata-fotografica-make-friends-pho/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://anyplans.in/palermo/pranzo-da-kus-kus/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/cena-da-bar-pasticceria-alba/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/morelife-x-villa-zito/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/mixed-by-mind-greatest-hits-90-00/</loc><lastmod>2027-01-02</lastmod></url>
@@ -205,12 +203,12 @@
   <url><loc>https://anyplans.in/palermo/capodanno-2027-al-teatro-dante-di-palermo-eye-dinner-show-gi/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/capodanno-noz-la-domenica/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/albergheria-il-cuore-barocco-e-nobile-di-palermo/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://anyplans.in/palermo/aperitivo-da-san-michele/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://anyplans.in/palermo/aperitivo-da-san-michele-o-libero/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/open-mic-night-ostello-bello-palermo/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/open-mic-night-ostello-bello-palermo-2027-01-09/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/drama-club-con-adriana-tedeschi-ostello-bello-palermo/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/cena-da-il-vespa/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://anyplans.in/palermo/cena-da-luci-e-calici/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://anyplans.in/palermo/cena-da-luci-e-calici-o-libero/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/cena-da-osteria-san-lorenzo/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/sab-2-gennaio-musica-live-con-gli-skruscio/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/palermo/sab-camillo-let-s-start/</loc><lastmod>2027-01-02</lastmod></url>
@@ -377,8 +375,8 @@
   <url><loc>https://anyplans.in/en/palermo/comedy/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/tournaments/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/valentines-day/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://anyplans.in/en/palermo/brunch/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/castles-and-villages/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://anyplans.in/en/palermo/mountains/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/sports/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/bagheria/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/isola-delle-femmine/</loc><lastmod>2027-01-02</lastmod></url>
@@ -411,6 +409,7 @@
   <url><loc>https://anyplans.in/en/palermo/venues/taco-loco-ristorante-pizzeria-birreria/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/venues/i-candelai/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/venues/doppio-malto-palermo/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://anyplans.in/en/palermo/venues/salvo-albicocco/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/venues/nomade-table-events/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/venues/sciuscia/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/venues/sciuti-79-pizzeria-birreria-pub/</loc><lastmod>2026-12-17</lastmod></url>
@@ -419,7 +418,6 @@
   <url><loc>https://anyplans.in/en/palermo/venues/stancampiano-bar-salotto-cibo-gelateria-pasticceria/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/venues/moka-sushi/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/venues/minimupa/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://anyplans.in/en/palermo/venues/salvo-albicocco/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/venues/cinematocasa-dove-il-cinema-ha-un-gusto-diverso/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/venues/mind/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/venues/west-los-angeles-cafe/</loc><lastmod>2026-12-17</lastmod></url>
@@ -447,7 +445,6 @@
   <url><loc>https://anyplans.in/en/palermo/venues/pasticceria-bondi/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/venues/puntoeacapo-concerti/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/venues/nuovo-teatro-orione/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://anyplans.in/en/palermo/venues/royal-palace-and-palatine-chapel/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/venues/gabriel-lo/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/venues/django-music/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/venues/arena-eventi-communication/</loc><lastmod>2027-01-02</lastmod></url>
@@ -455,6 +452,7 @@
   <url><loc>https://anyplans.in/en/palermo/venues/teatro-golden-palermo/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/venues/scalo-dell-arenella/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/savor-palermo-the-authentic-palermo-food-tour/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://anyplans.in/en/palermo/colazione-da-salvo-albicocco/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/friends-around-the-table-in-palermo-registration-is-mandator/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/pub-crawl-palermo/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/pub-crawl-palermo-2027-01-15/</loc><lastmod>2027-01-02</lastmod></url>
@@ -505,8 +503,6 @@
   <url><loc>https://anyplans.in/en/palermo/la-famiglia-florio-tra-fiction-e-realta-con-degustazione-di-/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/burraco-e-vin-brule-ostello-bello-palermo/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/giochi-da-tavolo-e-altre-scuse-per-uscire-ostello-bello-pale/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://anyplans.in/en/palermo/incontri-amichevoli-passeggiata-fotografica-make-friends-pho/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://anyplans.in/en/palermo/pranzo-da-kus-kus/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/cena-da-bar-pasticceria-alba/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/morelife-x-villa-zito/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/mixed-by-mind-greatest-hits-90-00/</loc><lastmod>2027-01-02</lastmod></url>
@@ -548,12 +544,12 @@
   <url><loc>https://anyplans.in/en/palermo/capodanno-2027-al-teatro-dante-di-palermo-eye-dinner-show-gi/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/capodanno-noz-la-domenica/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/albergheria-il-cuore-barocco-e-nobile-di-palermo/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://anyplans.in/en/palermo/aperitivo-da-san-michele/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://anyplans.in/en/palermo/aperitivo-da-san-michele-o-libero/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/open-mic-night-ostello-bello-palermo/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/open-mic-night-ostello-bello-palermo-2027-01-09/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/drama-club-con-adriana-tedeschi-ostello-bello-palermo/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/cena-da-il-vespa/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://anyplans.in/en/palermo/cena-da-luci-e-calici/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://anyplans.in/en/palermo/cena-da-luci-e-calici-o-libero/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/cena-da-osteria-san-lorenzo/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/sab-2-gennaio-musica-live-con-gli-skruscio/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://anyplans.in/en/palermo/sab-camillo-let-s-start/</loc><lastmod>2027-01-02</lastmod></url>
